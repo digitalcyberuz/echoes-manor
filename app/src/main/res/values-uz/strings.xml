@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Echoes Manor</string>
+    <string name="notif_channel_energy_name">Quvvat va Oshxona</string>
+    <string name="notif_channel_energy_desc">Qirollik quvvati toʻlganda yoki taomlar tayyor boʻlganda xabarnomalar.</string>
+    <string name="notif_channel_events_name">Qirollik Tadbirlari</string>
+    <string name="notif_channel_events_desc">Ipak Yoʻli festivali va Kundalik Farmon eslatmalari.</string>
+    <string name="notif_energy_full_title">Qirollik quvvatingiz toʻldi!</string>
+    <string name="notif_energy_full_body">Qalʼa-i-Nurga qayting — oʻchoq keyingi birlashtirishni kutmoqda.</string>
+    <string name="billing_error_generic">Xaridni tasdiqlab boʻlmadi. Iltimos, qayta urinib koʻring.</string>
+</resources>

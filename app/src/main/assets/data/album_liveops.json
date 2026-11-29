@@ -1,0 +1,1198 @@
+{
+  "albumSeasonDays": 45,
+  "grandAlbumRewardGems": 1000,
+  "grandAlbumRewardEnergy": 300,
+  "duplicateValuesByRarity": {
+    "1": 1,
+    "2": 2,
+    "3": 4,
+    "4": 8,
+    "5": 15
+  },
+  "duplicateVaultTiers": {
+    "150": "energy_60_pack_2",
+    "350": "energy_150_pack_4",
+    "750": "energy_300_wild_5"
+  },
+  "albumSets": [
+    {
+      "id": "set_1",
+      "index": 1,
+      "titleKey": "album.sets.set_1.title",
+      "rewardGems": 50,
+      "rewardEnergy": 50,
+      "cards": [
+        {
+          "id": "card_1_1",
+          "setId": "set_1",
+          "indexInSet": 1,
+          "rarityStars": 1,
+          "nameKey": "album.cards.card_1_1.name",
+          "spriteKey": "card_1_1"
+        },
+        {
+          "id": "card_1_2",
+          "setId": "set_1",
+          "indexInSet": 2,
+          "rarityStars": 1,
+          "nameKey": "album.cards.card_1_2.name",
+          "spriteKey": "card_1_2"
+        },
+        {
+          "id": "card_1_3",
+          "setId": "set_1",
+          "indexInSet": 3,
+          "rarityStars": 1,
+          "nameKey": "album.cards.card_1_3.name",
+          "spriteKey": "card_1_3"
+        },
+        {
+          "id": "card_1_4",
+          "setId": "set_1",
+          "indexInSet": 4,
+          "rarityStars": 2,
+          "nameKey": "album.cards.card_1_4.name",
+          "spriteKey": "card_1_4"
+        },
+        {
+          "id": "card_1_5",
+          "setId": "set_1",
+          "indexInSet": 5,
+          "rarityStars": 2,
+          "nameKey": "album.cards.card_1_5.name",
+          "spriteKey": "card_1_5"
+        },
+        {
+          "id": "card_1_6",
+          "setId": "set_1",
+          "indexInSet": 6,
+          "rarityStars": 2,
+          "nameKey": "album.cards.card_1_6.name",
+          "spriteKey": "card_1_6"
+        },
+        {
+          "id": "card_1_7",
+          "setId": "set_1",
+          "indexInSet": 7,
+          "rarityStars": 3,
+          "nameKey": "album.cards.card_1_7.name",
+          "spriteKey": "card_1_7"
+        },
+        {
+          "id": "card_1_8",
+          "setId": "set_1",
+          "indexInSet": 8,
+          "rarityStars": 3,
+          "nameKey": "album.cards.card_1_8.name",
+          "spriteKey": "card_1_8"
+        },
+        {
+          "id": "card_1_9",
+          "setId": "set_1",
+          "indexInSet": 9,
+          "rarityStars": 4,
+          "nameKey": "album.cards.card_1_9.name",
+          "spriteKey": "card_1_9"
+        }
+      ]
+    },
+    {
+      "id": "set_2",
+      "index": 2,
+      "titleKey": "album.sets.set_2.title",
+      "rewardGems": 60,
+      "rewardEnergy": 60,
+      "cards": [
+        {
+          "id": "card_2_1",
+          "setId": "set_2",
+          "indexInSet": 1,
+          "rarityStars": 1,
+          "nameKey": "album.cards.card_2_1.name",
+          "spriteKey": "card_2_1"
+        },
+        {
+          "id": "card_2_2",
+          "setId": "set_2",
+          "indexInSet": 2,
+          "rarityStars": 1,
+          "nameKey": "album.cards.card_2_2.name",
+          "spriteKey": "card_2_2"
+        },
+        {
+          "id": "card_2_3",
+          "setId": "set_2",
+          "indexInSet": 3,
+          "rarityStars": 1,
+          "nameKey": "album.cards.card_2_3.name",
+          "spriteKey": "card_2_3"
+        },
+        {
+          "id": "card_2_4",
+          "setId": "set_2",
+          "indexInSet": 4,
+          "rarityStars": 2,
+          "nameKey": "album.cards.card_2_4.name",
+          "spriteKey": "card_2_4"
+        },
+        {
+          "id": "card_2_5",
+          "setId": "set_2",
+          "indexInSet": 5,
+          "rarityStars": 2,
+          "nameKey": "album.cards.card_2_5.name",
+          "spriteKey": "card_2_5"
+        },
+        {
+          "id": "card_2_6",
+          "setId": "set_2",
+          "indexInSet": 6,
+          "rarityStars": 2,
+          "nameKey": "album.cards.card_2_6.name",
+          "spriteKey": "card_2_6"
+        },
+        {
+          "id": "card_2_7",
+          "setId": "set_2",
+          "indexInSet": 7,
+          "rarityStars": 3,
+          "nameKey": "album.cards.card_2_7.name",
+          "spriteKey": "card_2_7"
+        },
+        {
+          "id": "card_2_8",
+          "setId": "set_2",
+          "indexInSet": 8,
+          "rarityStars": 4,
+          "nameKey": "album.cards.card_2_8.name",
+          "spriteKey": "card_2_8"
+        },
+        {
+          "id": "card_2_9",
+          "setId": "set_2",
+          "indexInSet": 9,
+          "rarityStars": 4,
+          "nameKey": "album.cards.card_2_9.name",
+          "spriteKey": "card_2_9"
+        }
+      ]
+    },
+    {
+      "id": "set_3",
+      "index": 3,
+      "titleKey": "album.sets.set_3.title",
+      "rewardGems": 75,
+      "rewardEnergy": 75,
+      "cards": [
+        {
+          "id": "card_3_1",
+          "setId": "set_3",
+          "indexInSet": 1,
+          "rarityStars": 1,
+          "nameKey": "album.cards.card_3_1.name",
+          "spriteKey": "card_3_1"
+        },
+        {
+          "id": "card_3_2",
+          "setId": "set_3",
+          "indexInSet": 2,
+          "rarityStars": 1,
+          "nameKey": "album.cards.card_3_2.name",
+          "spriteKey": "card_3_2"
+        },
+        {
+          "id": "card_3_3",
+          "setId": "set_3",
+          "indexInSet": 3,
+          "rarityStars": 2,
+          "nameKey": "album.cards.card_3_3.name",
+          "spriteKey": "card_3_3"
+        },
+        {
+          "id": "card_3_4",
+          "setId": "set_3",
+          "indexInSet": 4,
+          "rarityStars": 2,
+          "nameKey": "album.cards.card_3_4.name",
+          "spriteKey": "card_3_4"
+        },
+        {
+          "id": "card_3_5",
+          "setId": "set_3",
+          "indexInSet": 5,
+          "rarityStars": 2,
+          "nameKey": "album.cards.card_3_5.name",
+          "spriteKey": "card_3_5"
+        },
+        {
+          "id": "card_3_6",
+          "setId": "set_3",
+          "indexInSet": 6,
+          "rarityStars": 3,
+          "nameKey": "album.cards.card_3_6.name",
+          "spriteKey": "card_3_6"
+        },
+        {
+          "id": "card_3_7",
+          "setId": "set_3",
+          "indexInSet": 7,
+          "rarityStars": 3,
+          "nameKey": "album.cards.card_3_7.name",
+          "spriteKey": "card_3_7"
+        },
+        {
+          "id": "card_3_8",
+          "setId": "set_3",
+          "indexInSet": 8,
+          "rarityStars": 4,
+          "nameKey": "album.cards.card_3_8.name",
+          "spriteKey": "card_3_8"
+        },
+        {
+          "id": "card_3_9",
+          "setId": "set_3",
+          "indexInSet": 9,
+          "rarityStars": 5,
+          "nameKey": "album.cards.card_3_9.name",
+          "spriteKey": "card_3_9"
+        }
+      ]
+    },
+    {
+      "id": "set_4",
+      "index": 4,
+      "titleKey": "album.sets.set_4.title",
+      "rewardGems": 90,
+      "rewardEnergy": 80,
+      "cards": [
+        {
+          "id": "card_4_1",
+          "setId": "set_4",
+          "indexInSet": 1,
+          "rarityStars": 1,
+          "nameKey": "album.cards.card_4_1.name",
+          "spriteKey": "card_4_1"
+        },
+        {
+          "id": "card_4_2",
+          "setId": "set_4",
+          "indexInSet": 2,
+          "rarityStars": 1,
+          "nameKey": "album.cards.card_4_2.name",
+          "spriteKey": "card_4_2"
+        },
+        {
+          "id": "card_4_3",
+          "setId": "set_4",
+          "indexInSet": 3,
+          "rarityStars": 2,
+          "nameKey": "album.cards.card_4_3.name",
+          "spriteKey": "card_4_3"
+        },
+        {
+          "id": "card_4_4",
+          "setId": "set_4",
+          "indexInSet": 4,
+          "rarityStars": 2,
+          "nameKey": "album.cards.card_4_4.name",
+          "spriteKey": "card_4_4"
+        },
+        {
+          "id": "card_4_5",
+          "setId": "set_4",
+          "indexInSet": 5,
+          "rarityStars": 3,
+          "nameKey": "album.cards.card_4_5.name",
+          "spriteKey": "card_4_5"
+        },
+        {
+          "id": "card_4_6",
+          "setId": "set_4",
+          "indexInSet": 6,
+          "rarityStars": 3,
+          "nameKey": "album.cards.card_4_6.name",
+          "spriteKey": "card_4_6"
+        },
+        {
+          "id": "card_4_7",
+          "setId": "set_4",
+          "indexInSet": 7,
+          "rarityStars": 4,
+          "nameKey": "album.cards.card_4_7.name",
+          "spriteKey": "card_4_7"
+        },
+        {
+          "id": "card_4_8",
+          "setId": "set_4",
+          "indexInSet": 8,
+          "rarityStars": 4,
+          "nameKey": "album.cards.card_4_8.name",
+          "spriteKey": "card_4_8"
+        },
+        {
+          "id": "card_4_9",
+          "setId": "set_4",
+          "indexInSet": 9,
+          "rarityStars": 5,
+          "nameKey": "album.cards.card_4_9.name",
+          "spriteKey": "card_4_9"
+        }
+      ]
+    },
+    {
+      "id": "set_5",
+      "index": 5,
+      "titleKey": "album.sets.set_5.title",
+      "rewardGems": 110,
+      "rewardEnergy": 90,
+      "cards": [
+        {
+          "id": "card_5_1",
+          "setId": "set_5",
+          "indexInSet": 1,
+          "rarityStars": 1,
+          "nameKey": "album.cards.card_5_1.name",
+          "spriteKey": "card_5_1"
+        },
+        {
+          "id": "card_5_2",
+          "setId": "set_5",
+          "indexInSet": 2,
+          "rarityStars": 2,
+          "nameKey": "album.cards.card_5_2.name",
+          "spriteKey": "card_5_2"
+        },
+        {
+          "id": "card_5_3",
+          "setId": "set_5",
+          "indexInSet": 3,
+          "rarityStars": 2,
+          "nameKey": "album.cards.card_5_3.name",
+          "spriteKey": "card_5_3"
+        },
+        {
+          "id": "card_5_4",
+          "setId": "set_5",
+          "indexInSet": 4,
+          "rarityStars": 3,
+          "nameKey": "album.cards.card_5_4.name",
+          "spriteKey": "card_5_4"
+        },
+        {
+          "id": "card_5_5",
+          "setId": "set_5",
+          "indexInSet": 5,
+          "rarityStars": 3,
+          "nameKey": "album.cards.card_5_5.name",
+          "spriteKey": "card_5_5"
+        },
+        {
+          "id": "card_5_6",
+          "setId": "set_5",
+          "indexInSet": 6,
+          "rarityStars": 3,
+          "nameKey": "album.cards.card_5_6.name",
+          "spriteKey": "card_5_6"
+        },
+        {
+          "id": "card_5_7",
+          "setId": "set_5",
+          "indexInSet": 7,
+          "rarityStars": 4,
+          "nameKey": "album.cards.card_5_7.name",
+          "spriteKey": "card_5_7"
+        },
+        {
+          "id": "card_5_8",
+          "setId": "set_5",
+          "indexInSet": 8,
+          "rarityStars": 4,
+          "nameKey": "album.cards.card_5_8.name",
+          "spriteKey": "card_5_8"
+        },
+        {
+          "id": "card_5_9",
+          "setId": "set_5",
+          "indexInSet": 9,
+          "rarityStars": 5,
+          "nameKey": "album.cards.card_5_9.name",
+          "spriteKey": "card_5_9"
+        }
+      ]
+    },
+    {
+      "id": "set_6",
+      "index": 6,
+      "titleKey": "album.sets.set_6.title",
+      "rewardGems": 125,
+      "rewardEnergy": 100,
+      "cards": [
+        {
+          "id": "card_6_1",
+          "setId": "set_6",
+          "indexInSet": 1,
+          "rarityStars": 2,
+          "nameKey": "album.cards.card_6_1.name",
+          "spriteKey": "card_6_1"
+        },
+        {
+          "id": "card_6_2",
+          "setId": "set_6",
+          "indexInSet": 2,
+          "rarityStars": 2,
+          "nameKey": "album.cards.card_6_2.name",
+          "spriteKey": "card_6_2"
+        },
+        {
+          "id": "card_6_3",
+          "setId": "set_6",
+          "indexInSet": 3,
+          "rarityStars": 2,
+          "nameKey": "album.cards.card_6_3.name",
+          "spriteKey": "card_6_3"
+        },
+        {
+          "id": "card_6_4",
+          "setId": "set_6",
+          "indexInSet": 4,
+          "rarityStars": 3,
+          "nameKey": "album.cards.card_6_4.name",
+          "spriteKey": "card_6_4"
+        },
+        {
+          "id": "card_6_5",
+          "setId": "set_6",
+          "indexInSet": 5,
+          "rarityStars": 3,
+          "nameKey": "album.cards.card_6_5.name",
+          "spriteKey": "card_6_5"
+        },
+        {
+          "id": "card_6_6",
+          "setId": "set_6",
+          "indexInSet": 6,
+          "rarityStars": 4,
+          "nameKey": "album.cards.card_6_6.name",
+          "spriteKey": "card_6_6"
+        },
+        {
+          "id": "card_6_7",
+          "setId": "set_6",
+          "indexInSet": 7,
+          "rarityStars": 4,
+          "nameKey": "album.cards.card_6_7.name",
+          "spriteKey": "card_6_7"
+        },
+        {
+          "id": "card_6_8",
+          "setId": "set_6",
+          "indexInSet": 8,
+          "rarityStars": 5,
+          "nameKey": "album.cards.card_6_8.name",
+          "spriteKey": "card_6_8"
+        },
+        {
+          "id": "card_6_9",
+          "setId": "set_6",
+          "indexInSet": 9,
+          "rarityStars": 5,
+          "nameKey": "album.cards.card_6_9.name",
+          "spriteKey": "card_6_9"
+        }
+      ]
+    },
+    {
+      "id": "set_7",
+      "index": 7,
+      "titleKey": "album.sets.set_7.title",
+      "rewardGems": 140,
+      "rewardEnergy": 110,
+      "cards": [
+        {
+          "id": "card_7_1",
+          "setId": "set_7",
+          "indexInSet": 1,
+          "rarityStars": 2,
+          "nameKey": "album.cards.card_7_1.name",
+          "spriteKey": "card_7_1"
+        },
+        {
+          "id": "card_7_2",
+          "setId": "set_7",
+          "indexInSet": 2,
+          "rarityStars": 2,
+          "nameKey": "album.cards.card_7_2.name",
+          "spriteKey": "card_7_2"
+        },
+        {
+          "id": "card_7_3",
+          "setId": "set_7",
+          "indexInSet": 3,
+          "rarityStars": 3,
+          "nameKey": "album.cards.card_7_3.name",
+          "spriteKey": "card_7_3"
+        },
+        {
+          "id": "card_7_4",
+          "setId": "set_7",
+          "indexInSet": 4,
+          "rarityStars": 3,
+          "nameKey": "album.cards.card_7_4.name",
+          "spriteKey": "card_7_4"
+        },
+        {
+          "id": "card_7_5",
+          "setId": "set_7",
+          "indexInSet": 5,
+          "rarityStars": 3,
+          "nameKey": "album.cards.card_7_5.name",
+          "spriteKey": "card_7_5"
+        },
+        {
+          "id": "card_7_6",
+          "setId": "set_7",
+          "indexInSet": 6,
+          "rarityStars": 4,
+          "nameKey": "album.cards.card_7_6.name",
+          "spriteKey": "card_7_6"
+        },
+        {
+          "id": "card_7_7",
+          "setId": "set_7",
+          "indexInSet": 7,
+          "rarityStars": 4,
+          "nameKey": "album.cards.card_7_7.name",
+          "spriteKey": "card_7_7"
+        },
+        {
+          "id": "card_7_8",
+          "setId": "set_7",
+          "indexInSet": 8,
+          "rarityStars": 5,
+          "nameKey": "album.cards.card_7_8.name",
+          "spriteKey": "card_7_8"
+        },
+        {
+          "id": "card_7_9",
+          "setId": "set_7",
+          "indexInSet": 9,
+          "rarityStars": 5,
+          "nameKey": "album.cards.card_7_9.name",
+          "spriteKey": "card_7_9"
+        }
+      ]
+    },
+    {
+      "id": "set_8",
+      "index": 8,
+      "titleKey": "album.sets.set_8.title",
+      "rewardGems": 165,
+      "rewardEnergy": 125,
+      "cards": [
+        {
+          "id": "card_8_1",
+          "setId": "set_8",
+          "indexInSet": 1,
+          "rarityStars": 2,
+          "nameKey": "album.cards.card_8_1.name",
+          "spriteKey": "card_8_1"
+        },
+        {
+          "id": "card_8_2",
+          "setId": "set_8",
+          "indexInSet": 2,
+          "rarityStars": 2,
+          "nameKey": "album.cards.card_8_2.name",
+          "spriteKey": "card_8_2"
+        },
+        {
+          "id": "card_8_3",
+          "setId": "set_8",
+          "indexInSet": 3,
+          "rarityStars": 3,
+          "nameKey": "album.cards.card_8_3.name",
+          "spriteKey": "card_8_3"
+        },
+        {
+          "id": "card_8_4",
+          "setId": "set_8",
+          "indexInSet": 4,
+          "rarityStars": 3,
+          "nameKey": "album.cards.card_8_4.name",
+          "spriteKey": "card_8_4"
+        },
+        {
+          "id": "card_8_5",
+          "setId": "set_8",
+          "indexInSet": 5,
+          "rarityStars": 4,
+          "nameKey": "album.cards.card_8_5.name",
+          "spriteKey": "card_8_5"
+        },
+        {
+          "id": "card_8_6",
+          "setId": "set_8",
+          "indexInSet": 6,
+          "rarityStars": 4,
+          "nameKey": "album.cards.card_8_6.name",
+          "spriteKey": "card_8_6"
+        },
+        {
+          "id": "card_8_7",
+          "setId": "set_8",
+          "indexInSet": 7,
+          "rarityStars": 4,
+          "nameKey": "album.cards.card_8_7.name",
+          "spriteKey": "card_8_7"
+        },
+        {
+          "id": "card_8_8",
+          "setId": "set_8",
+          "indexInSet": 8,
+          "rarityStars": 5,
+          "nameKey": "album.cards.card_8_8.name",
+          "spriteKey": "card_8_8"
+        },
+        {
+          "id": "card_8_9",
+          "setId": "set_8",
+          "indexInSet": 9,
+          "rarityStars": 5,
+          "nameKey": "album.cards.card_8_9.name",
+          "spriteKey": "card_8_9"
+        }
+      ]
+    },
+    {
+      "id": "set_9",
+      "index": 9,
+      "titleKey": "album.sets.set_9.title",
+      "rewardGems": 200,
+      "rewardEnergy": 150,
+      "cards": [
+        {
+          "id": "card_9_1",
+          "setId": "set_9",
+          "indexInSet": 1,
+          "rarityStars": 2,
+          "nameKey": "album.cards.card_9_1.name",
+          "spriteKey": "card_9_1"
+        },
+        {
+          "id": "card_9_2",
+          "setId": "set_9",
+          "indexInSet": 2,
+          "rarityStars": 3,
+          "nameKey": "album.cards.card_9_2.name",
+          "spriteKey": "card_9_2"
+        },
+        {
+          "id": "card_9_3",
+          "setId": "set_9",
+          "indexInSet": 3,
+          "rarityStars": 3,
+          "nameKey": "album.cards.card_9_3.name",
+          "spriteKey": "card_9_3"
+        },
+        {
+          "id": "card_9_4",
+          "setId": "set_9",
+          "indexInSet": 4,
+          "rarityStars": 4,
+          "nameKey": "album.cards.card_9_4.name",
+          "spriteKey": "card_9_4"
+        },
+        {
+          "id": "card_9_5",
+          "setId": "set_9",
+          "indexInSet": 5,
+          "rarityStars": 4,
+          "nameKey": "album.cards.card_9_5.name",
+          "spriteKey": "card_9_5"
+        },
+        {
+          "id": "card_9_6",
+          "setId": "set_9",
+          "indexInSet": 6,
+          "rarityStars": 4,
+          "nameKey": "album.cards.card_9_6.name",
+          "spriteKey": "card_9_6"
+        },
+        {
+          "id": "card_9_7",
+          "setId": "set_9",
+          "indexInSet": 7,
+          "rarityStars": 5,
+          "nameKey": "album.cards.card_9_7.name",
+          "spriteKey": "card_9_7"
+        },
+        {
+          "id": "card_9_8",
+          "setId": "set_9",
+          "indexInSet": 8,
+          "rarityStars": 5,
+          "nameKey": "album.cards.card_9_8.name",
+          "spriteKey": "card_9_8"
+        },
+        {
+          "id": "card_9_9",
+          "setId": "set_9",
+          "indexInSet": 9,
+          "rarityStars": 5,
+          "nameKey": "album.cards.card_9_9.name",
+          "spriteKey": "card_9_9"
+        }
+      ]
+    }
+  ],
+  "dailyDecreeBonusChestGems": 10,
+  "dailyDecreeBonusChestEnergy": 25,
+  "dailyDecreeBonusChestCardStars": 2,
+  "dailyDecreeBonusChestPassSeals": 100,
+  "dailyDecrees": [
+    {
+      "id": "decree_merge",
+      "metric": "MERGES",
+      "targetCount": 25,
+      "titleKey": "liveops.decrees.decree_merge.title",
+      "rewardEnergy": 15,
+      "rewardCoins": 20,
+      "rewardGems": 0,
+      "rewardXp": 0,
+      "rewardCardPackStars": 0
+    },
+    {
+      "id": "decree_cook",
+      "metric": "COOK_DISHES",
+      "targetCount": 3,
+      "titleKey": "liveops.decrees.decree_cook.title",
+      "rewardEnergy": 0,
+      "rewardCoins": 30,
+      "rewardGems": 0,
+      "rewardXp": 25,
+      "rewardCardPackStars": 0
+    },
+    {
+      "id": "decree_orders",
+      "metric": "DELIVER_ORDERS",
+      "targetCount": 5,
+      "titleKey": "liveops.decrees.decree_orders.title",
+      "rewardEnergy": 0,
+      "rewardCoins": 0,
+      "rewardGems": 2,
+      "rewardXp": 0,
+      "rewardCardPackStars": 1
+    },
+    {
+      "id": "decree_treasury",
+      "metric": "COINS_OR_CRATES",
+      "targetCount": 2,
+      "titleKey": "liveops.decrees.decree_treasury.title",
+      "rewardEnergy": 20,
+      "rewardCoins": 0,
+      "rewardGems": 0,
+      "rewardXp": 0,
+      "rewardCardPackStars": 0
+    },
+    {
+      "id": "decree_tasks",
+      "metric": "CHORE_TASKS",
+      "targetCount": 2,
+      "titleKey": "liveops.decrees.decree_tasks.title",
+      "rewardEnergy": 18,
+      "rewardCoins": 0,
+      "rewardGems": 4,
+      "rewardXp": 0,
+      "rewardCardPackStars": 0
+    }
+  ],
+  "banquetStreakWindowSec": 14400,
+  "royalPassTiers": [
+    {
+      "tier": 1,
+      "requiredSeals": 60,
+      "freeRewardType": "ENERGY",
+      "freeRewardAmount": 42,
+      "freeRewardItemId": null,
+      "premiumRewardType": "CARD_PACK",
+      "premiumRewardAmount": 3,
+      "premiumRewardItemId": null
+    },
+    {
+      "tier": 2,
+      "requiredSeals": 120,
+      "freeRewardType": "COINS",
+      "freeRewardAmount": 44,
+      "freeRewardItemId": null,
+      "premiumRewardType": "ENERGY",
+      "premiumRewardAmount": 120,
+      "premiumRewardItemId": null
+    },
+    {
+      "tier": 3,
+      "requiredSeals": 180,
+      "freeRewardType": "GEMS",
+      "freeRewardAmount": 10,
+      "freeRewardItemId": null,
+      "premiumRewardType": "CARD_PACK",
+      "premiumRewardAmount": 3,
+      "premiumRewardItemId": null
+    },
+    {
+      "tier": 4,
+      "requiredSeals": 240,
+      "freeRewardType": "COINS",
+      "freeRewardAmount": 48,
+      "freeRewardItemId": null,
+      "premiumRewardType": "ENERGY",
+      "premiumRewardAmount": 120,
+      "premiumRewardItemId": null
+    },
+    {
+      "tier": 5,
+      "requiredSeals": 300,
+      "freeRewardType": "CHEST",
+      "freeRewardAmount": 1,
+      "freeRewardItemId": "chest_2",
+      "premiumRewardType": "GEMS",
+      "premiumRewardAmount": 45,
+      "premiumRewardItemId": null
+    },
+    {
+      "tier": 6,
+      "requiredSeals": 360,
+      "freeRewardType": "GEMS",
+      "freeRewardAmount": 10,
+      "freeRewardItemId": null,
+      "premiumRewardType": "ENERGY",
+      "premiumRewardAmount": 120,
+      "premiumRewardItemId": null
+    },
+    {
+      "tier": 7,
+      "requiredSeals": 420,
+      "freeRewardType": "ENERGY",
+      "freeRewardAmount": 54,
+      "freeRewardItemId": null,
+      "premiumRewardType": "CARD_PACK",
+      "premiumRewardAmount": 3,
+      "premiumRewardItemId": null
+    },
+    {
+      "tier": 8,
+      "requiredSeals": 480,
+      "freeRewardType": "COINS",
+      "freeRewardAmount": 56,
+      "freeRewardItemId": null,
+      "premiumRewardType": "ENERGY",
+      "premiumRewardAmount": 120,
+      "premiumRewardItemId": null
+    },
+    {
+      "tier": 9,
+      "requiredSeals": 540,
+      "freeRewardType": "GEMS",
+      "freeRewardAmount": 10,
+      "freeRewardItemId": null,
+      "premiumRewardType": "CARD_PACK",
+      "premiumRewardAmount": 3,
+      "premiumRewardItemId": null
+    },
+    {
+      "tier": 10,
+      "requiredSeals": 600,
+      "freeRewardType": "CHEST",
+      "freeRewardAmount": 1,
+      "freeRewardItemId": "chest_2",
+      "premiumRewardType": "GEMS",
+      "premiumRewardAmount": 45,
+      "premiumRewardItemId": null
+    },
+    {
+      "tier": 11,
+      "requiredSeals": 660,
+      "freeRewardType": "ENERGY",
+      "freeRewardAmount": 62,
+      "freeRewardItemId": null,
+      "premiumRewardType": "CARD_PACK",
+      "premiumRewardAmount": 3,
+      "premiumRewardItemId": null
+    },
+    {
+      "tier": 12,
+      "requiredSeals": 720,
+      "freeRewardType": "GEMS",
+      "freeRewardAmount": 10,
+      "freeRewardItemId": null,
+      "premiumRewardType": "ENERGY",
+      "premiumRewardAmount": 120,
+      "premiumRewardItemId": null
+    },
+    {
+      "tier": 13,
+      "requiredSeals": 780,
+      "freeRewardType": "ENERGY",
+      "freeRewardAmount": 66,
+      "freeRewardItemId": null,
+      "premiumRewardType": "CARD_PACK",
+      "premiumRewardAmount": 3,
+      "premiumRewardItemId": null
+    },
+    {
+      "tier": 14,
+      "requiredSeals": 840,
+      "freeRewardType": "COINS",
+      "freeRewardAmount": 68,
+      "freeRewardItemId": null,
+      "premiumRewardType": "ENERGY",
+      "premiumRewardAmount": 120,
+      "premiumRewardItemId": null
+    },
+    {
+      "tier": 15,
+      "requiredSeals": 900,
+      "freeRewardType": "CHEST",
+      "freeRewardAmount": 1,
+      "freeRewardItemId": "chest_2",
+      "premiumRewardType": "GEMS",
+      "premiumRewardAmount": 45,
+      "premiumRewardItemId": null
+    },
+    {
+      "tier": 16,
+      "requiredSeals": 960,
+      "freeRewardType": "COINS",
+      "freeRewardAmount": 72,
+      "freeRewardItemId": null,
+      "premiumRewardType": "ENERGY",
+      "premiumRewardAmount": 120,
+      "premiumRewardItemId": null
+    },
+    {
+      "tier": 17,
+      "requiredSeals": 1020,
+      "freeRewardType": "ENERGY",
+      "freeRewardAmount": 74,
+      "freeRewardItemId": null,
+      "premiumRewardType": "CARD_PACK",
+      "premiumRewardAmount": 4,
+      "premiumRewardItemId": null
+    },
+    {
+      "tier": 18,
+      "requiredSeals": 1080,
+      "freeRewardType": "GEMS",
+      "freeRewardAmount": 15,
+      "freeRewardItemId": null,
+      "premiumRewardType": "ENERGY",
+      "premiumRewardAmount": 120,
+      "premiumRewardItemId": null
+    },
+    {
+      "tier": 19,
+      "requiredSeals": 1140,
+      "freeRewardType": "ENERGY",
+      "freeRewardAmount": 78,
+      "freeRewardItemId": null,
+      "premiumRewardType": "CARD_PACK",
+      "premiumRewardAmount": 4,
+      "premiumRewardItemId": null
+    },
+    {
+      "tier": 20,
+      "requiredSeals": 1200,
+      "freeRewardType": "CHEST",
+      "freeRewardAmount": 1,
+      "freeRewardItemId": "chest_2",
+      "premiumRewardType": "GEMS",
+      "premiumRewardAmount": 45,
+      "premiumRewardItemId": null
+    },
+    {
+      "tier": 21,
+      "requiredSeals": 1260,
+      "freeRewardType": "GEMS",
+      "freeRewardAmount": 15,
+      "freeRewardItemId": null,
+      "premiumRewardType": "CARD_PACK",
+      "premiumRewardAmount": 4,
+      "premiumRewardItemId": null
+    },
+    {
+      "tier": 22,
+      "requiredSeals": 1320,
+      "freeRewardType": "COINS",
+      "freeRewardAmount": 84,
+      "freeRewardItemId": null,
+      "premiumRewardType": "ENERGY",
+      "premiumRewardAmount": 120,
+      "premiumRewardItemId": null
+    },
+    {
+      "tier": 23,
+      "requiredSeals": 1380,
+      "freeRewardType": "ENERGY",
+      "freeRewardAmount": 86,
+      "freeRewardItemId": null,
+      "premiumRewardType": "CARD_PACK",
+      "premiumRewardAmount": 4,
+      "premiumRewardItemId": null
+    },
+    {
+      "tier": 24,
+      "requiredSeals": 1440,
+      "freeRewardType": "GEMS",
+      "freeRewardAmount": 15,
+      "freeRewardItemId": null,
+      "premiumRewardType": "ENERGY",
+      "premiumRewardAmount": 120,
+      "premiumRewardItemId": null
+    },
+    {
+      "tier": 25,
+      "requiredSeals": 1500,
+      "freeRewardType": "CHEST",
+      "freeRewardAmount": 1,
+      "freeRewardItemId": "chest_3",
+      "premiumRewardType": "GEMS",
+      "premiumRewardAmount": 45,
+      "premiumRewardItemId": null
+    },
+    {
+      "tier": 26,
+      "requiredSeals": 1560,
+      "freeRewardType": "COINS",
+      "freeRewardAmount": 92,
+      "freeRewardItemId": null,
+      "premiumRewardType": "ENERGY",
+      "premiumRewardAmount": 120,
+      "premiumRewardItemId": null
+    },
+    {
+      "tier": 27,
+      "requiredSeals": 1620,
+      "freeRewardType": "GEMS",
+      "freeRewardAmount": 15,
+      "freeRewardItemId": null,
+      "premiumRewardType": "CARD_PACK",
+      "premiumRewardAmount": 4,
+      "premiumRewardItemId": null
+    },
+    {
+      "tier": 28,
+      "requiredSeals": 1680,
+      "freeRewardType": "COINS",
+      "freeRewardAmount": 96,
+      "freeRewardItemId": null,
+      "premiumRewardType": "ENERGY",
+      "premiumRewardAmount": 120,
+      "premiumRewardItemId": null
+    },
+    {
+      "tier": 29,
+      "requiredSeals": 1740,
+      "freeRewardType": "ENERGY",
+      "freeRewardAmount": 98,
+      "freeRewardItemId": null,
+      "premiumRewardType": "CARD_PACK",
+      "premiumRewardAmount": 4,
+      "premiumRewardItemId": null
+    },
+    {
+      "tier": 30,
+      "requiredSeals": 1800,
+      "freeRewardType": "CHEST",
+      "freeRewardAmount": 1,
+      "freeRewardItemId": "chest_3",
+      "premiumRewardType": "WILD_CARD_5",
+      "premiumRewardAmount": 1,
+      "premiumRewardItemId": null
+    }
+  ],
+  "festivalTiers": [
+    {
+      "tier": 1,
+      "tokensRequired": 25,
+      "rewardType": "GENERATOR_PART",
+      "rewardAmount": 1,
+      "rewardItemId": "gen_pantry_1"
+    },
+    {
+      "tier": 2,
+      "tokensRequired": 50,
+      "rewardType": "ENERGY",
+      "rewardAmount": 50,
+      "rewardItemId": "energy_4"
+    },
+    {
+      "tier": 3,
+      "tokensRequired": 75,
+      "rewardType": "CARD_PACK",
+      "rewardAmount": 3,
+      "rewardItemId": null
+    },
+    {
+      "tier": 4,
+      "tokensRequired": 100,
+      "rewardType": "ENERGY",
+      "rewardAmount": 50,
+      "rewardItemId": "energy_4"
+    },
+    {
+      "tier": 5,
+      "tokensRequired": 125,
+      "rewardType": "GENERATOR_PART",
+      "rewardAmount": 1,
+      "rewardItemId": "gen_pantry_1"
+    },
+    {
+      "tier": 6,
+      "tokensRequired": 150,
+      "rewardType": "CARD_PACK",
+      "rewardAmount": 3,
+      "rewardItemId": null
+    },
+    {
+      "tier": 7,
+      "tokensRequired": 175,
+      "rewardType": "GENERATOR_PART",
+      "rewardAmount": 1,
+      "rewardItemId": "gen_pantry_1"
+    },
+    {
+      "tier": 8,
+      "tokensRequired": 200,
+      "rewardType": "ENERGY",
+      "rewardAmount": 50,
+      "rewardItemId": "energy_4"
+    },
+    {
+      "tier": 9,
+      "tokensRequired": 225,
+      "rewardType": "CARD_PACK",
+      "rewardAmount": 4,
+      "rewardItemId": null
+    },
+    {
+      "tier": 10,
+      "tokensRequired": 250,
+      "rewardType": "ENERGY",
+      "rewardAmount": 50,
+      "rewardItemId": "energy_4"
+    },
+    {
+      "tier": 11,
+      "tokensRequired": 275,
+      "rewardType": "GENERATOR_PART",
+      "rewardAmount": 1,
+      "rewardItemId": "gen_pantry_1"
+    },
+    {
+      "tier": 12,
+      "tokensRequired": 300,
+      "rewardType": "GEMS",
+      "rewardAmount": 75,
+      "rewardItemId": "energy_4"
+    }
+  ]
+}

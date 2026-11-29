@@ -1,3 +1,10 @@
 <resources>
-    <string name="app_name">Echoes Harbor</string>
+    <string name="app_name">Echoes Manor</string>
+    <string name="notif_channel_energy_name">Energy &amp; Kitchen</string>
+    <string name="notif_channel_energy_desc">Alerts when Royal Energy is full or dishes finish cooking.</string>
+    <string name="notif_channel_events_name">Royal Events</string>
+    <string name="notif_channel_events_desc">Weekend Silk Road Festival and Daily Royal Decree reminders.</string>
+    <string name="notif_energy_full_title">Your Royal Energy is Full!</string>
+    <string name="notif_energy_full_body">Return to Qal\'a-i-Noor—the hearth awaits your next merge.</string>
+    <string name="billing_error_generic">Purchase verification could not be completed. Please try again.</string>
 </resources>

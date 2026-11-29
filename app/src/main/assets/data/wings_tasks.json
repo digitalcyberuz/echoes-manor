@@ -1,0 +1,4238 @@
+{
+  "wings": [
+    {
+      "index": 1,
+      "id": "wing_1",
+      "titleKey": "wings.wing_1.title",
+      "subtitleKey": "wings.wing_1.subtitle",
+      "cliffhangerKey": "wings.wing_1.cliffhanger",
+      "days": [
+        1,
+        2,
+        3
+      ],
+      "totalStarSpend": 30,
+      "styleOptions": [
+        {
+          "index": 0,
+          "themeId": "timurid_azure",
+          "labelKey": "styles.wing_1.timurid_azure",
+          "primaryHex": "#1B3B6F",
+          "accentHex": "#D4AF37"
+        },
+        {
+          "index": 1,
+          "themeId": "sunlit_silk",
+          "labelKey": "styles.wing_1.sunlit_silk",
+          "primaryHex": "#C85A32",
+          "accentHex": "#E8B954"
+        },
+        {
+          "index": 2,
+          "themeId": "obsidian_velvet",
+          "labelKey": "styles.wing_1.obsidian_velvet",
+          "primaryHex": "#262833",
+          "accentHex": "#8E2438"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "id": "wing_2",
+      "titleKey": "wings.wing_2.title",
+      "subtitleKey": "wings.wing_2.subtitle",
+      "cliffhangerKey": "wings.wing_2.cliffhanger",
+      "days": [
+        4,
+        5,
+        6
+      ],
+      "totalStarSpend": 34,
+      "styleOptions": [
+        {
+          "index": 0,
+          "themeId": "timurid_azure",
+          "labelKey": "styles.wing_2.timurid_azure",
+          "primaryHex": "#1B3B6F",
+          "accentHex": "#D4AF37"
+        },
+        {
+          "index": 1,
+          "themeId": "sunlit_silk",
+          "labelKey": "styles.wing_2.sunlit_silk",
+          "primaryHex": "#C85A32",
+          "accentHex": "#E8B954"
+        },
+        {
+          "index": 2,
+          "themeId": "obsidian_velvet",
+          "labelKey": "styles.wing_2.obsidian_velvet",
+          "primaryHex": "#262833",
+          "accentHex": "#8E2438"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "id": "wing_3",
+      "titleKey": "wings.wing_3.title",
+      "subtitleKey": "wings.wing_3.subtitle",
+      "cliffhangerKey": "wings.wing_3.cliffhanger",
+      "days": [
+        7,
+        8,
+        9
+      ],
+      "totalStarSpend": 34,
+      "styleOptions": [
+        {
+          "index": 0,
+          "themeId": "timurid_azure",
+          "labelKey": "styles.wing_3.timurid_azure",
+          "primaryHex": "#1B3B6F",
+          "accentHex": "#D4AF37"
+        },
+        {
+          "index": 1,
+          "themeId": "sunlit_silk",
+          "labelKey": "styles.wing_3.sunlit_silk",
+          "primaryHex": "#C85A32",
+          "accentHex": "#E8B954"
+        },
+        {
+          "index": 2,
+          "themeId": "obsidian_velvet",
+          "labelKey": "styles.wing_3.obsidian_velvet",
+          "primaryHex": "#262833",
+          "accentHex": "#8E2438"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "id": "wing_4",
+      "titleKey": "wings.wing_4.title",
+      "subtitleKey": "wings.wing_4.subtitle",
+      "cliffhangerKey": "wings.wing_4.cliffhanger",
+      "days": [
+        10,
+        11,
+        12
+      ],
+      "totalStarSpend": 36,
+      "styleOptions": [
+        {
+          "index": 0,
+          "themeId": "timurid_azure",
+          "labelKey": "styles.wing_4.timurid_azure",
+          "primaryHex": "#1B3B6F",
+          "accentHex": "#D4AF37"
+        },
+        {
+          "index": 1,
+          "themeId": "sunlit_silk",
+          "labelKey": "styles.wing_4.sunlit_silk",
+          "primaryHex": "#C85A32",
+          "accentHex": "#E8B954"
+        },
+        {
+          "index": 2,
+          "themeId": "obsidian_velvet",
+          "labelKey": "styles.wing_4.obsidian_velvet",
+          "primaryHex": "#262833",
+          "accentHex": "#8E2438"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "id": "wing_5",
+      "titleKey": "wings.wing_5.title",
+      "subtitleKey": "wings.wing_5.subtitle",
+      "cliffhangerKey": "wings.wing_5.cliffhanger",
+      "days": [
+        13,
+        14,
+        15
+      ],
+      "totalStarSpend": 44,
+      "styleOptions": [
+        {
+          "index": 0,
+          "themeId": "timurid_azure",
+          "labelKey": "styles.wing_5.timurid_azure",
+          "primaryHex": "#1B3B6F",
+          "accentHex": "#D4AF37"
+        },
+        {
+          "index": 1,
+          "themeId": "sunlit_silk",
+          "labelKey": "styles.wing_5.sunlit_silk",
+          "primaryHex": "#C85A32",
+          "accentHex": "#E8B954"
+        },
+        {
+          "index": 2,
+          "themeId": "obsidian_velvet",
+          "labelKey": "styles.wing_5.obsidian_velvet",
+          "primaryHex": "#262833",
+          "accentHex": "#8E2438"
+        }
+      ]
+    }
+  ],
+  "days": [
+    {
+      "day": 1,
+      "wingIndex": 1,
+      "titleKey": "days.day_1.title",
+      "completionChestStars": 2,
+      "evidenceOrderCount": 2,
+      "evidenceOrderStarsEach": 2,
+      "taskIds": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "day": 2,
+      "wingIndex": 1,
+      "titleKey": "days.day_2.title",
+      "completionChestStars": 2,
+      "evidenceOrderCount": 2,
+      "evidenceOrderStarsEach": 2,
+      "taskIds": [
+        "T07",
+        "T08",
+        "T09",
+        "T10",
+        "T11",
+        "T12"
+      ]
+    },
+    {
+      "day": 3,
+      "wingIndex": 1,
+      "titleKey": "days.day_3.title",
+      "completionChestStars": 2,
+      "evidenceOrderCount": 2,
+      "evidenceOrderStarsEach": 2,
+      "taskIds": [
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T18"
+      ]
+    },
+    {
+      "day": 4,
+      "wingIndex": 2,
+      "titleKey": "days.day_4.title",
+      "completionChestStars": 2,
+      "evidenceOrderCount": 2,
+      "evidenceOrderStarsEach": 2,
+      "taskIds": [
+        "T19",
+        "T20",
+        "T21",
+        "T22",
+        "T23",
+        "T24"
+      ]
+    },
+    {
+      "day": 5,
+      "wingIndex": 2,
+      "titleKey": "days.day_5.title",
+      "completionChestStars": 2,
+      "evidenceOrderCount": 2,
+      "evidenceOrderStarsEach": 2,
+      "taskIds": [
+        "T25",
+        "T26",
+        "T27",
+        "T28",
+        "T29",
+        "T30"
+      ]
+    },
+    {
+      "day": 6,
+      "wingIndex": 2,
+      "titleKey": "days.day_6.title",
+      "completionChestStars": 2,
+      "evidenceOrderCount": 2,
+      "evidenceOrderStarsEach": 2,
+      "taskIds": [
+        "T31",
+        "T32",
+        "T33",
+        "T34",
+        "T35",
+        "T36"
+      ]
+    },
+    {
+      "day": 7,
+      "wingIndex": 3,
+      "titleKey": "days.day_7.title",
+      "completionChestStars": 2,
+      "evidenceOrderCount": 2,
+      "evidenceOrderStarsEach": 2,
+      "taskIds": [
+        "T37",
+        "T38",
+        "T39",
+        "T40",
+        "T41",
+        "T42"
+      ]
+    },
+    {
+      "day": 8,
+      "wingIndex": 3,
+      "titleKey": "days.day_8.title",
+      "completionChestStars": 2,
+      "evidenceOrderCount": 2,
+      "evidenceOrderStarsEach": 2,
+      "taskIds": [
+        "T43",
+        "T44",
+        "T45",
+        "T46",
+        "T47",
+        "T48"
+      ]
+    },
+    {
+      "day": 9,
+      "wingIndex": 3,
+      "titleKey": "days.day_9.title",
+      "completionChestStars": 2,
+      "evidenceOrderCount": 2,
+      "evidenceOrderStarsEach": 2,
+      "taskIds": [
+        "T49",
+        "T50",
+        "T51",
+        "T52",
+        "T53",
+        "T54"
+      ]
+    },
+    {
+      "day": 10,
+      "wingIndex": 4,
+      "titleKey": "days.day_10.title",
+      "completionChestStars": 2,
+      "evidenceOrderCount": 2,
+      "evidenceOrderStarsEach": 2,
+      "taskIds": [
+        "T55",
+        "T56",
+        "T57",
+        "T58",
+        "T59",
+        "T60"
+      ]
+    },
+    {
+      "day": 11,
+      "wingIndex": 4,
+      "titleKey": "days.day_11.title",
+      "completionChestStars": 2,
+      "evidenceOrderCount": 2,
+      "evidenceOrderStarsEach": 2,
+      "taskIds": [
+        "T61",
+        "T62",
+        "T63",
+        "T64",
+        "T65",
+        "T66"
+      ]
+    },
+    {
+      "day": 12,
+      "wingIndex": 4,
+      "titleKey": "days.day_12.title",
+      "completionChestStars": 2,
+      "evidenceOrderCount": 2,
+      "evidenceOrderStarsEach": 2,
+      "taskIds": [
+        "T67",
+        "T68",
+        "T69",
+        "T70",
+        "T71",
+        "T72"
+      ]
+    },
+    {
+      "day": 13,
+      "wingIndex": 5,
+      "titleKey": "days.day_13.title",
+      "completionChestStars": 2,
+      "evidenceOrderCount": 2,
+      "evidenceOrderStarsEach": 2,
+      "taskIds": [
+        "T73",
+        "T74",
+        "T75",
+        "T76",
+        "T77",
+        "T78"
+      ]
+    },
+    {
+      "day": 14,
+      "wingIndex": 5,
+      "titleKey": "days.day_14.title",
+      "completionChestStars": 2,
+      "evidenceOrderCount": 2,
+      "evidenceOrderStarsEach": 2,
+      "taskIds": [
+        "T79",
+        "T80",
+        "T81",
+        "T82",
+        "T83",
+        "T84"
+      ]
+    },
+    {
+      "day": 15,
+      "wingIndex": 5,
+      "titleKey": "days.day_15.title",
+      "completionChestStars": 2,
+      "evidenceOrderCount": 2,
+      "evidenceOrderStarsEach": 2,
+      "taskIds": [
+        "T85",
+        "T86",
+        "T87",
+        "T88",
+        "T89",
+        "T90"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T01",
+      "wingIndex": 1,
+      "day": 1,
+      "orderInDay": 1,
+      "type": "STORY",
+      "titleKey": "tasks.T01.title",
+      "descKey": "tasks.T01.desc",
+      "coinCost": 0,
+      "starCost": 0,
+      "rewardXp": 25,
+      "rewardStars": 0,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": "gen_pantry_1",
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "iskandar",
+          "emotion": "SUSPICIOUS",
+          "lineKey": "dialogue.T01.0",
+          "choices": []
+        },
+        {
+          "speakerId": "timur",
+          "emotion": "NEUTRAL",
+          "lineKey": "dialogue.T01.1",
+          "choices": []
+        },
+        {
+          "speakerId": "kamila",
+          "emotion": "NEUTRAL",
+          "lineKey": "dialogue.T01.2",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T02",
+      "wingIndex": 1,
+      "day": 1,
+      "orderInDay": 2,
+      "type": "REPAIR",
+      "titleKey": "tasks.T02.title",
+      "descKey": "tasks.T02.desc",
+      "coinCost": 60,
+      "starCost": 0,
+      "rewardXp": 25,
+      "rewardStars": 1,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": null,
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": "clue_seal",
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "timur",
+          "emotion": "SUSPICIOUS",
+          "lineKey": "dialogue.T02.0",
+          "choices": []
+        },
+        {
+          "speakerId": "farhod",
+          "emotion": "NEUTRAL",
+          "lineKey": "dialogue.T02.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T03",
+      "wingIndex": 1,
+      "day": 1,
+      "orderInDay": 3,
+      "type": "DECOR",
+      "titleKey": "tasks.T03.title",
+      "descKey": "tasks.T03.desc",
+      "coinCost": 80,
+      "starCost": 0,
+      "rewardXp": 25,
+      "rewardStars": 1,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": "app_skillet_1",
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": true,
+      "styleOptions": [
+        {
+          "index": 0,
+          "themeId": "timurid_azure",
+          "labelKey": "styles.wing_1.timurid_azure",
+          "primaryHex": "#1B3B6F",
+          "accentHex": "#D4AF37"
+        },
+        {
+          "index": 1,
+          "themeId": "sunlit_silk",
+          "labelKey": "styles.wing_1.sunlit_silk",
+          "primaryHex": "#C85A32",
+          "accentHex": "#E8B954"
+        },
+        {
+          "index": 2,
+          "themeId": "obsidian_velvet",
+          "labelKey": "styles.wing_1.obsidian_velvet",
+          "primaryHex": "#262833",
+          "accentHex": "#8E2438"
+        }
+      ],
+      "dialogueBeats": [
+        {
+          "speakerId": "farhod",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T03.0",
+          "choices": []
+        },
+        {
+          "speakerId": "timur",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T03.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T04",
+      "wingIndex": 1,
+      "day": 1,
+      "orderInDay": 4,
+      "type": "EVIDENCE",
+      "titleKey": "tasks.T04.title",
+      "descKey": "tasks.T04.desc",
+      "coinCost": 105,
+      "starCost": 0,
+      "rewardXp": 30,
+      "rewardStars": 2,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": "gen_tea_1",
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": "clue_samovar_shard",
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "kamila",
+          "emotion": "SUSPICIOUS",
+          "lineKey": "dialogue.T04.0",
+          "choices": []
+        },
+        {
+          "speakerId": "timur",
+          "emotion": "NEUTRAL",
+          "lineKey": "dialogue.T04.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T05",
+      "wingIndex": 1,
+      "day": 1,
+      "orderInDay": 5,
+      "type": "REPAIR",
+      "titleKey": "tasks.T05.title",
+      "descKey": "tasks.T05.desc",
+      "coinCost": 135,
+      "starCost": 0,
+      "rewardXp": 30,
+      "rewardStars": 2,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": "app_samovar_1",
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "yasmin",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T05.0",
+          "choices": []
+        },
+        {
+          "speakerId": "timur",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T05.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T06",
+      "wingIndex": 1,
+      "day": 1,
+      "orderInDay": 6,
+      "type": "DECOR",
+      "titleKey": "tasks.T06.title",
+      "descKey": "tasks.T06.desc",
+      "coinCost": 0,
+      "starCost": 4,
+      "rewardXp": 35,
+      "rewardStars": 0,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 2,
+      "unlocksItemId": null,
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "timur",
+          "emotion": "SHOCKED",
+          "lineKey": "dialogue.T06.0",
+          "choices": []
+        },
+        {
+          "speakerId": "farhod",
+          "emotion": "SAD",
+          "lineKey": "dialogue.T06.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T07",
+      "wingIndex": 1,
+      "day": 2,
+      "orderInDay": 1,
+      "type": "REPAIR",
+      "titleKey": "tasks.T07.title",
+      "descKey": "tasks.T07.desc",
+      "coinCost": 75,
+      "starCost": 0,
+      "rewardXp": 30,
+      "rewardStars": 1,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": "gen_orchard_1",
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "yasmin",
+          "emotion": "NEUTRAL",
+          "lineKey": "dialogue.T07.0",
+          "choices": []
+        },
+        {
+          "speakerId": "timur",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T07.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T08",
+      "wingIndex": 1,
+      "day": 2,
+      "orderInDay": 2,
+      "type": "STORY",
+      "titleKey": "tasks.T08.title",
+      "descKey": "tasks.T08.desc",
+      "coinCost": 85,
+      "starCost": 0,
+      "rewardXp": 30,
+      "rewardStars": 2,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": null,
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": true,
+      "clueId": null,
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "nigora",
+          "emotion": "NEUTRAL",
+          "lineKey": "dialogue.T08.0",
+          "choices": []
+        },
+        {
+          "speakerId": "timur",
+          "emotion": "NEUTRAL",
+          "lineKey": "dialogue.T08.1",
+          "choices": [
+            {
+              "index": 0,
+              "tone": "empathetic",
+              "labelKey": "dialogue.T08.choice.0.label",
+              "responseKey": "dialogue.T08.choice.0.response",
+              "affinityDelta": 10
+            },
+            {
+              "index": 1,
+              "tone": "investigative",
+              "labelKey": "dialogue.T08.choice.1.label",
+              "responseKey": "dialogue.T08.choice.1.response",
+              "affinityDelta": 15
+            },
+            {
+              "index": 2,
+              "tone": "regal",
+              "labelKey": "dialogue.T08.choice.2.label",
+              "responseKey": "dialogue.T08.choice.2.response",
+              "affinityDelta": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T09",
+      "wingIndex": 1,
+      "day": 2,
+      "orderInDay": 3,
+      "type": "DECOR",
+      "titleKey": "tasks.T09.title",
+      "descKey": "tasks.T09.desc",
+      "coinCost": 95,
+      "starCost": 0,
+      "rewardXp": 30,
+      "rewardStars": 1,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": null,
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": true,
+      "styleOptions": [
+        {
+          "index": 0,
+          "themeId": "timurid_azure",
+          "labelKey": "styles.wing_1.timurid_azure",
+          "primaryHex": "#1B3B6F",
+          "accentHex": "#D4AF37"
+        },
+        {
+          "index": 1,
+          "themeId": "sunlit_silk",
+          "labelKey": "styles.wing_1.sunlit_silk",
+          "primaryHex": "#C85A32",
+          "accentHex": "#E8B954"
+        },
+        {
+          "index": 2,
+          "themeId": "obsidian_velvet",
+          "labelKey": "styles.wing_1.obsidian_velvet",
+          "primaryHex": "#262833",
+          "accentHex": "#8E2438"
+        }
+      ],
+      "dialogueBeats": [
+        {
+          "speakerId": "yasmin",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T09.0",
+          "choices": []
+        },
+        {
+          "speakerId": "timur",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T09.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T10",
+      "wingIndex": 1,
+      "day": 2,
+      "orderInDay": 4,
+      "type": "EVIDENCE",
+      "titleKey": "tasks.T10.title",
+      "descKey": "tasks.T10.desc",
+      "coinCost": 105,
+      "starCost": 0,
+      "rewardXp": 30,
+      "rewardStars": 1,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 10,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": null,
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "nigora",
+          "emotion": "SHOCKED",
+          "lineKey": "dialogue.T10.0",
+          "choices": []
+        },
+        {
+          "speakerId": "kamila",
+          "emotion": "SUSPICIOUS",
+          "lineKey": "dialogue.T10.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T11",
+      "wingIndex": 1,
+      "day": 2,
+      "orderInDay": 5,
+      "type": "REPAIR",
+      "titleKey": "tasks.T11.title",
+      "descKey": "tasks.T11.desc",
+      "coinCost": 120,
+      "starCost": 0,
+      "rewardXp": 35,
+      "rewardStars": 1,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": null,
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "farhod",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T11.0",
+          "choices": []
+        },
+        {
+          "speakerId": "timur",
+          "emotion": "NEUTRAL",
+          "lineKey": "dialogue.T11.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T12",
+      "wingIndex": 1,
+      "day": 2,
+      "orderInDay": 6,
+      "type": "DECOR",
+      "titleKey": "tasks.T12.title",
+      "descKey": "tasks.T12.desc",
+      "coinCost": 0,
+      "starCost": 8,
+      "rewardXp": 40,
+      "rewardStars": 0,
+      "rewardCoins": 0,
+      "rewardEnergy": 25,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": null,
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "timur",
+          "emotion": "SHOCKED",
+          "lineKey": "dialogue.T12.0",
+          "choices": []
+        },
+        {
+          "speakerId": "farhod",
+          "emotion": "SAD",
+          "lineKey": "dialogue.T12.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T13",
+      "wingIndex": 1,
+      "day": 3,
+      "orderInDay": 1,
+      "type": "STORY",
+      "titleKey": "tasks.T13.title",
+      "descKey": "tasks.T13.desc",
+      "coinCost": 100,
+      "starCost": 0,
+      "rewardXp": 30,
+      "rewardStars": 1,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": null,
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "iskandar",
+          "emotion": "SUSPICIOUS",
+          "lineKey": "dialogue.T13.0",
+          "choices": []
+        },
+        {
+          "speakerId": "kamila",
+          "emotion": "NEUTRAL",
+          "lineKey": "dialogue.T13.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T14",
+      "wingIndex": 1,
+      "day": 3,
+      "orderInDay": 2,
+      "type": "REPAIR",
+      "titleKey": "tasks.T14.title",
+      "descKey": "tasks.T14.desc",
+      "coinCost": 110,
+      "starCost": 0,
+      "rewardXp": 35,
+      "rewardStars": 1,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": null,
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "farhod",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T14.0",
+          "choices": []
+        },
+        {
+          "speakerId": "timur",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T14.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T15",
+      "wingIndex": 1,
+      "day": 3,
+      "orderInDay": 3,
+      "type": "EVIDENCE",
+      "titleKey": "tasks.T15.title",
+      "descKey": "tasks.T15.desc",
+      "coinCost": 120,
+      "starCost": 0,
+      "rewardXp": 35,
+      "rewardStars": 2,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": "pass_pomegranate_1",
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": "clue_spice_tin",
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "yasmin",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T15.0",
+          "choices": []
+        },
+        {
+          "speakerId": "nigora",
+          "emotion": "SUSPICIOUS",
+          "lineKey": "dialogue.T15.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T16",
+      "wingIndex": 1,
+      "day": 3,
+      "orderInDay": 4,
+      "type": "DECOR",
+      "titleKey": "tasks.T16.title",
+      "descKey": "tasks.T16.desc",
+      "coinCost": 130,
+      "starCost": 0,
+      "rewardXp": 35,
+      "rewardStars": 1,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": null,
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": true,
+      "styleOptions": [
+        {
+          "index": 0,
+          "themeId": "timurid_azure",
+          "labelKey": "styles.wing_1.timurid_azure",
+          "primaryHex": "#1B3B6F",
+          "accentHex": "#D4AF37"
+        },
+        {
+          "index": 1,
+          "themeId": "sunlit_silk",
+          "labelKey": "styles.wing_1.sunlit_silk",
+          "primaryHex": "#C85A32",
+          "accentHex": "#E8B954"
+        },
+        {
+          "index": 2,
+          "themeId": "obsidian_velvet",
+          "labelKey": "styles.wing_1.obsidian_velvet",
+          "primaryHex": "#262833",
+          "accentHex": "#8E2438"
+        }
+      ],
+      "dialogueBeats": [
+        {
+          "speakerId": "yasmin",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T16.0",
+          "choices": []
+        },
+        {
+          "speakerId": "timur",
+          "emotion": "NEUTRAL",
+          "lineKey": "dialogue.T16.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T17",
+      "wingIndex": 1,
+      "day": 3,
+      "orderInDay": 5,
+      "type": "STORY",
+      "titleKey": "tasks.T17.title",
+      "descKey": "tasks.T17.desc",
+      "coinCost": 140,
+      "starCost": 0,
+      "rewardXp": 35,
+      "rewardStars": 1,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": null,
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "nigora",
+          "emotion": "SHOCKED",
+          "lineKey": "dialogue.T17.0",
+          "choices": []
+        },
+        {
+          "speakerId": "timur",
+          "emotion": "SUSPICIOUS",
+          "lineKey": "dialogue.T17.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T18",
+      "wingIndex": 1,
+      "day": 3,
+      "orderInDay": 6,
+      "type": "STORY",
+      "titleKey": "tasks.T18.title",
+      "descKey": "tasks.T18.desc",
+      "coinCost": 0,
+      "starCost": 18,
+      "rewardXp": 45,
+      "rewardStars": 0,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 30,
+      "rewardCardPackStars": 3,
+      "unlocksItemId": null,
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "yasmin",
+          "emotion": "SHOCKED",
+          "lineKey": "dialogue.T18.0",
+          "choices": []
+        },
+        {
+          "speakerId": "timur",
+          "emotion": "SUSPICIOUS",
+          "lineKey": "dialogue.T18.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T19",
+      "wingIndex": 2,
+      "day": 4,
+      "orderInDay": 1,
+      "type": "STORY",
+      "titleKey": "tasks.T19.title",
+      "descKey": "tasks.T19.desc",
+      "coinCost": 0,
+      "starCost": 6,
+      "rewardXp": 35,
+      "rewardStars": 0,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": "gen_hearth_1",
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "davron",
+          "emotion": "SHOCKED",
+          "lineKey": "dialogue.T19.0",
+          "choices": []
+        },
+        {
+          "speakerId": "timur",
+          "emotion": "SUSPICIOUS",
+          "lineKey": "dialogue.T19.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T20",
+      "wingIndex": 2,
+      "day": 4,
+      "orderInDay": 2,
+      "type": "REPAIR",
+      "titleKey": "tasks.T20.title",
+      "descKey": "tasks.T20.desc",
+      "coinCost": 155,
+      "starCost": 0,
+      "rewardXp": 35,
+      "rewardStars": 1,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": "app_oven_1",
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "davron",
+          "emotion": "SAD",
+          "lineKey": "dialogue.T20.0",
+          "choices": []
+        },
+        {
+          "speakerId": "kamila",
+          "emotion": "NEUTRAL",
+          "lineKey": "dialogue.T20.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T21",
+      "wingIndex": 2,
+      "day": 4,
+      "orderInDay": 3,
+      "type": "EVIDENCE",
+      "titleKey": "tasks.T21.title",
+      "descKey": "tasks.T21.desc",
+      "coinCost": 170,
+      "starCost": 0,
+      "rewardXp": 35,
+      "rewardStars": 2,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": null,
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": "clue_ash",
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "kamila",
+          "emotion": "SHOCKED",
+          "lineKey": "dialogue.T21.0",
+          "choices": []
+        },
+        {
+          "speakerId": "davron",
+          "emotion": "NEUTRAL",
+          "lineKey": "dialogue.T21.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T22",
+      "wingIndex": 2,
+      "day": 4,
+      "orderInDay": 4,
+      "type": "REPAIR",
+      "titleKey": "tasks.T22.title",
+      "descKey": "tasks.T22.desc",
+      "coinCost": 190,
+      "starCost": 0,
+      "rewardXp": 35,
+      "rewardStars": 1,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": "app_mortar_1",
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "davron",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T22.0",
+          "choices": []
+        },
+        {
+          "speakerId": "timur",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T22.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T23",
+      "wingIndex": 2,
+      "day": 4,
+      "orderInDay": 5,
+      "type": "STORY",
+      "titleKey": "tasks.T23.title",
+      "descKey": "tasks.T23.desc",
+      "coinCost": 205,
+      "starCost": 0,
+      "rewardXp": 40,
+      "rewardStars": 2,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": null,
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "davron",
+          "emotion": "SAD",
+          "lineKey": "dialogue.T23.0",
+          "choices": []
+        },
+        {
+          "speakerId": "timur",
+          "emotion": "SAD",
+          "lineKey": "dialogue.T23.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T24",
+      "wingIndex": 2,
+      "day": 4,
+      "orderInDay": 6,
+      "type": "DECOR",
+      "titleKey": "tasks.T24.title",
+      "descKey": "tasks.T24.desc",
+      "coinCost": 0,
+      "starCost": 6,
+      "rewardXp": 45,
+      "rewardStars": 0,
+      "rewardCoins": 0,
+      "rewardEnergy": 25,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": null,
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": true,
+      "styleOptions": [
+        {
+          "index": 0,
+          "themeId": "timurid_azure",
+          "labelKey": "styles.wing_2.timurid_azure",
+          "primaryHex": "#1B3B6F",
+          "accentHex": "#D4AF37"
+        },
+        {
+          "index": 1,
+          "themeId": "sunlit_silk",
+          "labelKey": "styles.wing_2.sunlit_silk",
+          "primaryHex": "#C85A32",
+          "accentHex": "#E8B954"
+        },
+        {
+          "index": 2,
+          "themeId": "obsidian_velvet",
+          "labelKey": "styles.wing_2.obsidian_velvet",
+          "primaryHex": "#262833",
+          "accentHex": "#8E2438"
+        }
+      ],
+      "dialogueBeats": [
+        {
+          "speakerId": "kamila",
+          "emotion": "SUSPICIOUS",
+          "lineKey": "dialogue.T24.0",
+          "choices": []
+        },
+        {
+          "speakerId": "timur",
+          "emotion": "SUSPICIOUS",
+          "lineKey": "dialogue.T24.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T25",
+      "wingIndex": 2,
+      "day": 5,
+      "orderInDay": 1,
+      "type": "REPAIR",
+      "titleKey": "tasks.T25.title",
+      "descKey": "tasks.T25.desc",
+      "coinCost": 150,
+      "starCost": 0,
+      "rewardXp": 35,
+      "rewardStars": 1,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": null,
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "farhod",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T25.0",
+          "choices": []
+        },
+        {
+          "speakerId": "davron",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T25.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T26",
+      "wingIndex": 2,
+      "day": 5,
+      "orderInDay": 2,
+      "type": "DECOR",
+      "titleKey": "tasks.T26.title",
+      "descKey": "tasks.T26.desc",
+      "coinCost": 160,
+      "starCost": 0,
+      "rewardXp": 35,
+      "rewardStars": 1,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": null,
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": true,
+      "styleOptions": [
+        {
+          "index": 0,
+          "themeId": "timurid_azure",
+          "labelKey": "styles.wing_2.timurid_azure",
+          "primaryHex": "#1B3B6F",
+          "accentHex": "#D4AF37"
+        },
+        {
+          "index": 1,
+          "themeId": "sunlit_silk",
+          "labelKey": "styles.wing_2.sunlit_silk",
+          "primaryHex": "#C85A32",
+          "accentHex": "#E8B954"
+        },
+        {
+          "index": 2,
+          "themeId": "obsidian_velvet",
+          "labelKey": "styles.wing_2.obsidian_velvet",
+          "primaryHex": "#262833",
+          "accentHex": "#8E2438"
+        }
+      ],
+      "dialogueBeats": [
+        {
+          "speakerId": "davron",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T26.0",
+          "choices": []
+        },
+        {
+          "speakerId": "timur",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T26.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T27",
+      "wingIndex": 2,
+      "day": 5,
+      "orderInDay": 3,
+      "type": "EVIDENCE",
+      "titleKey": "tasks.T27.title",
+      "descKey": "tasks.T27.desc",
+      "coinCost": 170,
+      "starCost": 0,
+      "rewardXp": 40,
+      "rewardStars": 2,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": "pass_herb_box_1",
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": "clue_tinder_resin",
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "nigora",
+          "emotion": "SHOCKED",
+          "lineKey": "dialogue.T27.0",
+          "choices": []
+        },
+        {
+          "speakerId": "timur",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T27.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T28",
+      "wingIndex": 2,
+      "day": 5,
+      "orderInDay": 4,
+      "type": "REPAIR",
+      "titleKey": "tasks.T28.title",
+      "descKey": "tasks.T28.desc",
+      "coinCost": 180,
+      "starCost": 0,
+      "rewardXp": 40,
+      "rewardStars": 1,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": null,
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "farhod",
+          "emotion": "NEUTRAL",
+          "lineKey": "dialogue.T28.0",
+          "choices": []
+        },
+        {
+          "speakerId": "davron",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T28.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T29",
+      "wingIndex": 2,
+      "day": 5,
+      "orderInDay": 5,
+      "type": "STORY",
+      "titleKey": "tasks.T29.title",
+      "descKey": "tasks.T29.desc",
+      "coinCost": 190,
+      "starCost": 0,
+      "rewardXp": 40,
+      "rewardStars": 1,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": null,
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "farhod",
+          "emotion": "SAD",
+          "lineKey": "dialogue.T29.0",
+          "choices": []
+        },
+        {
+          "speakerId": "timur",
+          "emotion": "SAD",
+          "lineKey": "dialogue.T29.1",
+          "choices": [
+            {
+              "index": 0,
+              "tone": "empathetic",
+              "labelKey": "dialogue.T29.choice.0.label",
+              "responseKey": "dialogue.T29.choice.0.response",
+              "affinityDelta": 15
+            },
+            {
+              "index": 1,
+              "tone": "investigative",
+              "labelKey": "dialogue.T29.choice.1.label",
+              "responseKey": "dialogue.T29.choice.1.response",
+              "affinityDelta": 10
+            },
+            {
+              "index": 2,
+              "tone": "regal",
+              "labelKey": "dialogue.T29.choice.2.label",
+              "responseKey": "dialogue.T29.choice.2.response",
+              "affinityDelta": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T30",
+      "wingIndex": 2,
+      "day": 5,
+      "orderInDay": 6,
+      "type": "DECOR",
+      "titleKey": "tasks.T30.title",
+      "descKey": "tasks.T30.desc",
+      "coinCost": 0,
+      "starCost": 8,
+      "rewardXp": 45,
+      "rewardStars": 0,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 20,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": null,
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": true,
+      "styleOptions": [
+        {
+          "index": 0,
+          "themeId": "timurid_azure",
+          "labelKey": "styles.wing_2.timurid_azure",
+          "primaryHex": "#1B3B6F",
+          "accentHex": "#D4AF37"
+        },
+        {
+          "index": 1,
+          "themeId": "sunlit_silk",
+          "labelKey": "styles.wing_2.sunlit_silk",
+          "primaryHex": "#C85A32",
+          "accentHex": "#E8B954"
+        },
+        {
+          "index": 2,
+          "themeId": "obsidian_velvet",
+          "labelKey": "styles.wing_2.obsidian_velvet",
+          "primaryHex": "#262833",
+          "accentHex": "#8E2438"
+        }
+      ],
+      "dialogueBeats": [
+        {
+          "speakerId": "iskandar",
+          "emotion": "SUSPICIOUS",
+          "lineKey": "dialogue.T30.0",
+          "choices": []
+        },
+        {
+          "speakerId": "kamila",
+          "emotion": "NEUTRAL",
+          "lineKey": "dialogue.T30.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T31",
+      "wingIndex": 2,
+      "day": 6,
+      "orderInDay": 1,
+      "type": "EVIDENCE",
+      "titleKey": "tasks.T31.title",
+      "descKey": "tasks.T31.desc",
+      "coinCost": 175,
+      "starCost": 0,
+      "rewardXp": 40,
+      "rewardStars": 2,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": null,
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "nigora",
+          "emotion": "SHOCKED",
+          "lineKey": "dialogue.T31.0",
+          "choices": []
+        },
+        {
+          "speakerId": "davron",
+          "emotion": "SAD",
+          "lineKey": "dialogue.T31.1",
+          "choices": []
+        },
+        {
+          "speakerId": "timur",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T31.2",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T32",
+      "wingIndex": 2,
+      "day": 6,
+      "orderInDay": 2,
+      "type": "REPAIR",
+      "titleKey": "tasks.T32.title",
+      "descKey": "tasks.T32.desc",
+      "coinCost": 185,
+      "starCost": 0,
+      "rewardXp": 40,
+      "rewardStars": 1,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": "app_kazan_1",
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "davron",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T32.0",
+          "choices": []
+        },
+        {
+          "speakerId": "timur",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T32.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T33",
+      "wingIndex": 2,
+      "day": 6,
+      "orderInDay": 3,
+      "type": "DECOR",
+      "titleKey": "tasks.T33.title",
+      "descKey": "tasks.T33.desc",
+      "coinCost": 195,
+      "starCost": 0,
+      "rewardXp": 40,
+      "rewardStars": 1,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": "app_skillet_2",
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "davron",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T33.0",
+          "choices": []
+        },
+        {
+          "speakerId": "timur",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T33.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T34",
+      "wingIndex": 2,
+      "day": 6,
+      "orderInDay": 4,
+      "type": "STORY",
+      "titleKey": "tasks.T34.title",
+      "descKey": "tasks.T34.desc",
+      "coinCost": 205,
+      "starCost": 0,
+      "rewardXp": 40,
+      "rewardStars": 1,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": null,
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "farhod",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T34.0",
+          "choices": []
+        },
+        {
+          "speakerId": "iskandar",
+          "emotion": "SUSPICIOUS",
+          "lineKey": "dialogue.T34.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T35",
+      "wingIndex": 2,
+      "day": 6,
+      "orderInDay": 5,
+      "type": "REPAIR",
+      "titleKey": "tasks.T35.title",
+      "descKey": "tasks.T35.desc",
+      "coinCost": 220,
+      "starCost": 0,
+      "rewardXp": 45,
+      "rewardStars": 1,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": "app_oven_2",
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "timur",
+          "emotion": "SUSPICIOUS",
+          "lineKey": "dialogue.T35.0",
+          "choices": []
+        },
+        {
+          "speakerId": "davron",
+          "emotion": "NEUTRAL",
+          "lineKey": "dialogue.T35.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T36",
+      "wingIndex": 2,
+      "day": 6,
+      "orderInDay": 6,
+      "type": "STORY",
+      "titleKey": "tasks.T36.title",
+      "descKey": "tasks.T36.desc",
+      "coinCost": 0,
+      "starCost": 14,
+      "rewardXp": 50,
+      "rewardStars": 0,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 40,
+      "rewardCardPackStars": 4,
+      "unlocksItemId": null,
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "yasmin",
+          "emotion": "SHOCKED",
+          "lineKey": "dialogue.T36.0",
+          "choices": []
+        },
+        {
+          "speakerId": "timur",
+          "emotion": "SUSPICIOUS",
+          "lineKey": "dialogue.T36.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T37",
+      "wingIndex": 3,
+      "day": 7,
+      "orderInDay": 1,
+      "type": "STORY",
+      "titleKey": "tasks.T37.title",
+      "descKey": "tasks.T37.desc",
+      "coinCost": 0,
+      "starCost": 8,
+      "rewardXp": 40,
+      "rewardStars": 0,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": "gen_tableware_1",
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "yasmin",
+          "emotion": "SAD",
+          "lineKey": "dialogue.T37.0",
+          "choices": []
+        },
+        {
+          "speakerId": "timur",
+          "emotion": "NEUTRAL",
+          "lineKey": "dialogue.T37.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T38",
+      "wingIndex": 3,
+      "day": 7,
+      "orderInDay": 2,
+      "type": "REPAIR",
+      "titleKey": "tasks.T38.title",
+      "descKey": "tasks.T38.desc",
+      "coinCost": 250,
+      "starCost": 0,
+      "rewardXp": 40,
+      "rewardStars": 1,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": null,
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "yasmin",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T38.0",
+          "choices": []
+        },
+        {
+          "speakerId": "timur",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T38.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T39",
+      "wingIndex": 3,
+      "day": 7,
+      "orderInDay": 3,
+      "type": "EVIDENCE",
+      "titleKey": "tasks.T39.title",
+      "descKey": "tasks.T39.desc",
+      "coinCost": 270,
+      "starCost": 0,
+      "rewardXp": 40,
+      "rewardStars": 2,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": null,
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": "clue_soil",
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "yasmin",
+          "emotion": "SUSPICIOUS",
+          "lineKey": "dialogue.T39.0",
+          "choices": []
+        },
+        {
+          "speakerId": "kamila",
+          "emotion": "NEUTRAL",
+          "lineKey": "dialogue.T39.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T40",
+      "wingIndex": 3,
+      "day": 7,
+      "orderInDay": 4,
+      "type": "REPAIR",
+      "titleKey": "tasks.T40.title",
+      "descKey": "tasks.T40.desc",
+      "coinCost": 290,
+      "starCost": 0,
+      "rewardXp": 40,
+      "rewardStars": 1,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": "app_mortar_2",
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "yasmin",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T40.0",
+          "choices": []
+        },
+        {
+          "speakerId": "timur",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T40.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T41",
+      "wingIndex": 3,
+      "day": 7,
+      "orderInDay": 5,
+      "type": "STORY",
+      "titleKey": "tasks.T41.title",
+      "descKey": "tasks.T41.desc",
+      "coinCost": 310,
+      "starCost": 0,
+      "rewardXp": 45,
+      "rewardStars": 2,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": null,
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "yasmin",
+          "emotion": "SAD",
+          "lineKey": "dialogue.T41.0",
+          "choices": []
+        },
+        {
+          "speakerId": "timur",
+          "emotion": "SUSPICIOUS",
+          "lineKey": "dialogue.T41.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T42",
+      "wingIndex": 3,
+      "day": 7,
+      "orderInDay": 6,
+      "type": "DECOR",
+      "titleKey": "tasks.T42.title",
+      "descKey": "tasks.T42.desc",
+      "coinCost": 0,
+      "starCost": 6,
+      "rewardXp": 50,
+      "rewardStars": 0,
+      "rewardCoins": 0,
+      "rewardEnergy": 30,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": null,
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": true,
+      "styleOptions": [
+        {
+          "index": 0,
+          "themeId": "timurid_azure",
+          "labelKey": "styles.wing_3.timurid_azure",
+          "primaryHex": "#1B3B6F",
+          "accentHex": "#D4AF37"
+        },
+        {
+          "index": 1,
+          "themeId": "sunlit_silk",
+          "labelKey": "styles.wing_3.sunlit_silk",
+          "primaryHex": "#C85A32",
+          "accentHex": "#E8B954"
+        },
+        {
+          "index": 2,
+          "themeId": "obsidian_velvet",
+          "labelKey": "styles.wing_3.obsidian_velvet",
+          "primaryHex": "#262833",
+          "accentHex": "#8E2438"
+        }
+      ],
+      "dialogueBeats": [
+        {
+          "speakerId": "timur",
+          "emotion": "SHOCKED",
+          "lineKey": "dialogue.T42.0",
+          "choices": []
+        },
+        {
+          "speakerId": "yasmin",
+          "emotion": "SUSPICIOUS",
+          "lineKey": "dialogue.T42.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T43",
+      "wingIndex": 3,
+      "day": 8,
+      "orderInDay": 1,
+      "type": "REPAIR",
+      "titleKey": "tasks.T43.title",
+      "descKey": "tasks.T43.desc",
+      "coinCost": 225,
+      "starCost": 0,
+      "rewardXp": 40,
+      "rewardStars": 1,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": "pass_pomegranate_2",
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "yasmin",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T43.0",
+          "choices": []
+        },
+        {
+          "speakerId": "timur",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T43.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T44",
+      "wingIndex": 3,
+      "day": 8,
+      "orderInDay": 2,
+      "type": "DECOR",
+      "titleKey": "tasks.T44.title",
+      "descKey": "tasks.T44.desc",
+      "coinCost": 240,
+      "starCost": 0,
+      "rewardXp": 40,
+      "rewardStars": 1,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": null,
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": true,
+      "styleOptions": [
+        {
+          "index": 0,
+          "themeId": "timurid_azure",
+          "labelKey": "styles.wing_3.timurid_azure",
+          "primaryHex": "#1B3B6F",
+          "accentHex": "#D4AF37"
+        },
+        {
+          "index": 1,
+          "themeId": "sunlit_silk",
+          "labelKey": "styles.wing_3.sunlit_silk",
+          "primaryHex": "#C85A32",
+          "accentHex": "#E8B954"
+        },
+        {
+          "index": 2,
+          "themeId": "obsidian_velvet",
+          "labelKey": "styles.wing_3.obsidian_velvet",
+          "primaryHex": "#262833",
+          "accentHex": "#8E2438"
+        }
+      ],
+      "dialogueBeats": [
+        {
+          "speakerId": "yasmin",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T44.0",
+          "choices": []
+        },
+        {
+          "speakerId": "timur",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T44.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T45",
+      "wingIndex": 3,
+      "day": 8,
+      "orderInDay": 3,
+      "type": "EVIDENCE",
+      "titleKey": "tasks.T45.title",
+      "descKey": "tasks.T45.desc",
+      "coinCost": 250,
+      "starCost": 0,
+      "rewardXp": 45,
+      "rewardStars": 2,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": null,
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": "clue_vial_stop",
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "kamila",
+          "emotion": "SHOCKED",
+          "lineKey": "dialogue.T45.0",
+          "choices": []
+        },
+        {
+          "speakerId": "timur",
+          "emotion": "SUSPICIOUS",
+          "lineKey": "dialogue.T45.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T46",
+      "wingIndex": 3,
+      "day": 8,
+      "orderInDay": 4,
+      "type": "REPAIR",
+      "titleKey": "tasks.T46.title",
+      "descKey": "tasks.T46.desc",
+      "coinCost": 265,
+      "starCost": 0,
+      "rewardXp": 45,
+      "rewardStars": 1,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": "app_samovar_2",
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "yasmin",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T46.0",
+          "choices": []
+        },
+        {
+          "speakerId": "timur",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T46.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T47",
+      "wingIndex": 3,
+      "day": 8,
+      "orderInDay": 5,
+      "type": "STORY",
+      "titleKey": "tasks.T47.title",
+      "descKey": "tasks.T47.desc",
+      "coinCost": 280,
+      "starCost": 0,
+      "rewardXp": 45,
+      "rewardStars": 1,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": null,
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "kamila",
+          "emotion": "SUSPICIOUS",
+          "lineKey": "dialogue.T47.0",
+          "choices": []
+        },
+        {
+          "speakerId": "farhod",
+          "emotion": "NEUTRAL",
+          "lineKey": "dialogue.T47.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T48",
+      "wingIndex": 3,
+      "day": 8,
+      "orderInDay": 6,
+      "type": "DECOR",
+      "titleKey": "tasks.T48.title",
+      "descKey": "tasks.T48.desc",
+      "coinCost": 0,
+      "starCost": 8,
+      "rewardXp": 50,
+      "rewardStars": 0,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 25,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": null,
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": true,
+      "styleOptions": [
+        {
+          "index": 0,
+          "themeId": "timurid_azure",
+          "labelKey": "styles.wing_3.timurid_azure",
+          "primaryHex": "#1B3B6F",
+          "accentHex": "#D4AF37"
+        },
+        {
+          "index": 1,
+          "themeId": "sunlit_silk",
+          "labelKey": "styles.wing_3.sunlit_silk",
+          "primaryHex": "#C85A32",
+          "accentHex": "#E8B954"
+        },
+        {
+          "index": 2,
+          "themeId": "obsidian_velvet",
+          "labelKey": "styles.wing_3.obsidian_velvet",
+          "primaryHex": "#262833",
+          "accentHex": "#8E2438"
+        }
+      ],
+      "dialogueBeats": [
+        {
+          "speakerId": "timur",
+          "emotion": "SHOCKED",
+          "lineKey": "dialogue.T48.0",
+          "choices": []
+        },
+        {
+          "speakerId": "yasmin",
+          "emotion": "SUSPICIOUS",
+          "lineKey": "dialogue.T48.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T49",
+      "wingIndex": 3,
+      "day": 9,
+      "orderInDay": 1,
+      "type": "REPAIR",
+      "titleKey": "tasks.T49.title",
+      "descKey": "tasks.T49.desc",
+      "coinCost": 255,
+      "starCost": 0,
+      "rewardXp": 45,
+      "rewardStars": 1,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": null,
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "farhod",
+          "emotion": "NEUTRAL",
+          "lineKey": "dialogue.T49.0",
+          "choices": []
+        },
+        {
+          "speakerId": "timur",
+          "emotion": "NEUTRAL",
+          "lineKey": "dialogue.T49.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T50",
+      "wingIndex": 3,
+      "day": 9,
+      "orderInDay": 2,
+      "type": "EVIDENCE",
+      "titleKey": "tasks.T50.title",
+      "descKey": "tasks.T50.desc",
+      "coinCost": 265,
+      "starCost": 0,
+      "rewardXp": 45,
+      "rewardStars": 2,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": null,
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "nigora",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T50.0",
+          "choices": []
+        },
+        {
+          "speakerId": "yasmin",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T50.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T51",
+      "wingIndex": 3,
+      "day": 9,
+      "orderInDay": 3,
+      "type": "DECOR",
+      "titleKey": "tasks.T51.title",
+      "descKey": "tasks.T51.desc",
+      "coinCost": 280,
+      "starCost": 0,
+      "rewardXp": 45,
+      "rewardStars": 1,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": "pass_herb_box_2",
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "yasmin",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T51.0",
+          "choices": []
+        },
+        {
+          "speakerId": "timur",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T51.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T52",
+      "wingIndex": 3,
+      "day": 9,
+      "orderInDay": 4,
+      "type": "STORY",
+      "titleKey": "tasks.T52.title",
+      "descKey": "tasks.T52.desc",
+      "coinCost": 295,
+      "starCost": 0,
+      "rewardXp": 45,
+      "rewardStars": 1,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": null,
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "yasmin",
+          "emotion": "SAD",
+          "lineKey": "dialogue.T52.0",
+          "choices": []
+        },
+        {
+          "speakerId": "timur",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T52.1",
+          "choices": [
+            {
+              "index": 0,
+              "tone": "empathetic",
+              "labelKey": "dialogue.T52.choice.0.label",
+              "responseKey": "dialogue.T52.choice.0.response",
+              "affinityDelta": 15
+            },
+            {
+              "index": 1,
+              "tone": "investigative",
+              "labelKey": "dialogue.T52.choice.1.label",
+              "responseKey": "dialogue.T52.choice.1.response",
+              "affinityDelta": 10
+            },
+            {
+              "index": 2,
+              "tone": "regal",
+              "labelKey": "dialogue.T52.choice.2.label",
+              "responseKey": "dialogue.T52.choice.2.response",
+              "affinityDelta": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T53",
+      "wingIndex": 3,
+      "day": 9,
+      "orderInDay": 5,
+      "type": "REPAIR",
+      "titleKey": "tasks.T53.title",
+      "descKey": "tasks.T53.desc",
+      "coinCost": 305,
+      "starCost": 0,
+      "rewardXp": 50,
+      "rewardStars": 1,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": "app_kazan_2",
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "davron",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T53.0",
+          "choices": []
+        },
+        {
+          "speakerId": "timur",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T53.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T54",
+      "wingIndex": 3,
+      "day": 9,
+      "orderInDay": 6,
+      "type": "STORY",
+      "titleKey": "tasks.T54.title",
+      "descKey": "tasks.T54.desc",
+      "coinCost": 0,
+      "starCost": 12,
+      "rewardXp": 55,
+      "rewardStars": 0,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 50,
+      "rewardCardPackStars": 4,
+      "unlocksItemId": null,
+      "unlocksPantrySlots": 1,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "kamila",
+          "emotion": "SUSPICIOUS",
+          "lineKey": "dialogue.T54.0",
+          "choices": []
+        },
+        {
+          "speakerId": "timur",
+          "emotion": "SUSPICIOUS",
+          "lineKey": "dialogue.T54.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T55",
+      "wingIndex": 4,
+      "day": 10,
+      "orderInDay": 1,
+      "type": "STORY",
+      "titleKey": "tasks.T55.title",
+      "descKey": "tasks.T55.desc",
+      "coinCost": 0,
+      "starCost": 10,
+      "rewardXp": 45,
+      "rewardStars": 0,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": "gen_cellar_1",
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "farhod",
+          "emotion": "NEUTRAL",
+          "lineKey": "dialogue.T55.0",
+          "choices": []
+        },
+        {
+          "speakerId": "timur",
+          "emotion": "NEUTRAL",
+          "lineKey": "dialogue.T55.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T56",
+      "wingIndex": 4,
+      "day": 10,
+      "orderInDay": 2,
+      "type": "REPAIR",
+      "titleKey": "tasks.T56.title",
+      "descKey": "tasks.T56.desc",
+      "coinCost": 360,
+      "starCost": 0,
+      "rewardXp": 45,
+      "rewardStars": 1,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": null,
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "timur",
+          "emotion": "SUSPICIOUS",
+          "lineKey": "dialogue.T56.0",
+          "choices": []
+        },
+        {
+          "speakerId": "nigora",
+          "emotion": "NEUTRAL",
+          "lineKey": "dialogue.T56.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T57",
+      "wingIndex": 4,
+      "day": 10,
+      "orderInDay": 3,
+      "type": "EVIDENCE",
+      "titleKey": "tasks.T57.title",
+      "descKey": "tasks.T57.desc",
+      "coinCost": 380,
+      "starCost": 0,
+      "rewardXp": 45,
+      "rewardStars": 2,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": null,
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": "clue_crest_fragment",
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "timur",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T57.0",
+          "choices": []
+        },
+        {
+          "speakerId": "nigora",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T57.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T58",
+      "wingIndex": 4,
+      "day": 10,
+      "orderInDay": 4,
+      "type": "REPAIR",
+      "titleKey": "tasks.T58.title",
+      "descKey": "tasks.T58.desc",
+      "coinCost": 400,
+      "starCost": 0,
+      "rewardXp": 45,
+      "rewardStars": 1,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": null,
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "davron",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T58.0",
+          "choices": []
+        },
+        {
+          "speakerId": "timur",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T58.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T59",
+      "wingIndex": 4,
+      "day": 10,
+      "orderInDay": 5,
+      "type": "STORY",
+      "titleKey": "tasks.T59.title",
+      "descKey": "tasks.T59.desc",
+      "coinCost": 420,
+      "starCost": 0,
+      "rewardXp": 50,
+      "rewardStars": 2,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": null,
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "nigora",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T59.0",
+          "choices": []
+        },
+        {
+          "speakerId": "farhod",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T59.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T60",
+      "wingIndex": 4,
+      "day": 10,
+      "orderInDay": 6,
+      "type": "DECOR",
+      "titleKey": "tasks.T60.title",
+      "descKey": "tasks.T60.desc",
+      "coinCost": 0,
+      "starCost": 6,
+      "rewardXp": 55,
+      "rewardStars": 0,
+      "rewardCoins": 0,
+      "rewardEnergy": 35,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": null,
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": true,
+      "styleOptions": [
+        {
+          "index": 0,
+          "themeId": "timurid_azure",
+          "labelKey": "styles.wing_4.timurid_azure",
+          "primaryHex": "#1B3B6F",
+          "accentHex": "#D4AF37"
+        },
+        {
+          "index": 1,
+          "themeId": "sunlit_silk",
+          "labelKey": "styles.wing_4.sunlit_silk",
+          "primaryHex": "#C85A32",
+          "accentHex": "#E8B954"
+        },
+        {
+          "index": 2,
+          "themeId": "obsidian_velvet",
+          "labelKey": "styles.wing_4.obsidian_velvet",
+          "primaryHex": "#262833",
+          "accentHex": "#8E2438"
+        }
+      ],
+      "dialogueBeats": [
+        {
+          "speakerId": "timur",
+          "emotion": "SHOCKED",
+          "lineKey": "dialogue.T60.0",
+          "choices": []
+        },
+        {
+          "speakerId": "nigora",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T60.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T61",
+      "wingIndex": 4,
+      "day": 11,
+      "orderInDay": 1,
+      "type": "REPAIR",
+      "titleKey": "tasks.T61.title",
+      "descKey": "tasks.T61.desc",
+      "coinCost": 315,
+      "starCost": 0,
+      "rewardXp": 45,
+      "rewardStars": 1,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": "gen_cellar_2",
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "davron",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T61.0",
+          "choices": []
+        },
+        {
+          "speakerId": "timur",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T61.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T62",
+      "wingIndex": 4,
+      "day": 11,
+      "orderInDay": 2,
+      "type": "DECOR",
+      "titleKey": "tasks.T62.title",
+      "descKey": "tasks.T62.desc",
+      "coinCost": 330,
+      "starCost": 0,
+      "rewardXp": 45,
+      "rewardStars": 1,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": null,
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": true,
+      "styleOptions": [
+        {
+          "index": 0,
+          "themeId": "timurid_azure",
+          "labelKey": "styles.wing_4.timurid_azure",
+          "primaryHex": "#1B3B6F",
+          "accentHex": "#D4AF37"
+        },
+        {
+          "index": 1,
+          "themeId": "sunlit_silk",
+          "labelKey": "styles.wing_4.sunlit_silk",
+          "primaryHex": "#C85A32",
+          "accentHex": "#E8B954"
+        },
+        {
+          "index": 2,
+          "themeId": "obsidian_velvet",
+          "labelKey": "styles.wing_4.obsidian_velvet",
+          "primaryHex": "#262833",
+          "accentHex": "#8E2438"
+        }
+      ],
+      "dialogueBeats": [
+        {
+          "speakerId": "yasmin",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T62.0",
+          "choices": []
+        },
+        {
+          "speakerId": "timur",
+          "emotion": "NEUTRAL",
+          "lineKey": "dialogue.T62.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T63",
+      "wingIndex": 4,
+      "day": 11,
+      "orderInDay": 3,
+      "type": "EVIDENCE",
+      "titleKey": "tasks.T63.title",
+      "descKey": "tasks.T63.desc",
+      "coinCost": 345,
+      "starCost": 0,
+      "rewardXp": 50,
+      "rewardStars": 2,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": null,
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": "clue_goblet_residue",
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "yasmin",
+          "emotion": "SHOCKED",
+          "lineKey": "dialogue.T63.0",
+          "choices": []
+        },
+        {
+          "speakerId": "kamila",
+          "emotion": "SUSPICIOUS",
+          "lineKey": "dialogue.T63.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T64",
+      "wingIndex": 4,
+      "day": 11,
+      "orderInDay": 4,
+      "type": "REPAIR",
+      "titleKey": "tasks.T64.title",
+      "descKey": "tasks.T64.desc",
+      "coinCost": 355,
+      "starCost": 0,
+      "rewardXp": 50,
+      "rewardStars": 1,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": null,
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "farhod",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T64.0",
+          "choices": []
+        },
+        {
+          "speakerId": "kamila",
+          "emotion": "NEUTRAL",
+          "lineKey": "dialogue.T64.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T65",
+      "wingIndex": 4,
+      "day": 11,
+      "orderInDay": 5,
+      "type": "STORY",
+      "titleKey": "tasks.T65.title",
+      "descKey": "tasks.T65.desc",
+      "coinCost": 375,
+      "starCost": 0,
+      "rewardXp": 50,
+      "rewardStars": 1,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": null,
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "kamila",
+          "emotion": "NEUTRAL",
+          "lineKey": "dialogue.T65.0",
+          "choices": []
+        },
+        {
+          "speakerId": "timur",
+          "emotion": "NEUTRAL",
+          "lineKey": "dialogue.T65.1",
+          "choices": [
+            {
+              "index": 0,
+              "tone": "empathetic",
+              "labelKey": "dialogue.T65.choice.0.label",
+              "responseKey": "dialogue.T65.choice.0.response",
+              "affinityDelta": 10
+            },
+            {
+              "index": 1,
+              "tone": "investigative",
+              "labelKey": "dialogue.T65.choice.1.label",
+              "responseKey": "dialogue.T65.choice.1.response",
+              "affinityDelta": 15
+            },
+            {
+              "index": 2,
+              "tone": "regal",
+              "labelKey": "dialogue.T65.choice.2.label",
+              "responseKey": "dialogue.T65.choice.2.response",
+              "affinityDelta": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T66",
+      "wingIndex": 4,
+      "day": 11,
+      "orderInDay": 6,
+      "type": "DECOR",
+      "titleKey": "tasks.T66.title",
+      "descKey": "tasks.T66.desc",
+      "coinCost": 0,
+      "starCost": 8,
+      "rewardXp": 55,
+      "rewardStars": 0,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 30,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": null,
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": true,
+      "styleOptions": [
+        {
+          "index": 0,
+          "themeId": "timurid_azure",
+          "labelKey": "styles.wing_4.timurid_azure",
+          "primaryHex": "#1B3B6F",
+          "accentHex": "#D4AF37"
+        },
+        {
+          "index": 1,
+          "themeId": "sunlit_silk",
+          "labelKey": "styles.wing_4.sunlit_silk",
+          "primaryHex": "#C85A32",
+          "accentHex": "#E8B954"
+        },
+        {
+          "index": 2,
+          "themeId": "obsidian_velvet",
+          "labelKey": "styles.wing_4.obsidian_velvet",
+          "primaryHex": "#262833",
+          "accentHex": "#8E2438"
+        }
+      ],
+      "dialogueBeats": [
+        {
+          "speakerId": "timur",
+          "emotion": "SUSPICIOUS",
+          "lineKey": "dialogue.T66.0",
+          "choices": []
+        },
+        {
+          "speakerId": "kamila",
+          "emotion": "SUSPICIOUS",
+          "lineKey": "dialogue.T66.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T67",
+      "wingIndex": 4,
+      "day": 12,
+      "orderInDay": 1,
+      "type": "STORY",
+      "titleKey": "tasks.T67.title",
+      "descKey": "tasks.T67.desc",
+      "coinCost": 350,
+      "starCost": 0,
+      "rewardXp": 50,
+      "rewardStars": 1,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": null,
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "timur",
+          "emotion": "SUSPICIOUS",
+          "lineKey": "dialogue.T67.0",
+          "choices": []
+        },
+        {
+          "speakerId": "iskandar",
+          "emotion": "SHOCKED",
+          "lineKey": "dialogue.T67.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T68",
+      "wingIndex": 4,
+      "day": 12,
+      "orderInDay": 2,
+      "type": "EVIDENCE",
+      "titleKey": "tasks.T68.title",
+      "descKey": "tasks.T68.desc",
+      "coinCost": 360,
+      "starCost": 0,
+      "rewardXp": 50,
+      "rewardStars": 2,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": null,
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "kamila",
+          "emotion": "SHOCKED",
+          "lineKey": "dialogue.T68.0",
+          "choices": []
+        },
+        {
+          "speakerId": "iskandar",
+          "emotion": "SAD",
+          "lineKey": "dialogue.T68.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T69",
+      "wingIndex": 4,
+      "day": 12,
+      "orderInDay": 3,
+      "type": "REPAIR",
+      "titleKey": "tasks.T69.title",
+      "descKey": "tasks.T69.desc",
+      "coinCost": 375,
+      "starCost": 0,
+      "rewardXp": 50,
+      "rewardStars": 1,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": null,
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "timur",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T69.0",
+          "choices": []
+        },
+        {
+          "speakerId": "farhod",
+          "emotion": "NEUTRAL",
+          "lineKey": "dialogue.T69.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T70",
+      "wingIndex": 4,
+      "day": 12,
+      "orderInDay": 4,
+      "type": "DECOR",
+      "titleKey": "tasks.T70.title",
+      "descKey": "tasks.T70.desc",
+      "coinCost": 390,
+      "starCost": 0,
+      "rewardXp": 50,
+      "rewardStars": 1,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": "app_kazan_3",
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "davron",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T70.0",
+          "choices": []
+        },
+        {
+          "speakerId": "timur",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T70.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T71",
+      "wingIndex": 4,
+      "day": 12,
+      "orderInDay": 5,
+      "type": "STORY",
+      "titleKey": "tasks.T71.title",
+      "descKey": "tasks.T71.desc",
+      "coinCost": 405,
+      "starCost": 0,
+      "rewardXp": 55,
+      "rewardStars": 1,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": null,
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "kamila",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T71.0",
+          "choices": []
+        },
+        {
+          "speakerId": "timur",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T71.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T72",
+      "wingIndex": 4,
+      "day": 12,
+      "orderInDay": 6,
+      "type": "STORY",
+      "titleKey": "tasks.T72.title",
+      "descKey": "tasks.T72.desc",
+      "coinCost": 0,
+      "starCost": 12,
+      "rewardXp": 60,
+      "rewardStars": 0,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 60,
+      "rewardCardPackStars": 5,
+      "unlocksItemId": null,
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "farhod",
+          "emotion": "NEUTRAL",
+          "lineKey": "dialogue.T72.0",
+          "choices": []
+        },
+        {
+          "speakerId": "timur",
+          "emotion": "SUSPICIOUS",
+          "lineKey": "dialogue.T72.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T73",
+      "wingIndex": 5,
+      "day": 13,
+      "orderInDay": 1,
+      "type": "STORY",
+      "titleKey": "tasks.T73.title",
+      "descKey": "tasks.T73.desc",
+      "coinCost": 0,
+      "starCost": 10,
+      "rewardXp": 50,
+      "rewardStars": 0,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": null,
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": "clue_brass_key",
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "farhod",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T73.0",
+          "choices": []
+        },
+        {
+          "speakerId": "timur",
+          "emotion": "NEUTRAL",
+          "lineKey": "dialogue.T73.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T74",
+      "wingIndex": 5,
+      "day": 13,
+      "orderInDay": 2,
+      "type": "REPAIR",
+      "titleKey": "tasks.T74.title",
+      "descKey": "tasks.T74.desc",
+      "coinCost": 485,
+      "starCost": 0,
+      "rewardXp": 50,
+      "rewardStars": 1,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": null,
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "timur",
+          "emotion": "NEUTRAL",
+          "lineKey": "dialogue.T74.0",
+          "choices": []
+        },
+        {
+          "speakerId": "nigora",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T74.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T75",
+      "wingIndex": 5,
+      "day": 13,
+      "orderInDay": 3,
+      "type": "EVIDENCE",
+      "titleKey": "tasks.T75.title",
+      "descKey": "tasks.T75.desc",
+      "coinCost": 505,
+      "starCost": 0,
+      "rewardXp": 50,
+      "rewardStars": 2,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": null,
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": "clue_cipher_ledger",
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "nigora",
+          "emotion": "SHOCKED",
+          "lineKey": "dialogue.T75.0",
+          "choices": []
+        },
+        {
+          "speakerId": "timur",
+          "emotion": "SAD",
+          "lineKey": "dialogue.T75.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T76",
+      "wingIndex": 5,
+      "day": 13,
+      "orderInDay": 4,
+      "type": "REPAIR",
+      "titleKey": "tasks.T76.title",
+      "descKey": "tasks.T76.desc",
+      "coinCost": 525,
+      "starCost": 0,
+      "rewardXp": 50,
+      "rewardStars": 1,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": null,
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "farhod",
+          "emotion": "NEUTRAL",
+          "lineKey": "dialogue.T76.0",
+          "choices": []
+        },
+        {
+          "speakerId": "yasmin",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T76.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T77",
+      "wingIndex": 5,
+      "day": 13,
+      "orderInDay": 5,
+      "type": "STORY",
+      "titleKey": "tasks.T77.title",
+      "descKey": "tasks.T77.desc",
+      "coinCost": 545,
+      "starCost": 0,
+      "rewardXp": 55,
+      "rewardStars": 2,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": null,
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "farhod",
+          "emotion": "SAD",
+          "lineKey": "dialogue.T77.0",
+          "choices": []
+        },
+        {
+          "speakerId": "timur",
+          "emotion": "SAD",
+          "lineKey": "dialogue.T77.1",
+          "choices": [
+            {
+              "index": 0,
+              "tone": "empathetic",
+              "labelKey": "dialogue.T77.choice.0.label",
+              "responseKey": "dialogue.T77.choice.0.response",
+              "affinityDelta": 15
+            },
+            {
+              "index": 1,
+              "tone": "investigative",
+              "labelKey": "dialogue.T77.choice.1.label",
+              "responseKey": "dialogue.T77.choice.1.response",
+              "affinityDelta": 15
+            },
+            {
+              "index": 2,
+              "tone": "regal",
+              "labelKey": "dialogue.T77.choice.2.label",
+              "responseKey": "dialogue.T77.choice.2.response",
+              "affinityDelta": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T78",
+      "wingIndex": 5,
+      "day": 13,
+      "orderInDay": 6,
+      "type": "DECOR",
+      "titleKey": "tasks.T78.title",
+      "descKey": "tasks.T78.desc",
+      "coinCost": 0,
+      "starCost": 8,
+      "rewardXp": 60,
+      "rewardStars": 0,
+      "rewardCoins": 0,
+      "rewardEnergy": 40,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": null,
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": true,
+      "styleOptions": [
+        {
+          "index": 0,
+          "themeId": "timurid_azure",
+          "labelKey": "styles.wing_5.timurid_azure",
+          "primaryHex": "#1B3B6F",
+          "accentHex": "#D4AF37"
+        },
+        {
+          "index": 1,
+          "themeId": "sunlit_silk",
+          "labelKey": "styles.wing_5.sunlit_silk",
+          "primaryHex": "#C85A32",
+          "accentHex": "#E8B954"
+        },
+        {
+          "index": 2,
+          "themeId": "obsidian_velvet",
+          "labelKey": "styles.wing_5.obsidian_velvet",
+          "primaryHex": "#262833",
+          "accentHex": "#8E2438"
+        }
+      ],
+      "dialogueBeats": [
+        {
+          "speakerId": "nigora",
+          "emotion": "SHOCKED",
+          "lineKey": "dialogue.T78.0",
+          "choices": []
+        },
+        {
+          "speakerId": "timur",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T78.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T79",
+      "wingIndex": 5,
+      "day": 14,
+      "orderInDay": 1,
+      "type": "REPAIR",
+      "titleKey": "tasks.T79.title",
+      "descKey": "tasks.T79.desc",
+      "coinCost": 420,
+      "starCost": 0,
+      "rewardXp": 50,
+      "rewardStars": 1,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": "app_mortar_3",
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "yasmin",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T79.0",
+          "choices": []
+        },
+        {
+          "speakerId": "timur",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T79.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T80",
+      "wingIndex": 5,
+      "day": 14,
+      "orderInDay": 2,
+      "type": "DECOR",
+      "titleKey": "tasks.T80.title",
+      "descKey": "tasks.T80.desc",
+      "coinCost": 435,
+      "starCost": 0,
+      "rewardXp": 50,
+      "rewardStars": 1,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": null,
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": true,
+      "styleOptions": [
+        {
+          "index": 0,
+          "themeId": "timurid_azure",
+          "labelKey": "styles.wing_5.timurid_azure",
+          "primaryHex": "#1B3B6F",
+          "accentHex": "#D4AF37"
+        },
+        {
+          "index": 1,
+          "themeId": "sunlit_silk",
+          "labelKey": "styles.wing_5.sunlit_silk",
+          "primaryHex": "#C85A32",
+          "accentHex": "#E8B954"
+        },
+        {
+          "index": 2,
+          "themeId": "obsidian_velvet",
+          "labelKey": "styles.wing_5.obsidian_velvet",
+          "primaryHex": "#262833",
+          "accentHex": "#8E2438"
+        }
+      ],
+      "dialogueBeats": [
+        {
+          "speakerId": "yasmin",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T80.0",
+          "choices": []
+        },
+        {
+          "speakerId": "davron",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T80.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T81",
+      "wingIndex": 5,
+      "day": 14,
+      "orderInDay": 3,
+      "type": "EVIDENCE",
+      "titleKey": "tasks.T81.title",
+      "descKey": "tasks.T81.desc",
+      "coinCost": 450,
+      "starCost": 0,
+      "rewardXp": 55,
+      "rewardStars": 2,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": null,
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": "clue_will_seal",
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "kamila",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T81.0",
+          "choices": []
+        },
+        {
+          "speakerId": "timur",
+          "emotion": "NEUTRAL",
+          "lineKey": "dialogue.T81.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T82",
+      "wingIndex": 5,
+      "day": 14,
+      "orderInDay": 4,
+      "type": "REPAIR",
+      "titleKey": "tasks.T82.title",
+      "descKey": "tasks.T82.desc",
+      "coinCost": 460,
+      "starCost": 0,
+      "rewardXp": 55,
+      "rewardStars": 1,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": null,
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "yasmin",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T82.0",
+          "choices": []
+        },
+        {
+          "speakerId": "davron",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T82.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T83",
+      "wingIndex": 5,
+      "day": 14,
+      "orderInDay": 5,
+      "type": "STORY",
+      "titleKey": "tasks.T83.title",
+      "descKey": "tasks.T83.desc",
+      "coinCost": 475,
+      "starCost": 0,
+      "rewardXp": 55,
+      "rewardStars": 1,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": null,
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "iskandar",
+          "emotion": "SAD",
+          "lineKey": "dialogue.T83.0",
+          "choices": []
+        },
+        {
+          "speakerId": "kamila",
+          "emotion": "SHOCKED",
+          "lineKey": "dialogue.T83.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T84",
+      "wingIndex": 5,
+      "day": 14,
+      "orderInDay": 6,
+      "type": "DECOR",
+      "titleKey": "tasks.T84.title",
+      "descKey": "tasks.T84.desc",
+      "coinCost": 0,
+      "starCost": 10,
+      "rewardXp": 60,
+      "rewardStars": 0,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 35,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": null,
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": true,
+      "styleOptions": [
+        {
+          "index": 0,
+          "themeId": "timurid_azure",
+          "labelKey": "styles.wing_5.timurid_azure",
+          "primaryHex": "#1B3B6F",
+          "accentHex": "#D4AF37"
+        },
+        {
+          "index": 1,
+          "themeId": "sunlit_silk",
+          "labelKey": "styles.wing_5.sunlit_silk",
+          "primaryHex": "#C85A32",
+          "accentHex": "#E8B954"
+        },
+        {
+          "index": 2,
+          "themeId": "obsidian_velvet",
+          "labelKey": "styles.wing_5.obsidian_velvet",
+          "primaryHex": "#262833",
+          "accentHex": "#8E2438"
+        }
+      ],
+      "dialogueBeats": [
+        {
+          "speakerId": "timur",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T84.0",
+          "choices": []
+        },
+        {
+          "speakerId": "farhod",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T84.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T85",
+      "wingIndex": 5,
+      "day": 15,
+      "orderInDay": 1,
+      "type": "STORY",
+      "titleKey": "tasks.T85.title",
+      "descKey": "tasks.T85.desc",
+      "coinCost": 460,
+      "starCost": 0,
+      "rewardXp": 55,
+      "rewardStars": 1,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": null,
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "timur",
+          "emotion": "SHOCKED",
+          "lineKey": "dialogue.T85.0",
+          "choices": []
+        },
+        {
+          "speakerId": "farhod",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T85.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T86",
+      "wingIndex": 5,
+      "day": 15,
+      "orderInDay": 2,
+      "type": "EVIDENCE",
+      "titleKey": "tasks.T86.title",
+      "descKey": "tasks.T86.desc",
+      "coinCost": 475,
+      "starCost": 0,
+      "rewardXp": 55,
+      "rewardStars": 2,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": null,
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": "clue_will_seal",
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "nigora",
+          "emotion": "SHOCKED",
+          "lineKey": "dialogue.T86.0",
+          "choices": []
+        },
+        {
+          "speakerId": "timur",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T86.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T87",
+      "wingIndex": 5,
+      "day": 15,
+      "orderInDay": 3,
+      "type": "REPAIR",
+      "titleKey": "tasks.T87.title",
+      "descKey": "tasks.T87.desc",
+      "coinCost": 490,
+      "starCost": 0,
+      "rewardXp": 55,
+      "rewardStars": 1,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": null,
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "kamila",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T87.0",
+          "choices": []
+        },
+        {
+          "speakerId": "farhod",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T87.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T88",
+      "wingIndex": 5,
+      "day": 15,
+      "orderInDay": 4,
+      "type": "DECOR",
+      "titleKey": "tasks.T88.title",
+      "descKey": "tasks.T88.desc",
+      "coinCost": 505,
+      "starCost": 0,
+      "rewardXp": 55,
+      "rewardStars": 1,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": null,
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "davron",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T88.0",
+          "choices": []
+        },
+        {
+          "speakerId": "yasmin",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T88.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T89",
+      "wingIndex": 5,
+      "day": 15,
+      "orderInDay": 5,
+      "type": "STORY",
+      "titleKey": "tasks.T89.title",
+      "descKey": "tasks.T89.desc",
+      "coinCost": 520,
+      "starCost": 0,
+      "rewardXp": 60,
+      "rewardStars": 1,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 0,
+      "rewardCardPackStars": 0,
+      "unlocksItemId": null,
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "yasmin",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T89.0",
+          "choices": []
+        },
+        {
+          "speakerId": "kamila",
+          "emotion": "NEUTRAL",
+          "lineKey": "dialogue.T89.1",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "T90",
+      "wingIndex": 5,
+      "day": 15,
+      "orderInDay": 6,
+      "type": "STORY",
+      "titleKey": "tasks.T90.title",
+      "descKey": "tasks.T90.desc",
+      "coinCost": 0,
+      "starCost": 16,
+      "rewardXp": 60,
+      "rewardStars": 0,
+      "rewardCoins": 0,
+      "rewardEnergy": 0,
+      "rewardGems": 100,
+      "rewardCardPackStars": 5,
+      "unlocksItemId": null,
+      "unlocksPantrySlots": 0,
+      "unlocksClueBoard": false,
+      "clueId": null,
+      "hasStyleChoice": false,
+      "styleOptions": [],
+      "dialogueBeats": [
+        {
+          "speakerId": "farhod",
+          "emotion": "HAPPY",
+          "lineKey": "dialogue.T90.0",
+          "choices": []
+        },
+        {
+          "speakerId": "yasmin",
+          "emotion": "SHOCKED",
+          "lineKey": "dialogue.T90.1",
+          "choices": []
+        },
+        {
+          "speakerId": "timur",
+          "emotion": "SUSPICIOUS",
+          "lineKey": "dialogue.T90.2",
+          "choices": [
+            {
+              "index": 0,
+              "tone": "empathetic",
+              "labelKey": "dialogue.T90.choice.0.label",
+              "responseKey": "dialogue.T90.choice.0.response",
+              "affinityDelta": 15
+            },
+            {
+              "index": 1,
+              "tone": "investigative",
+              "labelKey": "dialogue.T90.choice.1.label",
+              "responseKey": "dialogue.T90.choice.1.response",
+              "affinityDelta": 15
+            },
+            {
+              "index": 2,
+              "tone": "regal",
+              "labelKey": "dialogue.T90.choice.2.label",
+              "responseKey": "dialogue.T90.choice.2.response",
+              "affinityDelta": 15
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

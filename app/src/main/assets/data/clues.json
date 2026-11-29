@@ -1,0 +1,206 @@
+[
+  {
+    "id": "clue_seal",
+    "wingIndex": 1,
+    "suspectId": "iskandar",
+    "sourceTaskId": "T02",
+    "evidenceOrderTriggerDay": 1,
+    "titleKey": "clues.clue_seal.title",
+    "summaryKey": "clues.clue_seal.summary",
+    "deductionKey": "clues.clue_seal.deduction",
+    "spriteKey": "clue_seal",
+    "linksToClueIds": [
+      "clue_samovar_shard",
+      "clue_will_seal"
+    ],
+    "deductionRewardGems": 10,
+    "deductionRewardItemId": "energy_3"
+  },
+  {
+    "id": "clue_samovar_shard",
+    "wingIndex": 1,
+    "suspectId": "iskandar",
+    "sourceTaskId": "T04",
+    "evidenceOrderTriggerDay": 2,
+    "titleKey": "clues.clue_samovar_shard.title",
+    "summaryKey": "clues.clue_samovar_shard.summary",
+    "deductionKey": "clues.clue_samovar_shard.deduction",
+    "spriteKey": "clue_samovar_shard",
+    "linksToClueIds": [
+      "clue_seal",
+      "clue_brass_key"
+    ],
+    "deductionRewardGems": 10,
+    "deductionRewardItemId": "energy_3"
+  },
+  {
+    "id": "clue_spice_tin",
+    "wingIndex": 1,
+    "suspectId": "davron",
+    "sourceTaskId": "T15",
+    "evidenceOrderTriggerDay": 3,
+    "titleKey": "clues.clue_spice_tin.title",
+    "summaryKey": "clues.clue_spice_tin.summary",
+    "deductionKey": "clues.clue_spice_tin.deduction",
+    "spriteKey": "clue_spice_tin",
+    "linksToClueIds": [
+      "clue_ash",
+      "clue_tinder_resin"
+    ],
+    "deductionRewardGems": 10,
+    "deductionRewardItemId": "energy_3"
+  },
+  {
+    "id": "clue_ash",
+    "wingIndex": 2,
+    "suspectId": "davron",
+    "sourceTaskId": "T21",
+    "evidenceOrderTriggerDay": 4,
+    "titleKey": "clues.clue_ash.title",
+    "summaryKey": "clues.clue_ash.summary",
+    "deductionKey": "clues.clue_ash.deduction",
+    "spriteKey": "clue_ash",
+    "linksToClueIds": [
+      "clue_spice_tin",
+      "clue_tinder_resin"
+    ],
+    "deductionRewardGems": 10,
+    "deductionRewardItemId": "energy_3"
+  },
+  {
+    "id": "clue_tinder_resin",
+    "wingIndex": 2,
+    "suspectId": "iskandar",
+    "sourceTaskId": "T27",
+    "evidenceOrderTriggerDay": 5,
+    "titleKey": "clues.clue_tinder_resin.title",
+    "summaryKey": "clues.clue_tinder_resin.summary",
+    "deductionKey": "clues.clue_tinder_resin.deduction",
+    "spriteKey": "clue_tinder_resin",
+    "linksToClueIds": [
+      "clue_ash",
+      "clue_seal"
+    ],
+    "deductionRewardGems": 10,
+    "deductionRewardItemId": "energy_3"
+  },
+  {
+    "id": "clue_soil",
+    "wingIndex": 3,
+    "suspectId": "yasmin",
+    "sourceTaskId": "T39",
+    "evidenceOrderTriggerDay": 7,
+    "titleKey": "clues.clue_soil.title",
+    "summaryKey": "clues.clue_soil.summary",
+    "deductionKey": "clues.clue_soil.deduction",
+    "spriteKey": "clue_soil",
+    "linksToClueIds": [
+      "clue_vial_stop"
+    ],
+    "deductionRewardGems": 10,
+    "deductionRewardItemId": "energy_3"
+  },
+  {
+    "id": "clue_vial_stop",
+    "wingIndex": 3,
+    "suspectId": "iskandar",
+    "sourceTaskId": "T45",
+    "evidenceOrderTriggerDay": 8,
+    "titleKey": "clues.clue_vial_stop.title",
+    "summaryKey": "clues.clue_vial_stop.summary",
+    "deductionKey": "clues.clue_vial_stop.deduction",
+    "spriteKey": "clue_vial_stop",
+    "linksToClueIds": [
+      "clue_soil",
+      "clue_goblet_residue"
+    ],
+    "deductionRewardGems": 10,
+    "deductionRewardItemId": "energy_3"
+  },
+  {
+    "id": "clue_crest_fragment",
+    "wingIndex": 4,
+    "suspectId": "nigora",
+    "sourceTaskId": "T57",
+    "evidenceOrderTriggerDay": 10,
+    "titleKey": "clues.clue_crest_fragment.title",
+    "summaryKey": "clues.clue_crest_fragment.summary",
+    "deductionKey": "clues.clue_crest_fragment.deduction",
+    "spriteKey": "clue_crest_fragment",
+    "linksToClueIds": [
+      "clue_brass_key"
+    ],
+    "deductionRewardGems": 10,
+    "deductionRewardItemId": "energy_3"
+  },
+  {
+    "id": "clue_goblet_residue",
+    "wingIndex": 4,
+    "suspectId": "iskandar",
+    "sourceTaskId": "T63",
+    "evidenceOrderTriggerDay": 11,
+    "titleKey": "clues.clue_goblet_residue.title",
+    "summaryKey": "clues.clue_goblet_residue.summary",
+    "deductionKey": "clues.clue_goblet_residue.deduction",
+    "spriteKey": "clue_goblet_residue",
+    "linksToClueIds": [
+      "clue_vial_stop",
+      "clue_will_seal"
+    ],
+    "deductionRewardGems": 10,
+    "deductionRewardItemId": "energy_3"
+  },
+  {
+    "id": "clue_brass_key",
+    "wingIndex": 5,
+    "suspectId": "farhod",
+    "sourceTaskId": "T73",
+    "evidenceOrderTriggerDay": 13,
+    "titleKey": "clues.clue_brass_key.title",
+    "summaryKey": "clues.clue_brass_key.summary",
+    "deductionKey": "clues.clue_brass_key.deduction",
+    "spriteKey": "clue_brass_key",
+    "linksToClueIds": [
+      "clue_samovar_shard",
+      "clue_crest_fragment",
+      "clue_cipher_ledger"
+    ],
+    "deductionRewardGems": 10,
+    "deductionRewardItemId": "energy_3"
+  },
+  {
+    "id": "clue_cipher_ledger",
+    "wingIndex": 5,
+    "suspectId": "timur",
+    "sourceTaskId": "T75",
+    "evidenceOrderTriggerDay": 13,
+    "titleKey": "clues.clue_cipher_ledger.title",
+    "summaryKey": "clues.clue_cipher_ledger.summary",
+    "deductionKey": "clues.clue_cipher_ledger.deduction",
+    "spriteKey": "clue_cipher_ledger",
+    "linksToClueIds": [
+      "clue_brass_key",
+      "clue_will_seal"
+    ],
+    "deductionRewardGems": 10,
+    "deductionRewardItemId": "energy_3"
+  },
+  {
+    "id": "clue_will_seal",
+    "wingIndex": 5,
+    "suspectId": "kamila",
+    "sourceTaskId": "T81",
+    "evidenceOrderTriggerDay": 14,
+    "titleKey": "clues.clue_will_seal.title",
+    "summaryKey": "clues.clue_will_seal.summary",
+    "deductionKey": "clues.clue_will_seal.deduction",
+    "spriteKey": "clue_will_seal",
+    "linksToClueIds": [
+      "clue_seal",
+      "clue_goblet_residue",
+      "clue_cipher_ledger"
+    ],
+    "deductionRewardGems": 10,
+    "deductionRewardItemId": "energy_3"
+  }
+]

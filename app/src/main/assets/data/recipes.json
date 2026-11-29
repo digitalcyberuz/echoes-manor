@@ -1,0 +1,408 @@
+[
+  {
+    "id": "rec_dish_honey_non_toast",
+    "applianceId": "app_skillet",
+    "minApplianceLevel": 1,
+    "inputItemIds": [
+      "bak_2",
+      "dai_2"
+    ],
+    "outputItemId": "dish_honey_non_toast",
+    "cookDurationSec": 8,
+    "sellValue": 8,
+    "claimXp": 4,
+    "orderBenchmarkCoins": 18,
+    "unlockWing": 1,
+    "unlockTaskId": "T03",
+    "nameKey": "items.dish_honey_non_toast.name"
+  },
+  {
+    "id": "rec_dish_fried_eggs",
+    "applianceId": "app_skillet",
+    "minApplianceLevel": 1,
+    "inputItemIds": [
+      "dai_1",
+      "dai_2"
+    ],
+    "outputItemId": "dish_fried_eggs",
+    "cookDurationSec": 6,
+    "sellValue": 7,
+    "claimXp": 4,
+    "orderBenchmarkCoins": 16,
+    "unlockWing": 1,
+    "unlockTaskId": "T03",
+    "nameKey": "items.dish_fried_eggs.name"
+  },
+  {
+    "id": "rec_dish_caramel_figs",
+    "applianceId": "app_skillet",
+    "minApplianceLevel": 1,
+    "inputItemIds": [
+      "orc_2",
+      "tea_4"
+    ],
+    "outputItemId": "dish_caramel_figs",
+    "cookDurationSec": 12,
+    "sellValue": 18,
+    "claimXp": 6,
+    "orderBenchmarkCoins": 38,
+    "unlockWing": 1,
+    "unlockTaskId": "T07",
+    "nameKey": "items.dish_caramel_figs.name"
+  },
+  {
+    "id": "rec_dish_lamb_qovurma",
+    "applianceId": "app_skillet",
+    "minApplianceLevel": 1,
+    "inputItemIds": [
+      "hea_5",
+      "hea_1"
+    ],
+    "outputItemId": "dish_lamb_qovurma",
+    "cookDurationSec": 18,
+    "sellValue": 42,
+    "claimXp": 9,
+    "orderBenchmarkCoins": 88,
+    "unlockWing": 2,
+    "unlockTaskId": "T19",
+    "nameKey": "items.dish_lamb_qovurma.name"
+  },
+  {
+    "id": "rec_dish_truffle_omelet",
+    "applianceId": "app_skillet",
+    "minApplianceLevel": 2,
+    "inputItemIds": [
+      "dai_1",
+      "dai_5"
+    ],
+    "outputItemId": "dish_truffle_omelet",
+    "cookDurationSec": 20,
+    "sellValue": 45,
+    "claimXp": 10,
+    "orderBenchmarkCoins": 95,
+    "unlockWing": 4,
+    "unlockTaskId": "T55",
+    "nameKey": "items.dish_truffle_omelet.name"
+  },
+  {
+    "id": "rec_dish_spice_paste",
+    "applianceId": "app_mortar",
+    "minApplianceLevel": 1,
+    "inputItemIds": [
+      "hea_1",
+      "hea_2"
+    ],
+    "outputItemId": "dish_spice_paste",
+    "cookDurationSec": 10,
+    "sellValue": 7,
+    "claimXp": 4,
+    "orderBenchmarkCoins": 16,
+    "unlockWing": 2,
+    "unlockTaskId": "T22",
+    "nameKey": "items.dish_spice_paste.name"
+  },
+  {
+    "id": "rec_dish_kaymak_pistachio",
+    "applianceId": "app_mortar",
+    "minApplianceLevel": 1,
+    "inputItemIds": [
+      "dai_3",
+      "orc_5"
+    ],
+    "outputItemId": "dish_kaymak_pistachio",
+    "cookDurationSec": 18,
+    "sellValue": 42,
+    "claimXp": 9,
+    "orderBenchmarkCoins": 88,
+    "unlockWing": 2,
+    "unlockTaskId": "T22",
+    "nameKey": "items.dish_kaymak_pistachio.name"
+  },
+  {
+    "id": "rec_dish_almond_halva",
+    "applianceId": "app_mortar",
+    "minApplianceLevel": 2,
+    "inputItemIds": [
+      "bak_1",
+      "tea_4",
+      "orc_5"
+    ],
+    "outputItemId": "dish_almond_halva",
+    "cookDurationSec": 28,
+    "sellValue": 50,
+    "claimXp": 10,
+    "orderBenchmarkCoins": 108,
+    "unlockWing": 3,
+    "unlockTaskId": "T40",
+    "nameKey": "items.dish_almond_halva.name"
+  },
+  {
+    "id": "rec_dish_herbal_glaze",
+    "applianceId": "app_mortar",
+    "minApplianceLevel": 2,
+    "inputItemIds": [
+      "tea_1",
+      "orc_3",
+      "hea_2"
+    ],
+    "outputItemId": "dish_herbal_glaze",
+    "cookDurationSec": 25,
+    "sellValue": 18,
+    "claimXp": 7,
+    "orderBenchmarkCoins": 42,
+    "unlockWing": 3,
+    "unlockTaskId": "T40",
+    "nameKey": "items.dish_herbal_glaze.name"
+  },
+  {
+    "id": "rec_dish_elixir_reduction",
+    "applianceId": "app_mortar",
+    "minApplianceLevel": 3,
+    "inputItemIds": [
+      "alc_1",
+      "alc_2",
+      "alc_4",
+      "tea_6"
+    ],
+    "outputItemId": "dish_elixir_reduction",
+    "cookDurationSec": 45,
+    "sellValue": 105,
+    "claimXp": 14,
+    "orderBenchmarkCoins": 220,
+    "unlockWing": 5,
+    "unlockTaskId": "T79",
+    "nameKey": "items.dish_elixir_reduction.name"
+  },
+  {
+    "id": "rec_dish_mint_green_tea",
+    "applianceId": "app_samovar",
+    "minApplianceLevel": 1,
+    "inputItemIds": [
+      "tea_1",
+      "tea_2"
+    ],
+    "outputItemId": "dish_mint_green_tea",
+    "cookDurationSec": 8,
+    "sellValue": 6,
+    "claimXp": 4,
+    "orderBenchmarkCoins": 15,
+    "unlockWing": 1,
+    "unlockTaskId": "T05",
+    "nameKey": "items.dish_mint_green_tea.name"
+  },
+  {
+    "id": "rec_dish_pomegranate_sherbet",
+    "applianceId": "app_samovar",
+    "minApplianceLevel": 1,
+    "inputItemIds": [
+      "orc_4",
+      "orc_3"
+    ],
+    "outputItemId": "dish_pomegranate_sherbet",
+    "cookDurationSec": 14,
+    "sellValue": 24,
+    "claimXp": 7,
+    "orderBenchmarkCoins": 52,
+    "unlockWing": 1,
+    "unlockTaskId": "T07",
+    "nameKey": "items.dish_pomegranate_sherbet.name"
+  },
+  {
+    "id": "rec_dish_saffron_samovar_chai",
+    "applianceId": "app_samovar",
+    "minApplianceLevel": 2,
+    "inputItemIds": [
+      "tea_3",
+      "tea_4",
+      "tea_6"
+    ],
+    "outputItemId": "dish_saffron_samovar_chai",
+    "cookDurationSec": 24,
+    "sellValue": 82,
+    "claimXp": 12,
+    "orderBenchmarkCoins": 175,
+    "unlockWing": 3,
+    "unlockTaskId": "T46",
+    "nameKey": "items.dish_saffron_samovar_chai.name"
+  },
+  {
+    "id": "rec_dish_rosewater_cordial",
+    "applianceId": "app_samovar",
+    "minApplianceLevel": 2,
+    "inputItemIds": [
+      "tea_5",
+      "orc_4",
+      "alc_1"
+    ],
+    "outputItemId": "dish_rosewater_cordial",
+    "cookDurationSec": 30,
+    "sellValue": 52,
+    "claimXp": 11,
+    "orderBenchmarkCoins": 112,
+    "unlockWing": 4,
+    "unlockTaskId": "T55",
+    "nameKey": "items.dish_rosewater_cordial.name"
+  },
+  {
+    "id": "rec_dish_tandir_samsa",
+    "applianceId": "app_oven",
+    "minApplianceLevel": 1,
+    "inputItemIds": [
+      "bak_3",
+      "hea_5"
+    ],
+    "outputItemId": "dish_tandir_samsa",
+    "cookDurationSec": 22,
+    "sellValue": 46,
+    "claimXp": 10,
+    "orderBenchmarkCoins": 98,
+    "unlockWing": 2,
+    "unlockTaskId": "T20",
+    "nameKey": "items.dish_tandir_samsa.name"
+  },
+  {
+    "id": "rec_dish_lemon_tartlet",
+    "applianceId": "app_oven",
+    "minApplianceLevel": 1,
+    "inputItemIds": [
+      "bak_3",
+      "orc_3"
+    ],
+    "outputItemId": "dish_lemon_tartlet",
+    "cookDurationSec": 18,
+    "sellValue": 16,
+    "claimXp": 6,
+    "orderBenchmarkCoins": 36,
+    "unlockWing": 2,
+    "unlockTaskId": "T20",
+    "nameKey": "items.dish_lemon_tartlet.name"
+  },
+  {
+    "id": "rec_dish_apricot_galette",
+    "applianceId": "app_oven",
+    "minApplianceLevel": 2,
+    "inputItemIds": [
+      "bak_3",
+      "orc_1",
+      "tea_4"
+    ],
+    "outputItemId": "dish_apricot_galette",
+    "cookDurationSec": 35,
+    "sellValue": 28,
+    "claimXp": 8,
+    "orderBenchmarkCoins": 62,
+    "unlockWing": 2,
+    "unlockTaskId": "T35",
+    "nameKey": "items.dish_apricot_galette.name"
+  },
+  {
+    "id": "rec_dish_pistachio_baklava",
+    "applianceId": "app_oven",
+    "minApplianceLevel": 2,
+    "inputItemIds": [
+      "bak_3",
+      "orc_5",
+      "tea_4"
+    ],
+    "outputItemId": "dish_pistachio_baklava",
+    "cookDurationSec": 48,
+    "sellValue": 56,
+    "claimXp": 11,
+    "orderBenchmarkCoins": 120,
+    "unlockWing": 2,
+    "unlockTaskId": "T35",
+    "nameKey": "items.dish_pistachio_baklava.name"
+  },
+  {
+    "id": "rec_dish_crown_lamb_rack",
+    "applianceId": "app_oven",
+    "minApplianceLevel": 2,
+    "inputItemIds": [
+      "hea_6",
+      "hea_2",
+      "dai_2"
+    ],
+    "outputItemId": "dish_crown_lamb_rack",
+    "cookDurationSec": 60,
+    "sellValue": 92,
+    "claimXp": 14,
+    "orderBenchmarkCoins": 195,
+    "unlockWing": 2,
+    "unlockTaskId": "T35",
+    "nameKey": "items.dish_crown_lamb_rack.name"
+  },
+  {
+    "id": "rec_dish_banquet_shurpa",
+    "applianceId": "app_kazan",
+    "minApplianceLevel": 1,
+    "inputItemIds": [
+      "hea_4",
+      "hea_5",
+      "hea_1"
+    ],
+    "outputItemId": "dish_banquet_shurpa",
+    "cookDurationSec": 40,
+    "sellValue": 62,
+    "claimXp": 12,
+    "orderBenchmarkCoins": 132,
+    "unlockWing": 2,
+    "unlockTaskId": "T32",
+    "nameKey": "items.dish_banquet_shurpa.name"
+  },
+  {
+    "id": "rec_dish_tashkent_plov",
+    "applianceId": "app_kazan",
+    "minApplianceLevel": 1,
+    "inputItemIds": [
+      "hea_3",
+      "hea_5",
+      "hea_2"
+    ],
+    "outputItemId": "dish_tashkent_plov",
+    "cookDurationSec": 55,
+    "sellValue": 55,
+    "claimXp": 12,
+    "orderBenchmarkCoins": 118,
+    "unlockWing": 2,
+    "unlockTaskId": "T32",
+    "nameKey": "items.dish_tashkent_plov.name"
+  },
+  {
+    "id": "rec_dish_saffron_feast_platter",
+    "applianceId": "app_kazan",
+    "minApplianceLevel": 2,
+    "inputItemIds": [
+      "hea_3",
+      "hea_5",
+      "tea_6",
+      "cra_5"
+    ],
+    "outputItemId": "dish_saffron_feast_platter",
+    "cookDurationSec": 90,
+    "sellValue": 145,
+    "claimXp": 18,
+    "orderBenchmarkCoins": 310,
+    "unlockWing": 3,
+    "unlockTaskId": "T53",
+    "nameKey": "items.dish_saffron_feast_platter.name"
+  },
+  {
+    "id": "rec_dish_royal_sovereign_banquet",
+    "applianceId": "app_kazan",
+    "minApplianceLevel": 3,
+    "inputItemIds": [
+      "dish_tashkent_plov",
+      "dish_tandir_samsa",
+      "cra_6",
+      "alc_4"
+    ],
+    "outputItemId": "dish_royal_sovereign_banquet",
+    "cookDurationSec": 120,
+    "sellValue": 210,
+    "claimXp": 24,
+    "orderBenchmarkCoins": 440,
+    "unlockWing": 4,
+    "unlockTaskId": "T70",
+    "nameKey": "items.dish_royal_sovereign_banquet.name"
+  }
+]

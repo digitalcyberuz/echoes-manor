@@ -1,0 +1,255 @@
+{
+  "schemaVersion": 3,
+  "baseEnergyCap": 100,
+  "energyPerLevel": 2,
+  "maxLevelEnergyBonus": 15,
+  "maxEnergyCap": 130,
+  "energyOverflowHardCap": 500,
+  "regenIntervalSec": 120,
+  "startingEnergy": 100,
+  "startingCoins": 60,
+  "startingGems": 25,
+  "startingStars": 0,
+  "season1StarsEarned": 180,
+  "season1StarsSpent": 178,
+  "season1ChoreCoinTotal": 19700,
+  "bubbleDurationSec": 90,
+  "bubbleSpawnChance": 0.22,
+  "pantryStartSlots": 5,
+  "pantryMaxSlots": 45,
+  "pantrySlotGemCosts": [
+    50,
+    60,
+    75,
+    95,
+    120,
+    150,
+    175,
+    200,
+    225,
+    250,
+    275,
+    300,
+    325,
+    350,
+    375,
+    400,
+    430,
+    460,
+    490,
+    520,
+    550,
+    580,
+    610,
+    640,
+    670,
+    700,
+    730,
+    760,
+    790,
+    820,
+    850,
+    880,
+    910,
+    940,
+    970,
+    1000,
+    1030,
+    1060,
+    1090,
+    1120
+  ],
+  "workshopDrawerSlots": 12,
+  "dailyCoinBoosterCost": 50,
+  "dailyCoinBoosterEnergy": 25,
+  "dailyCoinBoosterMax": 2,
+  "gemEnergyRefillAmount": 100,
+  "gemEnergyRefillCosts": [
+    10,
+    20,
+    40,
+    80
+  ],
+  "dailyRvCap": 8,
+  "dailyFreeRerolls": 1,
+  "extraRerollGemCost": 10,
+  "emergencyGraceBufferMaxSlotsSeason1": 2,
+  "emergencyGraceBufferMaxSlotsFuture": 3,
+  "levelCurve": [
+    {
+      "level": 1,
+      "maxEnergy": 100,
+      "xpToNextLevel": 100,
+      "cumulativeXp": 0,
+      "rewardGems": 0,
+      "rewardItemIds": [],
+      "rewardCardPackStars": 0
+    },
+    {
+      "level": 2,
+      "maxEnergy": 102,
+      "xpToNextLevel": 238,
+      "cumulativeXp": 100,
+      "rewardGems": 5,
+      "rewardItemIds": [
+        "gen_pantry_1"
+      ],
+      "rewardCardPackStars": 0
+    },
+    {
+      "level": 3,
+      "maxEnergy": 104,
+      "xpToNextLevel": 395,
+      "cumulativeXp": 338,
+      "rewardGems": 6,
+      "rewardItemIds": [
+        "energy_2",
+        "coin_2"
+      ],
+      "rewardCardPackStars": 0
+    },
+    {
+      "level": 4,
+      "maxEnergy": 106,
+      "xpToNextLevel": 566,
+      "cumulativeXp": 733,
+      "rewardGems": 8,
+      "rewardItemIds": [
+        "chest_1"
+      ],
+      "rewardCardPackStars": 0
+    },
+    {
+      "level": 5,
+      "maxEnergy": 108,
+      "xpToNextLevel": 748,
+      "cumulativeXp": 1299,
+      "rewardGems": 10,
+      "rewardItemIds": [
+        "gen_tea_1"
+      ],
+      "rewardCardPackStars": 2
+    },
+    {
+      "level": 6,
+      "maxEnergy": 110,
+      "xpToNextLevel": 939,
+      "cumulativeXp": 2047,
+      "rewardGems": 10,
+      "rewardItemIds": [
+        "energy_3"
+      ],
+      "rewardCardPackStars": 0
+    },
+    {
+      "level": 7,
+      "maxEnergy": 112,
+      "xpToNextLevel": 1139,
+      "cumulativeXp": 2986,
+      "rewardGems": 12,
+      "rewardItemIds": [
+        "chest_2"
+      ],
+      "rewardCardPackStars": 0
+    },
+    {
+      "level": 8,
+      "maxEnergy": 114,
+      "xpToNextLevel": 1345,
+      "cumulativeXp": 4125,
+      "rewardGems": 12,
+      "rewardItemIds": [
+        "gen_orchard_1"
+      ],
+      "rewardCardPackStars": 3
+    },
+    {
+      "level": 9,
+      "maxEnergy": 116,
+      "xpToNextLevel": 1559,
+      "cumulativeXp": 5470,
+      "rewardGems": 15,
+      "rewardItemIds": [
+        "energy_3"
+      ],
+      "rewardCardPackStars": 0
+    },
+    {
+      "level": 10,
+      "maxEnergy": 118,
+      "xpToNextLevel": 1778,
+      "cumulativeXp": 7029,
+      "rewardGems": 15,
+      "rewardItemIds": [
+        "chest_2"
+      ],
+      "rewardCardPackStars": 3
+    },
+    {
+      "level": 11,
+      "maxEnergy": 120,
+      "xpToNextLevel": 2003,
+      "cumulativeXp": 8807,
+      "rewardGems": 18,
+      "rewardItemIds": [
+        "gen_hearth_1"
+      ],
+      "rewardCardPackStars": 0
+    },
+    {
+      "level": 12,
+      "maxEnergy": 122,
+      "xpToNextLevel": 2233,
+      "cumulativeXp": 10810,
+      "rewardGems": 20,
+      "rewardItemIds": [
+        "chest_3"
+      ],
+      "rewardCardPackStars": 0
+    },
+    {
+      "level": 13,
+      "maxEnergy": 124,
+      "xpToNextLevel": 2468,
+      "cumulativeXp": 13043,
+      "rewardGems": 22,
+      "rewardItemIds": [
+        "energy_4"
+      ],
+      "rewardCardPackStars": 0
+    },
+    {
+      "level": 14,
+      "maxEnergy": 126,
+      "xpToNextLevel": 2708,
+      "cumulativeXp": 15511,
+      "rewardGems": 25,
+      "rewardItemIds": [
+        "gen_tableware_2"
+      ],
+      "rewardCardPackStars": 4
+    },
+    {
+      "level": 15,
+      "maxEnergy": 128,
+      "xpToNextLevel": 2952,
+      "cumulativeXp": 18219,
+      "rewardGems": 28,
+      "rewardItemIds": [
+        "chest_3"
+      ],
+      "rewardCardPackStars": 0
+    },
+    {
+      "level": 16,
+      "maxEnergy": 130,
+      "xpToNextLevel": 3200,
+      "cumulativeXp": 21171,
+      "rewardGems": 35,
+      "rewardItemIds": [
+        "energy_4"
+      ],
+      "rewardCardPackStars": 5
+    }
+  ]
+}
