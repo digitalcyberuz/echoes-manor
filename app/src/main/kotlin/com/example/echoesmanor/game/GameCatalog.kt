@@ -2,324 +2,429 @@ package com.example.echoesmanor.game
 
 object GameCatalog {
   val items: List<ItemDef> = listOf(
-    // Generators
+    // Generators (Lv1 & Lv2 — two Lv1s can merge into Lv2!)
     ItemDef(
-      id = "gen_botany",
+      id = "gen_coffee_1",
       chain = ItemChain.GENERATOR,
       level = 1,
-      maxLevel = 1,
-      name = LocalizedText("Bog' qutisi", "Botany Crate"),
+      maxLevel = 2,
+      name = LocalizedText("Kofe mashinasi", "Espresso Maker"),
       description = LocalizedText(
-        "Ikki marta bosing: urug' va ko'chatlar chiqaradi (1 ⚡).",
-        "Double-tap to spawn garden seeds & sprouts (1 ⚡).",
+        "2 marta bosing: qahva va shirinliklar chiqaradi (1 ⚡).",
+        "Double-tap to brew coffee & pastries (1 ⚡).",
       ),
-      emoji = "🪴",
       sellValue = 0,
-      spawnsChain = ItemChain.BOTANY,
+      spawnsChain = ItemChain.COFFEE,
+      nextItemId = "gen_coffee_2",
     ),
     ItemDef(
-      id = "gen_workshop",
+      id = "gen_coffee_2",
+      chain = ItemChain.GENERATOR,
+      level = 2,
+      maxLevel = 2,
+      name = LocalizedText("Oltin Barista bari", "Golden Barista Bar"),
+      description = LocalizedText(
+        "Kuchli generator: yuqori darajali taomlar tezroq chiqadi!",
+        "Upgraded brewer: higher chance of Lv2-Lv3 drops!",
+      ),
+      sellValue = 0,
+      spawnsChain = ItemChain.COFFEE,
+    ),
+    ItemDef(
+      id = "gen_seafood_1",
       chain = ItemChain.GENERATOR,
       level = 1,
-      maxLevel = 1,
-      name = LocalizedText("Usta sandig'i", "Artisan Toolbox"),
+      maxLevel = 2,
+      name = LocalizedText("Baliqchi savati", "Harbor Cooler"),
       description = LocalizedText(
-        "Ikki marta bosing: ta'mir asboblari chiqaradi (1 ⚡).",
-        "Double-tap to spawn crafting tools (1 ⚡).",
+        "2 marta bosing: dengiz taomlari chiqaradi (1 ⚡).",
+        "Double-tap to catch fresh seafood (1 ⚡).",
       ),
-      emoji = "🧰",
       sellValue = 0,
-      spawnsChain = ItemChain.WORKSHOP,
+      spawnsChain = ItemChain.SEAFOOD,
+      nextItemId = "gen_seafood_2",
     ),
     ItemDef(
-      id = "gen_kitchen",
+      id = "gen_seafood_2",
+      chain = ItemChain.GENERATOR,
+      level = 2,
+      maxLevel = 2,
+      name = LocalizedText("Kapitan muzlatkichi", "Captain's Icebox"),
+      description = LocalizedText(
+        "Kuchli dengiz generatori: tez-tez baliq va sushi chiqadi!",
+        "Upgraded cooler: frequent Lv2-Lv3 seafood drops!",
+      ),
+      sellValue = 0,
+      spawnsChain = ItemChain.SEAFOOD,
+    ),
+    ItemDef(
+      id = "gen_decor_1",
       chain = ItemChain.GENERATOR,
       level = 1,
-      maxLevel = 1,
-      name = LocalizedText("Samovar choynagi", "Teacup Kettle"),
+      maxLevel = 2,
+      name = LocalizedText("Sohil ustaxonasi", "Craft Basket"),
       description = LocalizedText(
-        "Ikki marta bosing: shirin choy va pishiriq chiqaradi (1 ⚡).",
-        "Double-tap to brew tea & pastries (1 ⚡).",
+        "2 marta bosing: kafe bezaklari chiqaradi (1 ⚡).",
+        "Double-tap to craft coastal decor (1 ⚡).",
       ),
-      emoji = "🫖",
       sellValue = 0,
-      spawnsChain = ItemChain.KITCHEN,
+      spawnsChain = ItemChain.DECOR,
+      nextItemId = "gen_decor_2",
+    ),
+    ItemDef(
+      id = "gen_decor_2",
+      chain = ItemChain.GENERATOR,
+      level = 2,
+      maxLevel = 2,
+      name = LocalizedText("Me'mor sandig'i", "Artisan Chest"),
+      description = LocalizedText(
+        "Kuchli bezak generatori!",
+        "Upgraded artisan chest!",
+      ),
+      sellValue = 0,
+      spawnsChain = ItemChain.DECOR,
     ),
 
-    // Botany chain (1..6)
+    // Coffee & Bakery Chain (1..7)
     ItemDef(
-      id = "bot_1",
-      chain = ItemChain.BOTANY,
+      id = "cof_1",
+      chain = ItemChain.COFFEE,
+      level = 1,
+      maxLevel = 7,
+      name = LocalizedText("Qahva doni", "Coffee Beans"),
+      description = LocalizedText("Birlashtiring: issiq espresso.", "Merge two to brew an espresso."),
+      sellValue = 2,
+      nextItemId = "cof_2",
+    ),
+    ItemDef(
+      id = "cof_2",
+      chain = ItemChain.COFFEE,
+      level = 2,
+      maxLevel = 7,
+      name = LocalizedText("Espresso", "Espresso Shot"),
+      description = LocalizedText("Birlashtiring: ko'pikli latte.", "Merge two to pour a creamy latte."),
+      sellValue = 4,
+      nextItemId = "cof_3",
+    ),
+    ItemDef(
+      id = "cof_3",
+      chain = ItemChain.COFFEE,
+      level = 3,
+      maxLevel = 7,
+      name = LocalizedText("Karamel Latte", "Caramel Latte"),
+      description = LocalizedText("Birlashtiring: issiq kruassan.", "Merge two to bake a butter croissant."),
+      sellValue = 8,
+      nextItemId = "cof_4",
+      bubbleGemCost = 5,
+    ),
+    ItemDef(
+      id = "cof_4",
+      chain = ItemChain.COFFEE,
+      level = 4,
+      maxLevel = 7,
+      name = LocalizedText("Oltin Kruassan", "Butter Croissant"),
+      description = LocalizedText("Birlashtiring: qulupnayli tort.", "Merge two for a glazed berry cake."),
+      sellValue = 16,
+      nextItemId = "cof_5",
+      bubbleGemCost = 8,
+    ),
+    ItemDef(
+      id = "cof_5",
+      chain = ItemChain.COFFEE,
+      level = 5,
+      maxLevel = 7,
+      name = LocalizedText("Rezavorli Tort", "Berry Cake"),
+      description = LocalizedText("Birlashtiring: uch qavatli desert.", "Merge two for a pastry tower."),
+      sellValue = 32,
+      nextItemId = "cof_6",
+      bubbleGemCost = 14,
+    ),
+    ItemDef(
+      id = "cof_6",
+      chain = ItemChain.COFFEE,
+      level = 6,
+      maxLevel = 7,
+      name = LocalizedText("Shirinlik minorasi", "Pastry Tower"),
+      description = LocalizedText("Birlashtiring: Grand Bistro to'plami!", "Merge two for the Grand Cafe Feast!"),
+      sellValue = 64,
+      nextItemId = "cof_7",
+      bubbleGemCost = 22,
+    ),
+    ItemDef(
+      id = "cof_7",
+      chain = ItemChain.COFFEE,
+      level = 7,
+      maxLevel = 7,
+      name = LocalizedText("Grand Bistro Seti", "Grand Cafe Set"),
+      description = LocalizedText("Oshpaz Linaning maxsus firma taomi!", "Lina's signature harbor masterwork!"),
+      sellValue = 128,
+    ),
+
+    // Seafood & Grill Chain (1..7)
+    ItemDef(
+      id = "sea_1",
+      chain = ItemChain.SEAFOOD,
+      level = 1,
+      maxLevel = 7,
+      name = LocalizedText("Krevetka", "Fresh Shrimp"),
+      description = LocalizedText("Birlashtiring: qovurilgan baliq.", "Merge two to grill harbor fish."),
+      sellValue = 2,
+      nextItemId = "sea_2",
+    ),
+    ItemDef(
+      id = "sea_2",
+      chain = ItemChain.SEAFOOD,
+      level = 2,
+      maxLevel = 7,
+      name = LocalizedText("Gril baliq", "Grilled Fish"),
+      description = LocalizedText("Birlashtiring: dengiz pastasi.", "Merge two for seaside clam pasta."),
+      sellValue = 4,
+      nextItemId = "sea_3",
+    ),
+    ItemDef(
+      id = "sea_3",
+      chain = ItemChain.SEAFOOD,
+      level = 3,
+      maxLevel = 7,
+      name = LocalizedText("Dengiz pastasi", "Clam Pasta"),
+      description = LocalizedText("Birlashtiring: lososli poke.", "Merge two for a salmon bowl."),
+      sellValue = 8,
+      nextItemId = "sea_4",
+      bubbleGemCost = 5,
+    ),
+    ItemDef(
+      id = "sea_4",
+      chain = ItemChain.SEAFOOD,
+      level = 4,
+      maxLevel = 7,
+      name = LocalizedText("Lososli Boul", "Salmon Bowl"),
+      description = LocalizedText("Birlashtiring: sushi qayiqchasi.", "Merge two for an artisan sushi boat."),
+      sellValue = 16,
+      nextItemId = "sea_5",
+      bubbleGemCost = 8,
+    ),
+    ItemDef(
+      id = "sea_5",
+      chain = ItemChain.SEAFOOD,
+      level = 5,
+      maxLevel = 7,
+      name = LocalizedText("Sushi Qayig'i", "Sushi Boat"),
+      description = LocalizedText("Birlashtiring: shohona omar.", "Merge two for a golden lobster platter."),
+      sellValue = 32,
+      nextItemId = "sea_6",
+      bubbleGemCost = 14,
+    ),
+    ItemDef(
+      id = "sea_6",
+      chain = ItemChain.SEAFOOD,
+      level = 6,
+      maxLevel = 7,
+      name = LocalizedText("Omar Taomi", "Lobster Platter"),
+      description = LocalizedText("Birlashtiring: Kapitan ziyofati!", "Merge two for the Captain's Feast!"),
+      sellValue = 64,
+      nextItemId = "sea_7",
+      bubbleGemCost = 22,
+    ),
+    ItemDef(
+      id = "sea_7",
+      chain = ItemChain.SEAFOOD,
+      level = 7,
+      maxLevel = 7,
+      name = LocalizedText("Kapitan Ziyofati", "Captain's Feast"),
+      description = LocalizedText("Sohil restoranining eng mashhur taomi.", "The finest seafood spread on the coast."),
+      sellValue = 128,
+    ),
+
+    // Coastal Decor & Craft Chain (1..6)
+    ItemDef(
+      id = "dec_1",
+      chain = ItemChain.DECOR,
       level = 1,
       maxLevel = 6,
-      name = LocalizedText("Qadimiy urug'", "Heirloom Seed"),
-      description = LocalizedText("Birlashtiring: ko'chatga aylanadi.", "Merge two to grow a sprout."),
-      emoji = "🌱",
+      name = LocalizedText("Sadaf chig'anoq", "Seashell"),
+      description = LocalizedText("Birlashtiring: dengiz shishasi.", "Merge two into polished sea glass."),
       sellValue = 2,
-      nextItemId = "bot_2",
+      nextItemId = "dec_2",
     ),
     ItemDef(
-      id = "bot_2",
-      chain = ItemChain.BOTANY,
+      id = "dec_2",
+      chain = ItemChain.DECOR,
       level = 2,
       maxLevel = 6,
-      name = LocalizedText("Yashil novda", "Dew Sprout"),
-      description = LocalizedText("Birlashtiring: g'uncha ochiladi.", "Merge two to form a flower bud."),
-      emoji = "🌿",
+      name = LocalizedText("Dengiz shishasi", "Sea Glass"),
+      description = LocalizedText("Birlashtiring: xushbo'y sham.", "Merge two to pour an amber candle."),
       sellValue = 4,
-      nextItemId = "bot_3",
+      nextItemId = "dec_3",
     ),
     ItemDef(
-      id = "bot_3",
-      chain = ItemChain.BOTANY,
+      id = "dec_3",
+      chain = ItemChain.DECOR,
       level = 3,
       maxLevel = 6,
-      name = LocalizedText("Shudring g'uncha", "Dewdrop Bud"),
-      description = LocalizedText("Birlashtiring: lola gullaydi.", "Merge two to bloom a tulip."),
-      emoji = "🌷",
-      sellValue = 8,
-      nextItemId = "bot_4",
+      name = LocalizedText("Qahrabo sham", "Amber Candle"),
+      description = LocalizedText("Birlashtiring: guldor vaza.", "Merge two to arrange a coastal vase."),
+      sellValue = 9,
+      nextItemId = "dec_4",
+      bubbleGemCost = 6,
     ),
     ItemDef(
-      id = "bot_4",
-      chain = ItemChain.BOTANY,
+      id = "dec_4",
+      chain = ItemChain.DECOR,
       level = 4,
       maxLevel = 6,
-      name = LocalizedText("Baxmal atirgul", "Velvet Rose"),
-      description = LocalizedText("Birlashtiring: gulzor guldastasi.", "Merge two into a royal bouquet."),
-      emoji = "🌹",
-      sellValue = 16,
-      nextItemId = "bot_5",
+      name = LocalizedText("Sopol vaza", "Coastal Vase"),
+      description = LocalizedText("Birlashtiring: mis chiroq.", "Merge two to forge a harbor lantern."),
+      sellValue = 18,
+      nextItemId = "dec_5",
+      bubbleGemCost = 10,
     ),
     ItemDef(
-      id = "bot_5",
-      chain = ItemChain.BOTANY,
+      id = "dec_5",
+      chain = ItemChain.DECOR,
       level = 5,
       maxLevel = 6,
-      name = LocalizedText("Saroy guldastasi", "Manor Bouquet"),
-      description = LocalizedText("Birlashtiring: Oltin daraxt paydo bo'ladi.", "Merge two to awaken the Golden Tree."),
-      emoji = "💐",
-      sellValue = 32,
-      nextItemId = "bot_6",
+      name = LocalizedText("Mis fonus", "Harbor Lantern"),
+      description = LocalizedText("Birlashtiring: Sohil favvorasi!", "Merge two for the Starlight Fountain!"),
+      sellValue = 36,
+      nextItemId = "dec_6",
+      bubbleGemCost = 16,
     ),
     ItemDef(
-      id = "bot_6",
-      chain = ItemChain.BOTANY,
+      id = "dec_6",
+      chain = ItemChain.DECOR,
       level = 6,
       maxLevel = 6,
-      name = LocalizedText("Oltin chinor", "Golden Tree"),
-      description = LocalizedText("Bog'dagi eng noyob xazina!", "The rarest living treasure of the manor!"),
-      emoji = "🌳",
-      sellValue = 64,
+      name = LocalizedText("Sohil Favvorasi", "Harbor Fountain"),
+      description = LocalizedText("Kafe hovlisiga fayz bag'ishlaydi.", "A gleaming centerpiece for the patio."),
+      sellValue = 72,
     ),
 
-    // Workshop chain (1..6)
-    ItemDef(
-      id = "work_1",
-      chain = ItemChain.WORKSHOP,
-      level = 1,
-      maxLevel = 6,
-      name = LocalizedText("Sayqal tosh", "River Pebble"),
-      description = LocalizedText("Birlashtiring: temir iskana yasang.", "Merge two to craft an iron chisel."),
-      emoji = "🪨",
-      sellValue = 2,
-      nextItemId = "work_2",
-    ),
-    ItemDef(
-      id = "work_2",
-      chain = ItemChain.WORKSHOP,
-      level = 2,
-      maxLevel = 6,
-      name = LocalizedText("Usta iskanasi", "Iron Chisel"),
-      description = LocalizedText("Birlashtiring: og'ir bolg'a yasang.", "Merge two to forge a sturdy hammer."),
-      emoji = "🪛",
-      sellValue = 4,
-      nextItemId = "work_3",
-    ),
-    ItemDef(
-      id = "work_3",
-      chain = ItemChain.WORKSHOP,
-      level = 3,
-      maxLevel = 6,
-      name = LocalizedText("Mis bolg'a", "Brass Hammer"),
-      description = LocalizedText("Birlashtiring: me'mor chizmasi.", "Merge two to reveal an architect's blueprint."),
-      emoji = "🔨",
-      sellValue = 8,
-      nextItemId = "work_4",
-    ),
-    ItemDef(
-      id = "work_4",
-      chain = ItemChain.WORKSHOP,
-      level = 4,
-      maxLevel = 6,
-      name = LocalizedText("Saroy chizmasi", "Manor Blueprint"),
-      description = LocalizedText("Birlashtiring: mis fonus yasang.", "Merge two to build a copper lantern."),
-      emoji = "📐",
-      sellValue = 16,
-      nextItemId = "work_5",
-    ),
-    ItemDef(
-      id = "work_5",
-      chain = ItemChain.WORKSHOP,
-      level = 5,
-      maxLevel = 6,
-      name = LocalizedText("Mis fonus", "Copper Lantern"),
-      description = LocalizedText("Birlashtiring: Yulduzli soat yaratiladi.", "Merge two to assemble the Starlight Clock."),
-      emoji = "🏮",
-      sellValue = 32,
-      nextItemId = "work_6",
-    ),
-    ItemDef(
-      id = "work_6",
-      chain = ItemChain.WORKSHOP,
-      level = 6,
-      maxLevel = 6,
-      name = LocalizedText("Yulduzli soat", "Starlight Clock"),
-      description = LocalizedText("Saroy vaqtini qayta uyg'otuvchi mexanizm.", "An heirloom timepiece that awakens the manor."),
-      emoji = "🕰️",
-      sellValue = 64,
-    ),
-
-    // Kitchen chain (1..6)
-    ItemDef(
-      id = "kit_1",
-      chain = ItemChain.KITCHEN,
-      level = 1,
-      maxLevel = 6,
-      name = LocalizedText("Yalpiz bargi", "Mint Tea Leaf"),
-      description = LocalizedText("Birlashtiring: issiq choy damlang.", "Merge two to steep a warm cup of tea."),
-      emoji = "🍃",
-      sellValue = 2,
-      nextItemId = "kit_2",
-    ),
-    ItemDef(
-      id = "kit_2",
-      chain = ItemChain.KITCHEN,
-      level = 2,
-      maxLevel = 6,
-      name = LocalizedText("Issiq piyola", "Warm Teacup"),
-      description = LocalizedText("Birlashtiring: asal bulochka.", "Merge two to bake a honey scone."),
-      emoji = "🍵",
-      sellValue = 4,
-      nextItemId = "kit_3",
-    ),
-    ItemDef(
-      id = "kit_3",
-      chain = ItemChain.KITCHEN,
-      level = 3,
-      maxLevel = 6,
-      name = LocalizedText("Asal bulochka", "Honey Scone"),
-      description = LocalizedText("Birlashtiring: rezavorli pirog.", "Merge two to bake a berry tart."),
-      emoji = "🥐",
-      sellValue = 8,
-      nextItemId = "kit_4",
-    ),
-    ItemDef(
-      id = "kit_4",
-      chain = ItemChain.KITCHEN,
-      level = 4,
-      maxLevel = 6,
-      name = LocalizedText("Rezavorli tort", "Berry Tart"),
-      description = LocalizedText("Birlashtiring: choy bazmi dasturxoni.", "Merge two to prepare a garden tea set."),
-      emoji = "🥧",
-      sellValue = 16,
-      nextItemId = "kit_5",
-    ),
-    ItemDef(
-      id = "kit_5",
-      chain = ItemChain.KITCHEN,
-      level = 5,
-      maxLevel = 6,
-      name = LocalizedText("Bog' dasturxoni", "Garden Tea Set"),
-      description = LocalizedText("Birlashtiring: Shohona ziyofat!", "Merge two to serve the Royal Feast!"),
-      emoji = "🧁",
-      sellValue = 32,
-      nextItemId = "kit_6",
-    ),
-    ItemDef(
-      id = "kit_6",
-      chain = ItemChain.KITCHEN,
-      level = 6,
-      maxLevel = 6,
-      name = LocalizedText("Shohona ziyofat", "Royal Feast"),
-      description = LocalizedText("Butun saroyni jamlaydigan dasturxon.", "A grand banquet worthy of the whole manor."),
-      emoji = "🎂",
-      sellValue = 64,
-    ),
-
-    // Collectible Rewards
+    // Rewards
     ItemDef(
       id = "coin_1",
       chain = ItemChain.REWARD,
       level = 1,
-      maxLevel = 3,
+      maxLevel = 4,
       name = LocalizedText("Mis tanga", "Bronze Coin"),
-      description = LocalizedText("Yig'ish uchun 2 marta bosing yoki birlashtiring (+5 🪙).", "Double-tap to collect (+5 🪙) or merge for more."),
-      emoji = "🪙",
-      sellValue = 5,
+      description = LocalizedText("2x bosing: +4 🪙 yoki birlashtiring.", "Double-tap (+4 🪙) or merge up."),
+      sellValue = 4,
       rewardKind = RewardKind.COINS,
-      rewardAmount = 5,
+      rewardAmount = 4,
       nextItemId = "coin_2",
     ),
     ItemDef(
       id = "coin_2",
       chain = ItemChain.REWARD,
       level = 2,
-      maxLevel = 3,
-      name = LocalizedText("Tanga xaltasi", "Coin Pouch"),
-      description = LocalizedText("Yig'ish uchun 2 marta bosing (+15 🪙).", "Double-tap to collect (+15 🪙) or merge."),
-      emoji = "💰",
-      sellValue = 15,
+      maxLevel = 4,
+      name = LocalizedText("Kumush tangalar", "Silver Stack"),
+      description = LocalizedText("2x bosing: +12 🪙 yoki birlashtiring.", "Double-tap (+12 🪙) or merge up."),
+      sellValue = 12,
       rewardKind = RewardKind.COINS,
-      rewardAmount = 15,
+      rewardAmount = 12,
       nextItemId = "coin_3",
     ),
     ItemDef(
       id = "coin_3",
       chain = ItemChain.REWARD,
       level = 3,
-      maxLevel = 3,
-      name = LocalizedText("Oltin sandiqcha", "Gold Chest"),
-      description = LocalizedText("Yig'ish uchun 2 marta bosing (+40 🪙).", "Double-tap to collect (+40 🪙)."),
-      emoji = "👑",
-      sellValue = 40,
+      maxLevel = 4,
+      name = LocalizedText("Oltin xalta", "Gold Pouch"),
+      description = LocalizedText("2x bosing: +30 🪙 yoki birlashtiring.", "Double-tap (+30 🪙) or merge up."),
+      sellValue = 30,
       rewardKind = RewardKind.COINS,
-      rewardAmount = 40,
+      rewardAmount = 30,
+      nextItemId = "coin_4",
+    ),
+    ItemDef(
+      id = "coin_4",
+      chain = ItemChain.REWARD,
+      level = 4,
+      maxLevel = 4,
+      name = LocalizedText("Xazina sandig'i", "Treasure Chest"),
+      description = LocalizedText("2x bosing: +75 🪙!", "Double-tap to claim +75 🪙!"),
+      sellValue = 75,
+      rewardKind = RewardKind.COINS,
+      rewardAmount = 75,
     ),
     ItemDef(
       id = "energy_1",
       chain = ItemChain.REWARD,
       level = 1,
-      maxLevel = 2,
-      name = LocalizedText("Kuch uchquni", "Energy Spark"),
-      description = LocalizedText("Yig'ish uchun 2 marta bosing (+8 ⚡).", "Double-tap to collect (+8 ⚡) or merge."),
-      emoji = "⚡",
-      sellValue = 4,
+      maxLevel = 3,
+      name = LocalizedText("Quvvat uchquni", "Energy Spark"),
+      description = LocalizedText("2x bosing: +6 ⚡ yoki birlashtiring.", "Double-tap (+6 ⚡) or merge up."),
+      sellValue = 3,
       rewardKind = RewardKind.ENERGY,
-      rewardAmount = 8,
+      rewardAmount = 6,
       nextItemId = "energy_2",
     ),
     ItemDef(
       id = "energy_2",
       chain = ItemChain.REWARD,
       level = 2,
-      maxLevel = 2,
+      maxLevel = 3,
       name = LocalizedText("Quvvat shari", "Energy Orb"),
-      description = LocalizedText("Yig'ish uchun 2 marta bosing (+22 ⚡).", "Double-tap to collect (+22 ⚡)."),
-      emoji = "🔋",
-      sellValue = 10,
+      description = LocalizedText("2x bosing: +16 ⚡ yoki birlashtiring.", "Double-tap (+16 ⚡) or merge up."),
+      sellValue = 8,
       rewardKind = RewardKind.ENERGY,
-      rewardAmount = 22,
+      rewardAmount = 16,
+      nextItemId = "energy_3",
+    ),
+    ItemDef(
+      id = "energy_3",
+      chain = ItemChain.REWARD,
+      level = 3,
+      maxLevel = 3,
+      name = LocalizedText("Chaqmoq shishasi", "Lightning Flask"),
+      description = LocalizedText("2x bosing: +40 ⚡!", "Double-tap to restore +40 ⚡!"),
+      sellValue = 18,
+      rewardKind = RewardKind.ENERGY,
+      rewardAmount = 40,
+    ),
+    ItemDef(
+      id = "gem_1",
+      chain = ItemChain.REWARD,
+      level = 1,
+      maxLevel = 3,
+      name = LocalizedText("Olmos parchasi", "Gem Shard"),
+      description = LocalizedText("2x bosing: +2 💎 yoki birlashtiring.", "Double-tap (+2 💎) or merge up."),
+      sellValue = 5,
+      rewardKind = RewardKind.GEMS,
+      rewardAmount = 2,
+      nextItemId = "gem_2",
+    ),
+    ItemDef(
+      id = "gem_2",
+      chain = ItemChain.REWARD,
+      level = 2,
+      maxLevel = 3,
+      name = LocalizedText("Moviy olmos", "Sapphire Gem"),
+      description = LocalizedText("2x bosing: +6 💎 yoki birlashtiring.", "Double-tap (+6 💎) or merge up."),
+      sellValue = 12,
+      rewardKind = RewardKind.GEMS,
+      rewardAmount = 6,
+      nextItemId = "gem_3",
+    ),
+    ItemDef(
+      id = "gem_3",
+      chain = ItemChain.REWARD,
+      level = 3,
+      maxLevel = 3,
+      name = LocalizedText("Olmos toji", "Royal Diamond"),
+      description = LocalizedText("2x bosing: +15 💎!", "Double-tap to claim +15 💎!"),
+      sellValue = 25,
+      rewardKind = RewardKind.GEMS,
+      rewardAmount = 15,
     ),
     ItemDef(
       id = "star_1",
       chain = ItemChain.REWARD,
       level = 1,
       maxLevel = 2,
-      name = LocalizedText("Yulduz parchasi", "Star Shard"),
-      description = LocalizedText("Yig'ish uchun 2 marta bosing (+1 ⭐).", "Double-tap to collect (+1 ⭐) or merge."),
-      emoji = "✨",
-      sellValue = 5,
+      name = LocalizedText("Yulduz kaliti", "Star Key"),
+      description = LocalizedText("2x bosing: +1 ⭐ yoki birlashtiring.", "Double-tap (+1 ⭐) or merge up."),
+      sellValue = 6,
       rewardKind = RewardKind.STARS,
       rewardAmount = 1,
       nextItemId = "star_2",
@@ -329,10 +434,9 @@ object GameCatalog {
       chain = ItemChain.REWARD,
       level = 2,
       maxLevel = 2,
-      name = LocalizedText("Hikoya yulduzi", "Story Star"),
-      description = LocalizedText("Yig'ish uchun 2 marta bosing (+3 ⭐).", "Double-tap to collect (+3 ⭐)."),
-      emoji = "⭐",
-      sellValue = 15,
+      name = LocalizedText("Oltin yulduz", "Golden Star"),
+      description = LocalizedText("2x bosing: +3 ⭐!", "Double-tap to claim +3 ⭐!"),
+      sellValue = 18,
       rewardKind = RewardKind.STARS,
       rewardAmount = 3,
     ),
@@ -340,51 +444,46 @@ object GameCatalog {
 
   private val itemsById: Map<String, ItemDef> = items.associateBy { it.id }
 
-  fun item(id: String): ItemDef =
-    itemsById[id] ?: error("Unknown item id: $id")
+  fun item(id: String): ItemDef = itemsById[id] ?: error("Unknown item id: $id")
 
   fun findItemOrNull(id: String?): ItemDef? = id?.let(itemsById::get)
 
   val chapters: List<StoryChapter> = listOf(
     StoryChapter(
       index = 0,
-      title = LocalizedText("1-bob: Unutilgan Darvoza", "Chapter 1: The Overgrown Gate"),
+      title = LocalizedText("1-bob: Kuygan Pirs va Qaytish", "Chapter 1: Ashes on the Pier"),
       subtitle = LocalizedText(
-        "Qadimiy saroyga kirish yo'lini oching",
-        "Clear the vines and light the entrance",
+        "Sirli yong'indan keyin kafeni tozalang",
+        "Clear the burnt deck and investigate the sabotage",
       ),
-      iconEmoji = "🚪",
-      accentColorHex = 0xFF4B7F52,
+      accentColorHex = 0xFFD97B38,
     ),
     StoryChapter(
       index = 1,
-      title = LocalizedText("2-bob: Quyoshli Issiqxona", "Chapter 2: The Sunlit Conservatory"),
+      title = LocalizedText("2-bob: Dengiz Ayvoni", "Chapter 2: The Harbor Patio"),
       subtitle = LocalizedText(
-        "Shisha gumbazni tiklang va choy damlang",
-        "Restore the glass dome and brew welcome tea",
+        "Ayvonni bezang va guvohni toping",
+        "Style the seaside terrace and question Chef Marco",
       ),
-      iconEmoji = "🌿",
-      accentColorHex = 0xFF2D8A6E,
+      accentColorHex = 0xFF2B8C82,
     ),
     StoryChapter(
       index = 2,
-      title = LocalizedText("3-bob: Soatsoz Xonasi", "Chapter 3: The Clockwork Study"),
+      title = LocalizedText("3-bob: Yashirin Retsept Seyfi", "Chapter 3: The Secret Recipe Vault"),
       subtitle = LocalizedText(
-        "Maxfiy chizmalar va soat sirini oching",
-        "Uncover the blueprints and wind the grand clock",
+        "Qulf ortidagi sirli xatni oching",
+        "Unlock the hidden cellar and uncover the culprit",
       ),
-      iconEmoji = "🕰️",
-      accentColorHex = 0xFFB06D2D,
+      accentColorHex = 0xFF4C6FB5,
     ),
     StoryChapter(
       index = 3,
-      title = LocalizedText("4-bob: Yulduzli Ayvon", "Chapter 4: The Starlight Terrace"),
+      title = LocalizedText("4-bob: Katta Ochilish Kechasi", "Chapter 4: Grand Reopening"),
       subtitle = LocalizedText(
-        "Oltin daraxtni uyg'oting va ziyofat bering",
-        "Awaken the Golden Tree and host the reunion",
+        "Echoes Harbor kafesini shahar yulduziga aylantiring",
+        "Turn Echoes Harbor into the coast's brightest bistro",
       ),
-      iconEmoji = "🌟",
-      accentColorHex = 0xFF7A5195,
+      accentColorHex = 0xFF9C4B86,
     ),
   )
 
@@ -394,24 +493,35 @@ object GameCatalog {
       id = "task_1_1",
       chapterIndex = 0,
       orderInChapter = 0,
-      title = LocalizedText("Chirmovuqni tozalash", "Clear the Gate Ivy"),
+      title = LocalizedText("Kuygan ayvonni tozalash", "Sweep the Burnt Deck"),
       description = LocalizedText(
-        "Temir darvozani qoplagan qalin chirmovuqlarni qirqib tashlang.",
-        "Trim the thick ivy covering the wrought-iron entrance gate.",
+        "Eshik oldidagi kul va singan taxtalarni olib tashlang.",
+        "Clear the charred planks outside the bistro entrance.",
       ),
       starCost = 1,
-      rewardCoins = 20,
-      rewardEnergy = 10,
-      dialogueSpeaker = LocalizedText("Buvijon Klara", "Grandma Clara"),
-      dialogueEmoji = "👵",
+      rewardCoins = 25,
+      rewardEnergy = 15,
+      styleOptions = listOf(
+        StyleOption(0, LocalizedText("Qarag'ay taxta", "Warm Pine"), 0xFFB88454, 0xFF8C5D34),
+        StyleOption(1, LocalizedText("Oq tosh", "Coastal Stone"), 0xFFDCD6CB, 0xFFA69E92),
+        StyleOption(2, LocalizedText("Moviy mozaika", "Harbor Slate"), 0xFF7D9BB0, 0xFF4F6C82),
+      ),
       dialogueLines = listOf(
-        LocalizedText(
-          "Qara, bolam! Bu darvoza ortida bobongning eng chiroyli bog'i yashiringan.",
-          "Look closely! Behind these rusty gates lies your grandfather's beloved garden.",
+        DialogueLine(
+          "lina",
+          LocalizedText("Lina", "Lina"),
+          LocalizedText(
+            "Xolam menga qoldirgan kafe... Kimdir ochilishdan bir kun oldin ataylab o't qo'yganga o'xshaydi!",
+            "Aunt Evelyn's bistro... This wasn't an accident. Someone sabotaged it right before opening day!",
+          ),
         ),
-        LocalizedText(
-          "Buyumlarni birlashtirib buyurtmalarni bajarsak, butun saroyni qaytadan jonlantiramiz!",
-          "Keep merging items and fulfilling orders — together we'll bring Echoes Manor back to life!",
+        DialogueLine(
+          "sam",
+          LocalizedText("Usta Sem", "Sam"),
+          LocalizedText(
+            "Qara, Lina — eshik yonidan qimmatbaho oltin zajigalka topdim. Birgalikda hammasini tiklaymiz va sirni ochamiz!",
+            "Look, Lina — I found a monogrammed lighter near the door. Let's rebuild and trace who dropped it!",
+          ),
         ),
       ),
     ),
@@ -419,24 +529,27 @@ object GameCatalog {
       id = "task_1_2",
       chapterIndex = 0,
       orderInChapter = 1,
-      title = LocalizedText("Darvoza fonuslarini yoqish", "Relight Gate Lanterns"),
+      title = LocalizedText("Soyabonli ayvon o'rnatish", "Raise Bistro Awning"),
       description = LocalizedText(
-        "Kirish yo'lagidagi ikki mis fonusni ta'mirlab yoqing.",
-        "Repair and relight the twin copper lanterns beside the path.",
+        "Kafe peshtoqiga yangi chiziqli soyabon o'rnating.",
+        "Install a fresh striped awning above the front windows.",
       ),
       starCost = 2,
-      rewardCoins = 30,
-      rewardEnergy = 12,
-      dialogueSpeaker = LocalizedText("Usta Lukas", "Lukas the Carpenter"),
-      dialogueEmoji = "🧑‍🔧",
+      rewardCoins = 35,
+      rewardEnergy = 15,
+      styleOptions = listOf(
+        StyleOption(0, LocalizedText("Qizil-oq klassika", "Coral Stripe"), 0xFFD95B43, 0xFFFFF7EE),
+        StyleOption(1, LocalizedText("Dengiz ko'ki", "Riviera Blue"), 0xFF2B7A9B, 0xFFF2FAFF),
+        StyleOption(2, LocalizedText("Zumrad yashil", "Sage Bistro"), 0xFF3A7D56, 0xFFF4FBF6),
+      ),
       dialogueLines = listOf(
-        LocalizedText(
-          "Yangi mis chiroqlar bilan yo'lak xuddi avvalgidek iliq nur sochdi!",
-          "With fresh copper glass, the pathway glows warm just like the old days!",
-        ),
-        LocalizedText(
-          "Oshxona tomonda qadimiy samovar topdim — yana ozgina yordam bersangiz, uni bog'ga olib chiqamiz.",
-          "I spotted an antique teacup kettle inside — finish this chapter and I'll bring it to your board!",
+        DialogueLine(
+          "clara",
+          LocalizedText("Muxbir Klara", "Inspector Clara"),
+          LocalizedText(
+            "Yangi soyabon uzoqdan ko'rinib turibdi! Aytgancha, kecha tunda raqib oshpaz Marko shu atrofda yurganini ko'rishgan...",
+            "That awning already turns heads! Word is Chef Marco from across the pier was spotted here last night...",
+          ),
         ),
       ),
     ),
@@ -444,21 +557,24 @@ object GameCatalog {
       id = "task_1_3",
       chapterIndex = 0,
       orderInChapter = 2,
-      title = LocalizedText("Kirish gulzorini bezash", "Plant Welcome Roses"),
+      title = LocalizedText("Kafe peshtaxtasini ochish", "Open Decor Workshop"),
       description = LocalizedText(
-        "Yo'lak bo'ylab baxmal atirgullar eking va issiqxonani oching.",
-        "Plant velvet roses along the walkway and unlock the Teacup Kettle.",
+        "Mehmonlar uchun peshtaxtani bezab, Sohil ustaxonasini oching.",
+        "Restore the counter display and unlock the Craft Basket generator!",
       ),
       starCost = 2,
-      rewardCoins = 45,
+      rewardCoins = 50,
       rewardEnergy = 20,
-      unlockItemId = "gen_kitchen",
-      dialogueSpeaker = LocalizedText("Botanik Mira", "Mira the Botanist"),
-      dialogueEmoji = "👩‍🌾",
+      rewardGems = 5,
+      unlockItemId = "gen_decor_1",
       dialogueLines = listOf(
-        LocalizedText(
-          "Atirgullar darhol hid taratdi! Endi bizga choy tayyorlash uchun Samovar choynagi ham ochildi.",
-          "The roses are already blooming! And look — the Teacup Kettle is now ready on your merge board!",
+        DialogueLine(
+          "lina",
+          LocalizedText("Lina", "Lina"),
+          LocalizedText(
+            "Ana endi Sohil ustaxonasi savati ham doskamizda! Bezaklar yasab kafeni yanada chiroyli qilamiz.",
+            "Awesome — the Craft Basket is now on our board! Time to craft coastal decor for the patio.",
+          ),
         ),
       ),
     ),
@@ -468,20 +584,27 @@ object GameCatalog {
       id = "task_2_1",
       chapterIndex = 1,
       orderInChapter = 0,
-      title = LocalizedText("Shisha gumbazni tiklash", "Mend the Glass Roof"),
+      title = LocalizedText("Sohil stolchalarini qo'yish", "Set Patio Tables"),
       description = LocalizedText(
-        "Issiqxonaning singan oynalarini yangilab quyosh nurini kiriting.",
-        "Replace cracked panes so sunlight floods the conservatory.",
+        "Dengiz bo'yiga soyabonli kafe stollarini joylashtiring.",
+        "Arrange sunlit cafe tables and umbrellas overlooking the water.",
       ),
       starCost = 3,
-      rewardCoins = 40,
-      rewardEnergy = 15,
-      dialogueSpeaker = LocalizedText("Usta Lukas", "Lukas the Carpenter"),
-      dialogueEmoji = "🧑‍🔧",
+      rewardCoins = 55,
+      rewardEnergy = 18,
+      styleOptions = listOf(
+        StyleOption(0, LocalizedText("Oltin quyosh", "Sunburst Gold"), 0xFFE8A838, 0xFFFFF5DC),
+        StyleOption(1, LocalizedText("Lavanda bog'i", "Lavender Mist"), 0xFF8E6BB8, 0xFFF7F0FF),
+        StyleOption(2, LocalizedText("Marjon pushti", "Sunset Coral"), 0xFFE06D6D, 0xFFFFF0F0),
+      ),
       dialogueLines = listOf(
-        LocalizedText(
-          "Quyosh nurlari yana gumbazdan o'tmoqda. Endi issiqxonada gullar ikki barobar tez o'sadi!",
-          "Sunlight is pouring through the dome again. The plants will thrive here now!",
+        DialogueLine(
+          "marco",
+          LocalizedText("Oshpaz Marko", "Chef Marco"),
+          LocalizedText(
+            "Men yong'in chiqarmadim, Lina! Aksincha, sening xolang menga ham ustozlik qilgan. Zajigalka mening emas — shahar meriniki!",
+            "I didn't set that fire, Lina! Your aunt mentored me too. That gold lighter belongs to the Harbor Developer!",
+          ),
         ),
       ),
     ),
@@ -489,20 +612,27 @@ object GameCatalog {
       id = "task_2_2",
       chapterIndex = 1,
       orderInChapter = 1,
-      title = LocalizedText("Choy burchagini tuzish", "Set the Tea Corner"),
+      title = LocalizedText("Gul tuvaklarini bezash", "Plant Harbor Blooms"),
       description = LocalizedText(
-        "Issiqxona ichiga stol qo'yib, mehmonlar uchun choy burchagi yasang.",
-        "Arrange a cozy wrought-iron table for afternoon tea.",
+        "Kafe devorlari bo'ylab rang-barang gulzorlar eking.",
+        "Fill the window boxes and terrace borders with blooming flowers.",
       ),
       starCost = 3,
-      rewardCoins = 50,
-      rewardEnergy = 15,
-      dialogueSpeaker = LocalizedText("Buvijon Klara", "Grandma Clara"),
-      dialogueEmoji = "👵",
+      rewardCoins = 65,
+      rewardEnergy = 20,
+      styleOptions = listOf(
+        StyleOption(0, LocalizedText("Atirgul bog'i", "Crimson Roses"), 0xFFD93F63, 0xFF478A52),
+        StyleOption(1, LocalizedText("Kungaboqar", "Sunny Marigold"), 0xFFF2B229, 0xFF4A8C4F),
+        StyleOption(2, LocalizedText("Moviy gortenziya", "Sea Hydrangea"), 0xFF4B91D6, 0xFF3E7D60),
+      ),
       dialogueLines = listOf(
-        LocalizedText(
-          "Yalpizli choy hidi bolalik xotiralarimni uyg'otdi. Bu yerda har doim musiqa yangrardi.",
-          "The scent of mint tea brings back so many memories. There used to be music here every dusk.",
+        DialogueLine(
+          "lina",
+          LocalizedText("Lina", "Lina"),
+          LocalizedText(
+            "Demak, developer yerimizni arzon sotib olish uchun kafeni yopmoqchi bo'lgan! Unga qarshi dalil topishimiz kerak.",
+            "So the developer tried to drive us out to buy the pier cheap! We need proof from Aunt Evelyn's vault.",
+          ),
         ),
       ),
     ),
@@ -510,20 +640,24 @@ object GameCatalog {
       id = "task_2_3",
       chapterIndex = 1,
       orderInChapter = 2,
-      title = LocalizedText("Noyob gullarni joylash", "Arrange Rare Blooms"),
+      title = LocalizedText("Ikkinchi Kofe mashinasi", "Upgrade Espresso Station"),
       description = LocalizedText(
-        "Bog'ning eng noyob guldastalarini issiqxona markaziga qo'ying.",
-        "Display the manor's prized bouquets at the center pedestal.",
+        "Marko hadya qilgan ikkinchi kofe mashinasini oling (birlashtiring!).",
+        "Accept Chef Marco's spare Espresso Maker — merge two to reach Lv.2!",
       ),
       starCost = 4,
-      rewardCoins = 65,
-      rewardEnergy = 20,
-      dialogueSpeaker = LocalizedText("Botanik Mira", "Mira the Botanist"),
-      dialogueEmoji = "👩‍🌾",
+      rewardCoins = 80,
+      rewardEnergy = 25,
+      rewardGems = 6,
+      unlockItemId = "gen_coffee_1",
       dialogueLines = listOf(
-        LocalizedText(
-          "Ajoyib! Gullar tagidan qadimiy kutubxona kaliti chiqdi — 3-bob ochildi!",
-          "Incredible! Hidden beneath the pedestal was the key to the Clockwork Study!",
+        DialogueLine(
+          "marco",
+          LocalizedText("Oshpaz Marko", "Chef Marco"),
+          LocalizedText(
+            "Mana mening zaxira kofe mashinam! Ikkita 1-darajali mashinani birlashtirsang, Oltin Barista bariga aylanadi.",
+            "Take my spare Espresso Maker! Merge two Lv.1 makers on your board to unlock the Golden Barista Bar!",
+          ),
         ),
       ),
     ),
@@ -533,20 +667,22 @@ object GameCatalog {
       id = "task_3_1",
       chapterIndex = 2,
       orderInChapter = 0,
-      title = LocalizedText("Chizmalarni tartiblash", "Sort the Blueprints"),
+      title = LocalizedText("Yashirin yerto'lani ochish", "Unlock the Cellar Vault"),
       description = LocalizedText(
-        "Ish stolidagi eski me'mor chizmalarini tozalab tartibga keltiring.",
-        "Dust off and organize the scattered architectural scrolls.",
+        "Pol ostidagi eski temir eshik qulfini oching.",
+        "Pry open the hidden cellar trapdoor beneath the kitchen.",
       ),
       starCost = 4,
-      rewardCoins = 60,
-      rewardEnergy = 15,
-      dialogueSpeaker = LocalizedText("Usta Lukas", "Lukas the Carpenter"),
-      dialogueEmoji = "🧑‍🔧",
+      rewardCoins = 85,
+      rewardEnergy = 20,
       dialogueLines = listOf(
-        LocalizedText(
-          "Bu chizmalarda ayvon ustidagi yashirin yulduzli mexanizm tasvirlangan ekan!",
-          "These blueprints reveal a hidden clockwork mechanism leading to the upper terrace!",
+        DialogueLine(
+          "sam",
+          LocalizedText("Usta Sem", "Sam"),
+          LocalizedText(
+            "Ichkarida xolangning asl vasiyatnomasi va developer bilan tuzilgan soxta shartnoma nusxasi turibdi!",
+            "Look inside! Your aunt's true deed AND the developer's forged buyout papers are right here!",
+          ),
         ),
       ),
     ),
@@ -554,20 +690,27 @@ object GameCatalog {
       id = "task_3_2",
       chapterIndex = 2,
       orderInChapter = 1,
-      title = LocalizedText("Kaminni yoqish", "Light the Study Hearth"),
+      title = LocalizedText("Kecha chiroqlarini osish", "String Bistro Fairy Lights"),
       description = LocalizedText(
-        "Kutubxona kaminini tozalab, iliq olov yoqing.",
-        "Sweep the stone fireplace and kindle a warm evening fire.",
+        "Ayvon bo'ylab iliq yaltiroq chiroqlarni yoqing.",
+        "Hang warm glowing string lights across the pier pergola.",
       ),
       starCost = 5,
-      rewardCoins = 75,
-      rewardEnergy = 20,
-      dialogueSpeaker = LocalizedText("Buvijon Klara", "Grandma Clara"),
-      dialogueEmoji = "👵",
+      rewardCoins = 100,
+      rewardEnergy = 25,
+      styleOptions = listOf(
+        StyleOption(0, LocalizedText("Iliq asal nuri", "Warm Amber"), 0xFFFFD15C, 0xFFFFF4C2),
+        StyleOption(1, LocalizedText("Moviy yulduzlar", "Starlight Cyan"), 0xFF6BE5FF, 0xFFE3FBFF),
+        StyleOption(2, LocalizedText("Pushti oqshom", "Rose Lanterns"), 0xFFFF88B5, 0xFFFFE5F0),
+      ),
       dialogueLines = listOf(
-        LocalizedText(
-          "Xona isib ketdi. Qarang, kamin ustidagi soat strelkalari qimirlashga tayyor!",
-          "The study feels alive again. Look — the grand clock above the mantle is ready to wind!",
+        DialogueLine(
+          "clara",
+          LocalizedText("Muxbir Klara", "Inspector Clara"),
+          LocalizedText(
+            "Hujjatlarni gazeta uchun suratga oldim! Ertaga butun shahar haqiqatni bilib oladi.",
+            "I photographed the papers for the front page! Tomorrow the whole harbor knows the truth.",
+          ),
         ),
       ),
     ),
@@ -575,20 +718,24 @@ object GameCatalog {
       id = "task_3_3",
       chapterIndex = 2,
       orderInChapter = 2,
-      title = LocalizedText("Katta soatni burash", "Wind the Grand Clock"),
+      title = LocalizedText("Ikkinchi Baliqchi savati", "Captain's Cooler Gift"),
       description = LocalizedText(
-        "Yulduzli soat mexanizmini ishga tushirib ayvon eshigini oching.",
-        "Engage the Starlight Clock to unlock the Starlight Terrace.",
+        "Dengizchilar yordami sifatida ikkinchi baliq savatini qo'shing.",
+        "Receive a second Harbor Cooler — merge two for the Captain's Icebox!",
       ),
       starCost = 5,
-      rewardCoins = 90,
+      rewardCoins = 110,
       rewardEnergy = 25,
-      dialogueSpeaker = LocalizedText("Buvijon Klara", "Grandma Clara"),
-      dialogueEmoji = "👵",
+      rewardGems = 8,
+      unlockItemId = "gen_seafood_1",
       dialogueLines = listOf(
-        LocalizedText(
-          "Bong-bong! Soat ovozi bilan ayvon eshiklari ochildi. Oxirgi bob kutmoqda!",
-          "Chime after chime, the terrace doors swing wide. Our final chapter awaits!",
+        DialogueLine(
+          "lina",
+          LocalizedText("Lina", "Lina"),
+          LocalizedText(
+            "Yana bir Baliqchi savati! Endi dengiz taomlari ikki barobar tez tayyor bo'ladi.",
+            "A second Harbor Cooler! Now we can merge them into the Captain's Icebox!",
+          ),
         ),
       ),
     ),
@@ -598,20 +745,27 @@ object GameCatalog {
       id = "task_4_1",
       chapterIndex = 3,
       orderInChapter = 0,
-      title = LocalizedText("Yulduz chiroqlarini osish", "Hang Starlight Lanterns"),
+      title = LocalizedText("Sohil favvorasini o'rnatish", "Build Harbor Fountain"),
       description = LocalizedText(
-        "Ayvon bo'ylab porloq mis chiroqlarni ilib chiqing.",
-        "String glowing copper lanterns across the terrace arches.",
+        "Kafe hovlisi markazida marmar favvorani ishga tushiring.",
+        "Erect a gleaming marble fountain at the center of the plaza.",
       ),
       starCost = 6,
-      rewardCoins = 90,
-      rewardEnergy = 20,
-      dialogueSpeaker = LocalizedText("Usta Lukas", "Lukas the Carpenter"),
-      dialogueEmoji = "🧑‍🔧",
+      rewardCoins = 120,
+      rewardEnergy = 25,
+      styleOptions = listOf(
+        StyleOption(0, LocalizedText("Oq marmar", "Ivory Marble"), 0xFFF3EFE6, 0xFF63C5E8),
+        StyleOption(1, LocalizedText("Oltin bronza", "Gilded Bronze"), 0xFFD9A441, 0xFF56B7D9),
+        StyleOption(2, LocalizedText("Firuzarang tosh", "Turquoise Tile"), 0xFF3AA6A6, 0xFF9BE7F5),
+      ),
       dialogueLines = listOf(
-        LocalizedText(
-          "Tun osmoni ostida bu ayvon xuddi ertakdagidek ko'rinyapti!",
-          "Under the night sky, the terrace looks straight out of a storybook!",
+        DialogueLine(
+          "sam",
+          LocalizedText("Usta Sem", "Sam"),
+          LocalizedText(
+            "Suv jildirashi dengiz shovqini bilan uyg'unlashdi. Kafe haqiqiy marvaridga aylandi!",
+            "The fountain sparkles right beside the waves. Echoes Harbor is a true coastal gem!",
+          ),
         ),
       ),
     ),
@@ -619,20 +773,27 @@ object GameCatalog {
       id = "task_4_2",
       chapterIndex = 3,
       orderInChapter = 1,
-      title = LocalizedText("Ziyofat dasturxonini yozish", "Set the Royal Feast"),
+      title = LocalizedText("Neon BISTRO belgisini yoqish", "Light the Rooftop Sign"),
       description = LocalizedText(
-        "Barcha do'stlar uchun katta bayram dasturxonini bezang.",
-        "Prepare the grand reunion banquet for everyone in the manor.",
+        "Tom ustidagi katta BISTRO yozuvini yoriting.",
+        "Mount and illuminate the iconic ECHOES HARBOR rooftop sign.",
       ),
       starCost = 6,
-      rewardCoins = 110,
-      rewardEnergy = 25,
-      dialogueSpeaker = LocalizedText("Botanik Mira", "Mira the Botanist"),
-      dialogueEmoji = "👩‍🌾",
+      rewardCoins = 140,
+      rewardEnergy = 30,
+      styleOptions = listOf(
+        StyleOption(0, LocalizedText("Oltin yog'och", "Classic Gold"), 0xFFFFC847, 0xFF4A2E19),
+        StyleOption(1, LocalizedText("Neon pushti", "Harbor Neon"), 0xFFFF5C93, 0xFF281D38),
+        StyleOption(2, LocalizedText("Dengiz nuri", "Ocean Glow"), 0xFF3CD6C8, 0xFF1A313D),
+      ),
       dialogueLines = listOf(
-        LocalizedText(
-          "Shunday mazali pishiriqlar va gullar bilan bu oqshom unutilmas bo'ladi!",
-          "With pastries and blossoms like these, tonight will be unforgettable!",
+        DialogueLine(
+          "marco",
+          LocalizedText("Oshpaz Marko", "Chef Marco"),
+          LocalizedText(
+            "Bu yorug'lik dengizdagi kemalardan ham ko'rinib turibdi! Barcha mehmonlar shu yerga oshiqmoqda.",
+            "Ships out at sea can spot that glow! Guests are lining up along the pier!",
+          ),
         ),
       ),
     ),
@@ -640,20 +801,23 @@ object GameCatalog {
       id = "task_4_3",
       chapterIndex = 3,
       orderInChapter = 2,
-      title = LocalizedText("Oltin chinorni uyg'otish", "Unveil the Golden Tree"),
+      title = LocalizedText("Katta Ochilish Ziyofati", "Host the Grand Reopening"),
       description = LocalizedText(
-        "Saroy markazidagi afsonaviy Oltin chinorga jon bag'ishlang.",
-        "Plant the legendary Golden Tree at the heart of the terrace.",
+        "Butun shaharni yig'ib Echoes Harbor kafesini tantanali oching!",
+        "Celebrate with the whole harbor as Echoes Harbor Bistro reopens in glory!",
       ),
       starCost = 8,
-      rewardCoins = 200,
-      rewardEnergy = 50,
-      dialogueSpeaker = LocalizedText("Buvijon Klara", "Grandma Clara"),
-      dialogueEmoji = "👵",
+      rewardCoins = 250,
+      rewardEnergy = 60,
+      rewardGems = 20,
       dialogueLines = listOf(
-        LocalizedText(
-          "Sen uddalading! Echoes Saroyi yana nurga to'ldi va bog' abadiy gullab-yashnaydi!",
-          "You did it! Echoes Manor shines once more, and its garden will bloom forever!",
+        DialogueLine(
+          "lina",
+          LocalizedText("Lina", "Lina"),
+          LocalizedText(
+            "Tabriklayman! Biz nafaqat kafeni qutqardik, balki eng zo'r jamoaga aylandik. Echoes Harbor eshiklari doim ochiq!",
+            "We did it! We saved Aunt Evelyn's legacy, exposed the sabotage, and built the harbor's brightest bistro!",
+          ),
         ),
       ),
     ),
@@ -664,123 +828,125 @@ object GameCatalog {
   val initialFixedOrders: List<StoryOrder> = listOf(
     StoryOrder(
       id = "ord_init_1",
-      characterName = LocalizedText("Buvijon Klara", "Grandma Clara"),
-      characterEmoji = "👵",
+      characterName = LocalizedText("Usta Sem", "Sam"),
+      characterId = "sam",
       quote = LocalizedText(
-        "Darvoza yoniga ekish uchun novda kerak.",
-        "I need a fresh sprout for the gate planter.",
+        "Ish boshlashdan oldin bir piyola issiq espresso ichaylik!",
+        "A hot espresso will get us moving!",
       ),
-      requiredItemIds = listOf("bot_2"),
-      rewardCoins = 15,
+      requiredItemIds = listOf("cof_2"),
+      rewardCoins = 16,
       rewardStars = 1,
     ),
     StoryOrder(
       id = "ord_init_2",
-      characterName = LocalizedText("Usta Lukas", "Lukas"),
-      characterEmoji = "🧑‍🔧",
+      characterName = LocalizedText("Muxbir Klara", "Clara"),
+      characterId = "clara",
       quote = LocalizedText(
-        "Zanglagan mixlarni olishga iskana berolasizmi?",
-        "Could you craft an iron chisel for the gate?",
+        "Grilda pishgan yangi baliq bormi?",
+        "Got any freshly grilled harbor fish?",
       ),
-      requiredItemIds = listOf("work_2"),
+      requiredItemIds = listOf("sea_2"),
       rewardCoins = 18,
       rewardStars = 1,
     ),
     StoryOrder(
       id = "ord_init_3",
-      characterName = LocalizedText("Mira", "Mira"),
-      characterEmoji = "👩‍🌾",
+      characterName = LocalizedText("Oshpaz Marko", "Marco"),
+      characterId = "marco",
       quote = LocalizedText(
-        "G'uncha va tosh — issiqxona namunasi uchun!",
-        "A flower bud and a pebble for soil testing!",
+        "Karamel latte va krevetka — tushlik uchun!",
+        "A caramel latte and fresh shrimp for tasting!",
       ),
-      requiredItemIds = listOf("bot_3", "work_1"),
-      rewardCoins = 26,
+      requiredItemIds = listOf("cof_3", "sea_1"),
+      rewardCoins = 28,
       rewardStars = 2,
+      rewardGems = 2,
     ),
   )
 
-  private val characters = listOf(
-    Triple(LocalizedText("Buvijon Klara", "Grandma Clara"), "👵", LocalizedText(
-      "Saroyni bezashda yordamingiz juda zarur!",
-      "Your help means everything for restoring the manor!",
-    )),
-    Triple(LocalizedText("Usta Lukas", "Lukas"), "🧑‍🔧", LocalizedText(
-      "Bu buyumlar ta'mir ishini tezlashtiradi!",
-      "These supplies will speed up the repairs!",
-    )),
-    Triple(LocalizedText("Botanik Mira", "Mira"), "👩‍🌾", LocalizedText(
-      "Issiqxona uchun ayni kerakli narsa!",
-      "Just what I needed for the conservatory!",
-    )),
+  private val orderCharacters = listOf(
+    Triple("sam", LocalizedText("Usta Sem", "Sam"), LocalizedText("Ta'mir ishlari uchun kuch kerak!", "Need fuel for the repairs!")),
+    Triple("clara", LocalizedText("Muxbir Klara", "Clara"), LocalizedText("Maqolam uchun zo'r tushlik!", "Fuel for my front-page story!")),
+    Triple("marco", LocalizedText("Oshpaz Marko", "Marco"), LocalizedText("Ta'mini tekshirib ko'raylik!", "Let's taste-test this recipe!")),
+    Triple("lina", LocalizedText("Mehmon Maya", "Guest Maya"), LocalizedText("Bu yerning taomlari eng mazali!", "Best bistro on the pier!")),
   )
 
   fun createOrder(orderNumber: Int, unlockedChains: Set<ItemChain>, completedTasks: Int): StoryOrder {
     val tierCap = when {
       completedTasks >= 8 -> 6
-      completedTasks >= 4 -> 5
+      completedTasks >= 5 -> 5
       completedTasks >= 2 -> 4
       else -> 3
     }
     val availableChains = unlockedChains.filter {
-      it == ItemChain.BOTANY || it == ItemChain.WORKSHOP || it == ItemChain.KITCHEN
-    }.ifEmpty { listOf(ItemChain.BOTANY) }
+      it == ItemChain.COFFEE || it == ItemChain.SEAFOOD || it == ItemChain.DECOR
+    }.ifEmpty { listOf(ItemChain.COFFEE) }
 
     val firstChain = availableChains[orderNumber % availableChains.size]
-    val firstLevel = (2 + (orderNumber % (tierCap - 1).coerceAtLeast(1))).coerceIn(2, tierCap)
+    val maxForChain = if (firstChain == ItemChain.DECOR) tierCap.coerceAtMost(5) else tierCap
+    val firstLevel = (2 + (orderNumber % (maxForChain - 1).coerceAtLeast(1))).coerceIn(2, maxForChain)
     val firstId = chainItemId(firstChain, firstLevel)
 
     val reqs = mutableListOf(firstId)
     if (orderNumber % 2 == 1 && availableChains.size > 1) {
       val secondChain = availableChains[(orderNumber + 1) % availableChains.size]
-      val secondLevel = (1 + (orderNumber % 3)).coerceIn(1, (tierCap - 1).coerceAtLeast(2))
+      val secondMax = if (secondChain == ItemChain.DECOR) 3 else 4
+      val secondLevel = (1 + (orderNumber % 3)).coerceIn(1, secondMax.coerceAtMost(tierCap))
       reqs += chainItemId(secondChain, secondLevel)
     }
 
     val totalValue = reqs.sumOf { item(it).sellValue }
     val stars = (reqs.sumOf { item(it).level } / 2).coerceIn(1, 5)
-    val charInfo = characters[orderNumber % characters.size]
+    val gems = if (reqs.size > 1 || firstLevel >= 4) 2 else 0
+    val char = orderCharacters[orderNumber % orderCharacters.size]
 
     return StoryOrder(
       id = "ord_$orderNumber",
-      characterName = charInfo.first,
-      characterEmoji = charInfo.second,
-      quote = charInfo.third,
+      characterName = char.second,
+      characterId = char.first,
+      quote = char.third,
       requiredItemIds = reqs,
-      rewardCoins = (totalValue * 2 + 10).coerceAtLeast(15),
+      rewardCoins = (totalValue * 2 + 12).coerceAtLeast(16),
       rewardStars = stars,
+      rewardGems = gems,
     )
   }
 
   private fun chainItemId(chain: ItemChain, level: Int): String =
     when (chain) {
-      ItemChain.BOTANY -> "bot_$level"
-      ItemChain.WORKSHOP -> "work_$level"
-      ItemChain.KITCHEN -> "kit_$level"
-      else -> "bot_2"
+      ItemChain.COFFEE -> "cof_$level"
+      ItemChain.SEAFOOD -> "sea_$level"
+      ItemChain.DECOR -> "dec_$level"
+      else -> "cof_2"
     }
 
   fun initialBoard(): List<BoardTile> {
     val tiles = MutableList(GameState.BOARD_SIZE) { index -> BoardTile(index = index) }
 
-    // Pre-placed unlocked generators
-    tiles[19] = BoardTile(19, itemId = "gen_botany", cobwebbed = false)
-    tiles[22] = BoardTile(22, itemId = "gen_workshop", cobwebbed = false)
+    // Unlocked generators in the middle
+    tiles[19] = BoardTile(19, itemId = "gen_coffee_1")
+    tiles[22] = BoardTile(22, itemId = "gen_seafood_1")
 
-    // Helpful starter items in center for immediate first merges!
-    tiles[14] = BoardTile(14, itemId = "bot_1", cobwebbed = false)
-    tiles[15] = BoardTile(15, itemId = "bot_1", cobwebbed = false)
-    tiles[20] = BoardTile(20, itemId = "work_1", cobwebbed = false)
-    tiles[21] = BoardTile(21, itemId = "work_1", cobwebbed = false)
+    // Starter items right in the middle so the player immediately merges AND cracks adjacent crates!
+    tiles[14] = BoardTile(14, itemId = "cof_1")
+    tiles[15] = BoardTile(15, itemId = "cof_1")
+    tiles[20] = BoardTile(20, itemId = "sea_1")
+    tiles[21] = BoardTile(21, itemId = "sea_1")
 
-    // Cobwebbed edge items to unlock by merging matching items onto them!
-    tiles[0] = BoardTile(0, itemId = "coin_1", cobwebbed = true)
+    // Sealed cardboard crates right next to starter merges (tiles 8, 9, 16, 26, 27)
+    tiles[8] = BoardTile(8, itemId = "coin_1", sealedCrate = true)
+    tiles[9] = BoardTile(9, itemId = "cof_2", sealedCrate = true)
+    tiles[16] = BoardTile(16, itemId = "gem_1", sealedCrate = true)
+    tiles[26] = BoardTile(26, itemId = "energy_1", sealedCrate = true)
+    tiles[27] = BoardTile(27, itemId = "sea_2", sealedCrate = true)
+
+    // Cobwebbed edge items unlocked by merging matching items onto them
+    tiles[0] = BoardTile(0, itemId = "coin_2", cobwebbed = true)
     tiles[5] = BoardTile(5, itemId = "star_1", cobwebbed = true)
-    tiles[7] = BoardTile(7, itemId = "bot_2", cobwebbed = true)
-    tiles[10] = BoardTile(10, itemId = "work_2", cobwebbed = true)
-    tiles[26] = BoardTile(26, itemId = "energy_1", cobwebbed = true)
-    tiles[27] = BoardTile(27, itemId = "bot_3", cobwebbed = true)
-    tiles[36] = BoardTile(36, itemId = "coin_1", cobwebbed = true)
+    tiles[11] = BoardTile(11, itemId = "cof_3", cobwebbed = true)
+    tiles[30] = BoardTile(30, itemId = "sea_3", cobwebbed = true)
+    tiles[36] = BoardTile(36, itemId = "gem_1", cobwebbed = true)
     tiles[41] = BoardTile(41, itemId = "star_1", cobwebbed = true)
 
     return tiles
@@ -788,23 +954,26 @@ object GameCatalog {
 
   fun initialState(nowMs: Long = System.currentTimeMillis()): GameState {
     val board = initialBoard()
-    val discovered = board.mapNotNull { it.itemId }.toMutableSet()
+    val discovered = board.filter { !it.sealedCrate }.mapNotNull { it.itemId }.toSet()
     return GameState(
       tiles = board,
-      energy = 50,
-      maxEnergy = 50,
+      backpack = emptyList(),
+      energy = 60,
+      maxEnergy = 60,
       lastEnergyTickMs = nowMs,
-      coins = 40,
+      coins = 60,
+      gems = 25,
       stars = 1,
       xp = 0,
       playerLevel = 1,
       activeOrders = initialFixedOrders,
       completedOrderCount = 0,
       completedTaskIds = emptySet(),
+      decorChoices = emptyMap(),
       discoveredItemIds = discovered,
       lastBanner = LocalizedText(
-        "Boshlash uchun ikkita bir xil buyumni ustma-ust sudrang!",
-        "Drag two matching items together to merge!",
+        "Bir xil buyumlarni birlashtiring — yonidagi qutilar ham ochiladi!",
+        "Merge matching items — adjacent sealed crates will crack open!",
       ),
     )
   }

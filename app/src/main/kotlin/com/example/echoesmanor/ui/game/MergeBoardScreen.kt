@@ -1,9 +1,12 @@
 package com.example.echoesmanor.ui.game
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -14,7 +17,6 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -32,7 +34,9 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -43,6 +47,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
@@ -52,6 +57,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.zIndex
 import com.example.echoesmanor.game.AppLanguage
 import com.example.echoesmanor.game.GameCatalog
@@ -78,10 +84,16 @@ fun MergeBoardScreen(
   onTileTap: (Int) -> Unit,
   onTileDragDrop: (Int, Int) -> Unit,
   onDeliverOrder: (String) -> Unit,
+  onUnlockBubble: (Int) -> Unit,
+  onPopBubbleToCoin: (Int) -> Unit,
+  onStashSelected: () -> Unit,
+  onRetrieveFromBackpack: (Int) -> Unit,
   onSellSelected: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
   val lang = state.language
+  var showBackpack by remember { mutableStateOf(false) }
+
   val neededItemIds = remember(state.activeOrders) {
     state.activeOrders.flatMap { it.requiredItemIds }.toSet()
   }
@@ -90,15 +102,13 @@ fun MergeBoardScreen(
     modifier = modifier
       .fillMaxSize()
       .padding(horizontal = 10.dp),
-    verticalArrangement = Arrangement.spacedBy(8.dp),
+    verticalArrangement = Arrangement.spacedBy(6.dp),
   ) {
-    // Active Orders Carousel
     OrdersCarousel(
       state = state,
       onDeliverOrder = onDeliverOrder,
     )
 
-    // Event Banner
     AnimatedVisibility(
       visible = state.lastBanner != null,
       enter = fadeIn(),
@@ -112,18 +122,17 @@ fun MergeBoardScreen(
         ) {
           Text(
             text = banner.get(lang),
-            fontSize = 12.sp,
+            fontSize = 11.5.sp,
             fontWeight = FontWeight.Medium,
             color = InkDark,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
           )
         }
       }
     }
 
-    // 7x6 Interactive Merge Grid
     Box(
       modifier = Modifier
         .fillMaxWidth()
@@ -138,13 +147,52 @@ fun MergeBoardScreen(
       )
     }
 
-    // Bottom Inspector Bar for selected tile
-    SelectedTileInspector(
+    Row(
+      modifier = Modifier
+        .fillMaxWidth()
+        .padding(bottom = 4.dp),
+      horizontalArrangement = Arrangement.spacedBy(8.dp),
+      verticalAlignment = Alignment.CenterVertically,
+    ) {
+      // Backpack Button (Microfun/Happibits storage bag!)
+      Surface(
+        shape = RoundedCornerShape(14.dp),
+        color = Color(0xFFEEE0C9),
+        modifier = Modifier
+          .border(1.5.dp, Color(0xFFB5936B), RoundedCornerShape(14.dp))
+          .clickable { showBackpack = true },
+      ) {
+        Column(
+          modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+          horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+          Text(text = "🎒", fontSize = 18.sp)
+          Text(
+            text = "${state.backpack.size}/${GameState.BACKPACK_CAPACITY}",
+            fontSize = 10.sp,
+            fontWeight = FontWeight.Bold,
+            color = InkDark,
+          )
+        }
+      }
+
+      SelectedTileInspector(
+        state = state,
+        onPrimaryAction = { state.selectedTileIndex?.let(onTileTap) },
+        onUnlockBubble = { state.selectedTileIndex?.let(onUnlockBubble) },
+        onPopBubble = { state.selectedTileIndex?.let(onPopBubbleToCoin) },
+        onStashSelected = onStashSelected,
+        onSellSelected = onSellSelected,
+        modifier = Modifier.weight(1f),
+      )
+    }
+  }
+
+  if (showBackpack) {
+    BackpackDialog(
       state = state,
-      onPrimaryAction = {
-        state.selectedTileIndex?.let(onTileTap)
-      },
-      onSellSelected = onSellSelected,
+      onRetrieve = onRetrieveFromBackpack,
+      onDismiss = { showBackpack = false },
     )
   }
 }
@@ -158,7 +206,7 @@ private fun OrdersCarousel(
   val availableCounts = remember(state.tiles) {
     state.tiles
       .asSequence()
-      .filter { !it.cobwebbed && it.itemId != null }
+      .filter { !it.isLocked && !it.isBubble && it.itemId != null }
       .groupingBy { it.itemId!! }
       .eachCount()
   }
@@ -194,7 +242,7 @@ private fun OrderCard(
     tonalElevation = 2.dp,
     shadowElevation = 2.dp,
     modifier = Modifier
-      .width(214.dp)
+      .width(222.dp)
       .border(
         width = if (canDeliver) 1.5.dp else 1.dp,
         color = if (canDeliver) ForestPrimary else Color(0xFFDDCFB8),
@@ -202,22 +250,14 @@ private fun OrderCard(
       ),
   ) {
     Column(
-      modifier = Modifier.padding(10.dp),
+      modifier = Modifier.padding(9.dp),
       verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
       Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        horizontalArrangement = Arrangement.spacedBy(7.dp),
       ) {
-        Box(
-          modifier = Modifier
-            .size(28.dp)
-            .clip(CircleShape)
-            .background(SandSurface),
-          contentAlignment = Alignment.Center,
-        ) {
-          Text(text = order.characterEmoji, fontSize = 16.sp)
-        }
+        CharacterAvatar(characterId = order.characterId, size = 32.dp)
         Column(modifier = Modifier.weight(1f)) {
           Text(
             text = order.characterName.get(lang),
@@ -227,9 +267,10 @@ private fun OrderCard(
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
           )
+          val gemTag = if (order.rewardGems > 0) "  +${order.rewardGems}💎" else ""
           Text(
-            text = "+${order.rewardCoins} 🪙  +${order.rewardStars} ⭐",
-            fontSize = 11.sp,
+            text = "+${order.rewardCoins}🪙  +${order.rewardStars}⭐$gemTag",
+            fontSize = 10.5.sp,
             fontWeight = FontWeight.SemiBold,
             color = AmberGold,
           )
@@ -259,7 +300,7 @@ private fun OrderCard(
             shape = RoundedCornerShape(8.dp),
           ) {
             Text(
-              text = LocalizedText("Topshirish", "Deliver").get(lang),
+              text = LocalizedText("Berish!", "Serve!").get(lang),
               fontSize = 11.sp,
               fontWeight = FontWeight.Bold,
             )
@@ -282,6 +323,15 @@ private fun MergeGrid(
   var draggingIndex by remember { mutableStateOf<Int?>(null) }
   var dragPointerOffset by remember { mutableStateOf(Offset.Zero) }
   var hoveredIndex by remember { mutableStateOf<Int?>(null) }
+
+  // Merge burst animation driven by mergeCounter
+  val burstAnim = remember { Animatable(0f) }
+  LaunchedEffect(state.mergeCounter) {
+    if (state.mergeCounter > 0) {
+      burstAnim.snapTo(0f)
+      burstAnim.animateTo(1f, animationSpec = tween(durationMillis = 360))
+    }
+  }
 
   BoxWithConstraints(
     modifier = Modifier
@@ -312,6 +362,8 @@ private fun MergeGrid(
 
             val draggedDef = draggingIndex?.let { GameCatalog.findItemOrNull(state.tiles[it].itemId) }
             val isMergeTarget = isHovered &&
+              !tile.sealedCrate &&
+              !tile.isBubble &&
               draggedDef != null &&
               item != null &&
               draggedDef.id == item.id &&
@@ -320,13 +372,18 @@ private fun MergeGrid(
             val isCheckerLight = (row + col) % 2 == 0
             val cellBg = when {
               isMergeTarget -> Color(0xFFA7E8BC)
-              isHovered && !tile.cobwebbed -> Color(0xFFFFE4A8)
+              isHovered && !tile.isLocked && !tile.isBubble -> Color(0xFFFFE4A8)
               isCheckerLight -> TileLight
               else -> TileDark
             }
 
+            val isBursting = state.lastMergeTileIndex == index && burstAnim.value < 1f && state.mergeCounter > 0
             val scale by animateFloatAsState(
-              targetValue = if (isSelected || isMergeTarget) 1.05f else 1f,
+              targetValue = when {
+                isBursting -> 1.12f
+                isSelected || isMergeTarget -> 1.05f
+                else -> 1f
+              },
               label = "tileScale",
             )
 
@@ -338,8 +395,8 @@ private fun MergeGrid(
                 .clip(RoundedCornerShape(10.dp))
                 .background(cellBg)
                 .clickable { onTileTap(index) }
-                .pointerInput(index, tile.itemId, tile.cobwebbed) {
-                  if (tile.itemId == null || tile.cobwebbed) return@pointerInput
+                .pointerInput(index, tile.itemId, tile.isLocked, tile.isBubble) {
+                  if (tile.itemId == null || tile.isLocked || tile.isBubble) return@pointerInput
                   detectDragGestures(
                     onDragStart = { startOffset ->
                       draggingIndex = index
@@ -379,17 +436,39 @@ private fun MergeGrid(
                 },
               contentAlignment = Alignment.Center,
             ) {
-              if (item != null && !isBeingDragged) {
-                ItemToken(
-                  item = item,
-                  cobwebbed = tile.cobwebbed,
-                  isSelected = isSelected,
-                  isNeededForOrder = item.id in neededItemIds,
-                  modifier = Modifier
-                    .fillMaxSize()
-                    .padding(2.dp)
-                    .scale(scale),
-                )
+              when {
+                tile.sealedCrate -> {
+                  SealedCrateToken(
+                    isSelected = isSelected,
+                    modifier = Modifier
+                      .fillMaxSize()
+                      .padding(2.dp),
+                  )
+                }
+                item != null && !isBeingDragged -> {
+                  ItemToken(
+                    item = item,
+                    cobwebbed = tile.cobwebbed,
+                    bubbleGemCost = tile.bubbleGemCost,
+                    isSelected = isSelected,
+                    isNeededForOrder = item.id in neededItemIds,
+                    modifier = Modifier
+                      .fillMaxSize()
+                      .padding(2.dp)
+                      .scale(scale),
+                  )
+                }
+              }
+
+              if (isBursting) {
+                Canvas(modifier = Modifier.fillMaxSize()) {
+                  val p = burstAnim.value
+                  drawCircle(
+                    color = Color(0xFFFFD54F).copy(alpha = (1f - p) * 0.9f),
+                    radius = size.minDimension * (0.25f + 0.45f * p),
+                    style = Stroke(width = 3.dp.toPx()),
+                  )
+                }
               }
             }
           }
@@ -397,7 +476,6 @@ private fun MergeGrid(
       }
     }
 
-    // Floating preview of the item currently being dragged
     val activeDragIdx = draggingIndex
     if (activeDragIdx != null) {
       val draggedItem = GameCatalog.findItemOrNull(state.tiles[activeDragIdx].itemId)
@@ -415,7 +493,6 @@ private fun MergeGrid(
             }
             .size(cellWidth * 1.1f, cellHeight * 1.1f)
             .scale(1.08f),
-          emojiSizeSp = 28,
         )
       }
     }
@@ -426,7 +503,11 @@ private fun MergeGrid(
 private fun SelectedTileInspector(
   state: GameState,
   onPrimaryAction: () -> Unit,
+  onUnlockBubble: () -> Unit,
+  onPopBubble: () -> Unit,
+  onStashSelected: () -> Unit,
   onSellSelected: () -> Unit,
+  modifier: Modifier = Modifier,
 ) {
   val lang = state.language
   val selectedTile = state.selectedTileIndex?.let { state.tiles.getOrNull(it) }
@@ -436,35 +517,58 @@ private fun SelectedTileInspector(
     shape = RoundedCornerShape(14.dp),
     color = IvorySurface,
     tonalElevation = 2.dp,
-    modifier = Modifier
-      .fillMaxWidth()
-      .border(1.dp, Color(0xFFDDCFB8), RoundedCornerShape(14.dp)),
+    modifier = modifier.border(1.dp, Color(0xFFDDCFB8), RoundedCornerShape(14.dp)),
   ) {
-    if (selectedTile == null || selectedItem == null) {
-      Row(
-        modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
+    if (selectedTile == null || (selectedItem == null && !selectedTile.sealedCrate)) {
+      Box(
+        modifier = Modifier.padding(horizontal = 10.dp, vertical = 12.dp),
+        contentAlignment = Alignment.CenterStart,
       ) {
         Text(
           text = LocalizedText(
-            "💡 Qutini 2 marta bosib buyum chiqaring, so'ng bir xil buyumlarni birlashtiring.",
-            "💡 Double-tap a crate to spawn items, then drag matching items together.",
+            "💡 Qutini 2x bosing va bir xil taomlarni birlashtiring!",
+            "💡 Double-tap a generator & drag matching dishes together!",
           ).get(lang),
-          fontSize = 12.sp,
+          fontSize = 11.5.sp,
           color = InkMuted,
+          maxLines = 2,
         )
       }
-    } else {
+    } else if (selectedTile.sealedCrate) {
       Row(
         modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+      ) {
+        SealedCrateToken(modifier = Modifier.size(38.dp))
+        Column(modifier = Modifier.weight(1f)) {
+          Text(
+            text = LocalizedText("Muhrlangan quti", "Sealed Crate").get(lang),
+            fontSize = 12.5.sp,
+            fontWeight = FontWeight.Bold,
+            color = InkDark,
+          )
+          Text(
+            text = LocalizedText(
+              "Yonidagi katakda birlashtirsangiz ochiladi!",
+              "Merge next to this crate to crack it open!",
+            ).get(lang),
+            fontSize = 11.sp,
+            color = InkMuted,
+          )
+        }
+      }
+    } else if (selectedItem != null) {
+      Row(
+        modifier = Modifier.padding(horizontal = 8.dp, vertical = 7.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
       ) {
         ItemToken(
           item = selectedItem,
           cobwebbed = selectedTile.cobwebbed,
-          modifier = Modifier.size(44.dp),
-          emojiSizeSp = 22,
+          bubbleGemCost = selectedTile.bubbleGemCost,
+          modifier = Modifier.size(40.dp),
         )
 
         Column(modifier = Modifier.weight(1f)) {
@@ -482,66 +586,179 @@ private fun SelectedTileInspector(
             overflow = TextOverflow.Ellipsis,
           )
           Text(
-            text = if (selectedTile.cobwebbed) {
-              LocalizedText(
-                "O'rgimchak to'ri! Bir xil buyumni ustiga sudrab oching.",
-                "Cobwebbed! Merge an identical item onto it to unlock.",
+            text = when {
+              selectedTile.cobwebbed -> LocalizedText(
+                "To'r! Ustiga mos buyum sudrang.",
+                "Cobweb! Merge matching item onto it.",
               ).get(lang)
-            } else {
-              selectedItem.description.get(lang)
+              selectedTile.isBubble -> LocalizedText(
+                "Bonus pufakcha! Olmos bilan oching yoki tangaga aylantiring.",
+                "Bonus bubble! Unlock with gems or pop for coins.",
+              ).get(lang)
+              else -> selectedItem.description.get(lang)
             },
-            fontSize = 11.sp,
+            fontSize = 10.5.sp,
             color = InkMuted,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
           )
         }
 
-        if (!selectedTile.cobwebbed) {
-          when {
-            selectedItem.isGenerator -> {
-              Button(
-                onClick = onPrimaryAction,
-                colors = ButtonDefaults.buttonColors(containerColor = ForestPrimary),
-                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
-                shape = RoundedCornerShape(10.dp),
+        if (selectedTile.isBubble) {
+          Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            Button(
+              onClick = onUnlockBubble,
+              colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF1F82D6)),
+              contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
+              shape = RoundedCornerShape(8.dp),
+            ) {
+              Text(text = "💎${selectedTile.bubbleGemCost}", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+            }
+            Button(
+              onClick = onPopBubble,
+              colors = ButtonDefaults.buttonColors(containerColor = AmberGold),
+              contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
+              shape = RoundedCornerShape(8.dp),
+            ) {
+              Text(text = "🪙", fontSize = 12.sp)
+            }
+          }
+        } else if (!selectedTile.cobwebbed) {
+          Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            if (!selectedItem.isGenerator) {
+              Surface(
+                shape = RoundedCornerShape(8.dp),
+                color = SandSurface,
+                modifier = Modifier
+                  .border(1.dp, Color(0xFFB5936B), RoundedCornerShape(8.dp))
+                  .clickable { onStashSelected() },
               ) {
                 Text(
-                  text = LocalizedText("Chiqarish ⚡", "Spawn ⚡").get(lang),
-                  fontSize = 12.sp,
-                  fontWeight = FontWeight.Bold,
+                  text = "🎒",
+                  fontSize = 14.sp,
+                  modifier = Modifier.padding(horizontal = 7.dp, vertical = 6.dp),
                 )
               }
             }
-            selectedItem.isCollectibleReward -> {
-              Button(
-                onClick = onPrimaryAction,
-                colors = ButtonDefaults.buttonColors(containerColor = AmberGold),
-                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
-                shape = RoundedCornerShape(10.dp),
-              ) {
-                Text(
-                  text = LocalizedText("Yig'ish", "Collect").get(lang),
-                  fontSize = 12.sp,
-                  fontWeight = FontWeight.Bold,
-                  color = InkDark,
-                )
+            when {
+              selectedItem.isGenerator -> {
+                Button(
+                  onClick = onPrimaryAction,
+                  colors = ButtonDefaults.buttonColors(containerColor = ForestPrimary),
+                  contentPadding = PaddingValues(horizontal = 9.dp, vertical = 4.dp),
+                  shape = RoundedCornerShape(8.dp),
+                ) {
+                  Text(
+                    text = LocalizedText("Chiqar ⚡", "Spawn ⚡").get(lang),
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.Bold,
+                  )
+                }
+              }
+              selectedItem.isCollectibleReward -> {
+                Button(
+                  onClick = onPrimaryAction,
+                  colors = ButtonDefaults.buttonColors(containerColor = AmberGold),
+                  contentPadding = PaddingValues(horizontal = 9.dp, vertical = 4.dp),
+                  shape = RoundedCornerShape(8.dp),
+                ) {
+                  Text(
+                    text = LocalizedText("Yig'ish", "Collect").get(lang),
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = InkDark,
+                  )
+                }
+              }
+              selectedItem.sellValue > 0 -> {
+                Button(
+                  onClick = onSellSelected,
+                  colors = ButtonDefaults.buttonColors(containerColor = TerracottaAccent),
+                  contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
+                  shape = RoundedCornerShape(8.dp),
+                ) {
+                  Text(
+                    text = "+${selectedItem.sellValue}🪙",
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.Bold,
+                  )
+                }
               }
             }
-            selectedItem.sellValue > 0 -> {
-              Button(
-                onClick = onSellSelected,
-                colors = ButtonDefaults.buttonColors(containerColor = TerracottaAccent),
-                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
-                shape = RoundedCornerShape(10.dp),
-              ) {
-                Text(
-                  text = "+${selectedItem.sellValue} 🪙",
-                  fontSize = 12.sp,
-                  fontWeight = FontWeight.Bold,
-                )
+          }
+        }
+      }
+    }
+  }
+}
+
+@Composable
+private fun BackpackDialog(
+  state: GameState,
+  onRetrieve: (Int) -> Unit,
+  onDismiss: () -> Unit,
+) {
+  val lang = state.language
+  Dialog(onDismissRequest = onDismiss) {
+    Surface(
+      shape = RoundedCornerShape(20.dp),
+      color = IvorySurface,
+      modifier = Modifier.border(2.dp, BoardWoodFrame, RoundedCornerShape(20.dp)),
+    ) {
+      Column(
+        modifier = Modifier.padding(18.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+      ) {
+        Text(
+          text = LocalizedText(
+            "🎒 Zaxira sumkasi (${state.backpack.size}/${GameState.BACKPACK_CAPACITY})",
+            "🎒 Storage Backpack (${state.backpack.size}/${GameState.BACKPACK_CAPACITY})",
+          ).get(lang),
+          fontWeight = FontWeight.Bold,
+          fontSize = 16.sp,
+          color = InkDark,
+        )
+        Text(
+          text = LocalizedText(
+            "Doskaga qaytarish uchun buyumni bosing.",
+            "Tap a stored item to place it back onto the board.",
+          ).get(lang),
+          fontSize = 12.sp,
+          color = InkMuted,
+        )
+
+        Row(
+          modifier = Modifier.fillMaxWidth(),
+          horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+          for (slot in 0 until GameState.BACKPACK_CAPACITY) {
+            val itemId = state.backpack.getOrNull(slot)
+            val item = GameCatalog.findItemOrNull(itemId)
+            Box(
+              modifier = Modifier
+                .weight(1f)
+                .aspectRatio(1f)
+                .clip(RoundedCornerShape(10.dp))
+                .background(SandSurface)
+                .border(1.dp, Color(0xFFCCB899), RoundedCornerShape(10.dp))
+                .clickable(enabled = item != null) { onRetrieve(slot) },
+              contentAlignment = Alignment.Center,
+            ) {
+              if (item != null) {
+                ItemToken(item = item, modifier = Modifier.fillMaxSize().padding(3.dp))
+              } else {
+                Text(text = "+", color = InkMuted, fontSize = 14.sp)
               }
             }
+          }
+        }
+
+        Row(
+          modifier = Modifier.fillMaxWidth(),
+          horizontalArrangement = Arrangement.End,
+        ) {
+          TextButton(onClick = onDismiss) {
+            Text(LocalizedText("Yopish", "Close").get(lang))
           }
         }
       }

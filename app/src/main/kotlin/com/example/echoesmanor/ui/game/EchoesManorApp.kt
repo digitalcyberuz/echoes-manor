@@ -5,7 +5,6 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -50,12 +49,12 @@ import com.example.echoesmanor.ui.theme.InkMuted
 import com.example.echoesmanor.ui.theme.IvorySurface
 import com.example.echoesmanor.ui.theme.SandSurface
 
-private enum class ManorTab(
+private enum class HarborTab(
   val emoji: String,
   val label: LocalizedText,
 ) {
   BOARD("🧩", LocalizedText("Doska", "Board")),
-  MANOR("🏰", LocalizedText("Saroy", "Manor")),
+  HARBOR("🏖️", LocalizedText("Kafe", "Harbor")),
   GUIDE("📖", LocalizedText("Qo'llanma", "Guide")),
 }
 
@@ -67,10 +66,17 @@ fun EchoesManorApp(viewModel: GameViewModel) {
     onTileTap = viewModel::onTileTap,
     onTileDragDrop = viewModel::onTileDragDrop,
     onDeliverOrder = viewModel::onDeliverOrder,
+    onUnlockBubble = viewModel::onUnlockBubble,
+    onPopBubbleToCoin = viewModel::onPopBubbleToCoin,
+    onStashSelected = viewModel::onStashSelected,
+    onRetrieveFromBackpack = viewModel::onRetrieveFromBackpack,
     onSellSelected = viewModel::onSellSelected,
-    onBuyEnergy = viewModel::onBuyEnergy,
+    onBuyEnergy = viewModel::onBuyEnergyWithCoins,
     onCompleteTask = viewModel::onCompleteTask,
     onDismissDialogue = viewModel::onDismissDialogue,
+    onSelectDecorStyle = viewModel::onSelectDecorStyle,
+    onOpenStylePicker = viewModel::onOpenStylePicker,
+    onToggleSound = viewModel::onToggleSound,
     onToggleLanguage = viewModel::onToggleLanguage,
     onResetGame = viewModel::onResetGame,
   )
@@ -82,14 +88,21 @@ fun EchoesManorScreen(
   onTileTap: (Int) -> Unit,
   onTileDragDrop: (Int, Int) -> Unit,
   onDeliverOrder: (String) -> Unit,
+  onUnlockBubble: (Int) -> Unit,
+  onPopBubbleToCoin: (Int) -> Unit,
+  onStashSelected: () -> Unit,
+  onRetrieveFromBackpack: (Int) -> Unit,
   onSellSelected: () -> Unit,
   onBuyEnergy: () -> Unit,
   onCompleteTask: (String) -> Unit,
   onDismissDialogue: () -> Unit,
+  onSelectDecorStyle: (String, Int) -> Unit,
+  onOpenStylePicker: (String) -> Unit,
+  onToggleSound: () -> Unit,
   onToggleLanguage: () -> Unit,
   onResetGame: () -> Unit,
 ) {
-  var currentTab by remember { mutableStateOf(ManorTab.BOARD) }
+  var currentTab by remember { mutableStateOf(HarborTab.BOARD) }
   val lang = state.language
 
   val readyOrderCount = remember(state.activeOrders, state.tiles) {
@@ -110,6 +123,7 @@ fun EchoesManorScreen(
       GameTopHud(
         state = state,
         onBuyEnergy = onBuyEnergy,
+        onToggleSound = onToggleSound,
         onToggleLanguage = onToggleLanguage,
       )
     },
@@ -118,11 +132,11 @@ fun EchoesManorScreen(
         containerColor = IvorySurface,
         tonalElevation = 4.dp,
       ) {
-        ManorTab.entries.forEach { tab ->
+        HarborTab.entries.forEach { tab ->
           val badge = when (tab) {
-            ManorTab.BOARD -> readyOrderCount
-            ManorTab.MANOR -> affordableTaskCount
-            ManorTab.GUIDE -> 0
+            HarborTab.BOARD -> readyOrderCount
+            HarborTab.HARBOR -> affordableTaskCount
+            HarborTab.GUIDE -> 0
           }
           NavigationBarItem(
             selected = currentTab == tab,
@@ -173,19 +187,25 @@ fun EchoesManorScreen(
         .padding(innerPadding),
     ) {
       when (currentTab) {
-        ManorTab.BOARD -> MergeBoardScreen(
+        HarborTab.BOARD -> MergeBoardScreen(
           state = state,
           onTileTap = onTileTap,
           onTileDragDrop = onTileDragDrop,
           onDeliverOrder = onDeliverOrder,
+          onUnlockBubble = onUnlockBubble,
+          onPopBubbleToCoin = onPopBubbleToCoin,
+          onStashSelected = onStashSelected,
+          onRetrieveFromBackpack = onRetrieveFromBackpack,
           onSellSelected = onSellSelected,
         )
-        ManorTab.MANOR -> StoryManorScreen(
+        HarborTab.HARBOR -> StoryManorScreen(
           state = state,
           onCompleteTask = onCompleteTask,
           onDismissDialogue = onDismissDialogue,
+          onSelectDecorStyle = onSelectDecorStyle,
+          onOpenStylePicker = onOpenStylePicker,
         )
-        ManorTab.GUIDE -> MergeGuideScreen(
+        HarborTab.GUIDE -> MergeGuideScreen(
           state = state,
           onResetGame = onResetGame,
         )
@@ -198,24 +218,23 @@ fun EchoesManorScreen(
 private fun GameTopHud(
   state: GameState,
   onBuyEnergy: () -> Unit,
+  onToggleSound: () -> Unit,
   onToggleLanguage: () -> Unit,
 ) {
   Row(
     modifier = Modifier
       .fillMaxWidth()
-      .padding(horizontal = 10.dp, vertical = 8.dp),
-    horizontalArrangement = Arrangement.spacedBy(6.dp),
+      .padding(horizontal = 8.dp, vertical = 7.dp),
+    horizontalArrangement = Arrangement.spacedBy(5.dp),
     verticalAlignment = Alignment.CenterVertically,
   ) {
-    // Player Level Pill
     HudPill(
       emoji = "🎖️",
-      text = "Lv.${state.playerLevel}",
+      text = "${state.playerLevel}",
       bgColor = ForestContainer,
       borderColor = ForestPrimary.copy(alpha = 0.45f),
     )
 
-    // Energy Pill + Refill
     Surface(
       shape = RoundedCornerShape(12.dp),
       color = Color(0xFFE5F3FF),
@@ -225,19 +244,19 @@ private fun GameTopHud(
         .clickable { onBuyEnergy() },
     ) {
       Row(
-        modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
+        modifier = Modifier.padding(horizontal = 7.dp, vertical = 5.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
       ) {
         Text(
-          text = "⚡ ${state.energy}/${state.maxEnergy}",
-          fontSize = 12.sp,
+          text = "⚡${state.energy}/${state.maxEnergy}",
+          fontSize = 11.sp,
           fontWeight = FontWeight.Bold,
           color = InkDark,
         )
         Box(
           modifier = Modifier
-            .size(18.dp)
+            .size(16.dp)
             .clip(CircleShape)
             .background(ForestPrimary),
           contentAlignment = Alignment.Center,
@@ -245,15 +264,14 @@ private fun GameTopHud(
           Text(
             text = "+",
             color = Color.White,
-            fontSize = 12.sp,
+            fontSize = 11.sp,
             fontWeight = FontWeight.Bold,
-            lineHeight = 13.sp,
+            lineHeight = 12.sp,
           )
         }
       }
     }
 
-    // Coins Pill
     HudPill(
       emoji = "🪙",
       text = "${state.coins}",
@@ -261,7 +279,13 @@ private fun GameTopHud(
       borderColor = AmberGold.copy(alpha = 0.6f),
     )
 
-    // Stars Pill
+    HudPill(
+      emoji = "💎",
+      text = "${state.gems}",
+      bgColor = Color(0xFFE0F4FF),
+      borderColor = Color(0xFF42A5F5),
+    )
+
     HudPill(
       emoji = "⭐",
       text = "${state.stars}",
@@ -269,7 +293,20 @@ private fun GameTopHud(
       borderColor = Color(0xFF9C72C2),
     )
 
-    // UZ / EN Toggle
+    Surface(
+      shape = RoundedCornerShape(10.dp),
+      color = SandSurface,
+      modifier = Modifier
+        .border(1.dp, Color(0xFFCCB899), RoundedCornerShape(10.dp))
+        .clickable { onToggleSound() },
+    ) {
+      Text(
+        text = if (state.soundEnabled) "🔊" else "🔇",
+        fontSize = 12.sp,
+        modifier = Modifier.padding(horizontal = 6.dp, vertical = 5.dp),
+      )
+    }
+
     Surface(
       shape = RoundedCornerShape(10.dp),
       color = SandSurface,
@@ -279,10 +316,10 @@ private fun GameTopHud(
     ) {
       Text(
         text = if (state.language == AppLanguage.UZ) "UZ" else "EN",
-        fontSize = 11.sp,
+        fontSize = 10.5.sp,
         fontWeight = FontWeight.ExtraBold,
         color = InkDark,
-        modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
+        modifier = Modifier.padding(horizontal = 6.dp, vertical = 5.dp),
       )
     }
   }
@@ -301,14 +338,14 @@ private fun HudPill(
     modifier = Modifier.border(1.dp, borderColor, RoundedCornerShape(12.dp)),
   ) {
     Row(
-      modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
+      modifier = Modifier.padding(horizontal = 6.dp, vertical = 5.dp),
       verticalAlignment = Alignment.CenterVertically,
-      horizontalArrangement = Arrangement.spacedBy(3.dp),
+      horizontalArrangement = Arrangement.spacedBy(2.dp),
     ) {
-      Text(text = emoji, fontSize = 13.sp)
+      Text(text = emoji, fontSize = 11.sp)
       Text(
         text = text,
-        fontSize = 12.sp,
+        fontSize = 11.sp,
         fontWeight = FontWeight.Bold,
         color = InkDark,
       )
@@ -318,17 +355,24 @@ private fun HudPill(
 
 @Preview(showBackground = true)
 @Composable
-private fun EchoesManorBoardPreview() {
+private fun EchoesHarborPreview() {
   EchoesManorTheme {
     EchoesManorScreen(
       state = GameCatalog.initialState(0L),
       onTileTap = {},
       onTileDragDrop = { _, _ -> },
       onDeliverOrder = {},
+      onUnlockBubble = {},
+      onPopBubbleToCoin = {},
+      onStashSelected = {},
+      onRetrieveFromBackpack = {},
       onSellSelected = {},
       onBuyEnergy = {},
       onCompleteTask = {},
       onDismissDialogue = {},
+      onSelectDecorStyle = { _, _ -> },
+      onOpenStylePicker = {},
+      onToggleSound = {},
       onToggleLanguage = {},
       onResetGame = {},
     )

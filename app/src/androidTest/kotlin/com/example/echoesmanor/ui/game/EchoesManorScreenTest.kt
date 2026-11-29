@@ -21,10 +21,17 @@ class EchoesManorScreenTest {
           onTileTap = {},
           onTileDragDrop = { _, _ -> },
           onDeliverOrder = {},
+          onUnlockBubble = {},
+          onPopBubbleToCoin = {},
+          onStashSelected = {},
+          onRetrieveFromBackpack = {},
           onSellSelected = {},
           onBuyEnergy = {},
           onCompleteTask = {},
           onDismissDialogue = {},
+          onSelectDecorStyle = { _, _ -> },
+          onOpenStylePicker = {},
+          onToggleSound = {},
           onToggleLanguage = {},
           onResetGame = {},
         )
@@ -35,7 +42,7 @@ class EchoesManorScreenTest {
   @Test
   fun boardTabsAndHud_areDisplayed() {
     composeTestRule.onNodeWithText("Doska").assertExists()
-    composeTestRule.onNodeWithText("Saroy").assertExists()
+    composeTestRule.onNodeWithText("Kafe").assertExists()
     composeTestRule.onNodeWithText("Qo'llanma").assertExists()
   }
 }

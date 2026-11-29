@@ -44,31 +44,95 @@ class GameViewModel(
   }
 
   fun onTileTap(index: Int) {
-    updateState(GameEngine.tapTile(_state.value, index))
+    val prev = _state.value
+    val next = GameEngine.tapTile(prev, index)
+    if (next.mergeCounter > prev.mergeCounter) {
+      SoundEffects.playMerge(next.soundEnabled)
+    } else if (next.energy < prev.energy) {
+      SoundEffects.playSpawn(next.soundEnabled)
+    }
+    updateState(next)
   }
 
   fun onTileDragDrop(fromIndex: Int, toIndex: Int) {
-    updateState(GameEngine.moveOrMerge(_state.value, fromIndex, toIndex))
+    val prev = _state.value
+    val next = GameEngine.moveOrMerge(prev, fromIndex, toIndex)
+    if (next.mergeCounter > prev.mergeCounter) {
+      SoundEffects.playMerge(next.soundEnabled)
+    }
+    updateState(next)
+  }
+
+  fun onUnlockBubble(index: Int) {
+    val next = GameEngine.unlockBubbleWithGems(_state.value, index)
+    if (next.gems < _state.value.gems) SoundEffects.playSuccess(next.soundEnabled)
+    updateState(next)
+  }
+
+  fun onPopBubbleToCoin(index: Int) {
+    val next = GameEngine.popBubbleToCoin(_state.value, index)
+    SoundEffects.playSpawn(next.soundEnabled)
+    updateState(next)
+  }
+
+  fun onStashSelected() {
+    val next = GameEngine.stashSelectedToBackpack(_state.value)
+    if (next.backpack.size > _state.value.backpack.size) SoundEffects.playSpawn(next.soundEnabled)
+    updateState(next)
+  }
+
+  fun onRetrieveFromBackpack(bagIndex: Int) {
+    val next = GameEngine.retrieveFromBackpack(_state.value, bagIndex)
+    if (next.backpack.size < _state.value.backpack.size) SoundEffects.playSpawn(next.soundEnabled)
+    updateState(next)
   }
 
   fun onSellSelected() {
-    updateState(GameEngine.sellSelectedItem(_state.value))
+    val next = GameEngine.sellSelectedItem(_state.value)
+    if (next.coins > _state.value.coins) SoundEffects.playSpawn(next.soundEnabled)
+    updateState(next)
   }
 
   fun onDeliverOrder(orderId: String) {
-    updateState(GameEngine.deliverOrder(_state.value, orderId))
+    val prev = _state.value
+    val next = GameEngine.deliverOrder(prev, orderId)
+    if (next.completedOrderCount > prev.completedOrderCount) {
+      SoundEffects.playSuccess(next.soundEnabled)
+    }
+    updateState(next)
   }
 
-  fun onBuyEnergy() {
-    updateState(GameEngine.buyEnergyRefill(_state.value))
+  fun onBuyEnergyWithCoins() {
+    val next = GameEngine.buyEnergyWithCoins(_state.value)
+    if (next.energy > _state.value.energy) SoundEffects.playSuccess(next.soundEnabled)
+    updateState(next)
   }
 
   fun onCompleteTask(taskId: String) {
-    updateState(GameEngine.completeRestorationTask(_state.value, taskId))
+    val prev = _state.value
+    val next = GameEngine.completeRestorationTask(prev, taskId)
+    if (next.completedTaskIds.size > prev.completedTaskIds.size) {
+      SoundEffects.playSuccess(next.soundEnabled)
+    }
+    updateState(next)
   }
 
   fun onDismissDialogue() {
     updateState(GameEngine.dismissDialogue(_state.value))
+  }
+
+  fun onSelectDecorStyle(taskId: String, styleIndex: Int) {
+    val next = GameEngine.selectDecorStyle(_state.value, taskId, styleIndex)
+    SoundEffects.playMerge(next.soundEnabled)
+    updateState(next)
+  }
+
+  fun onOpenStylePicker(taskId: String) {
+    updateState(GameEngine.openStylePicker(_state.value, taskId))
+  }
+
+  fun onToggleSound() {
+    updateState(GameEngine.toggleSound(_state.value))
   }
 
   fun onToggleLanguage() {
@@ -77,8 +141,13 @@ class GameViewModel(
 
   fun onResetGame() {
     storage?.clear()
-    val currentLang = _state.value.language
-    updateState(GameCatalog.initialState(clockMs()).copy(language = currentLang))
+    val current = _state.value
+    updateState(
+      GameCatalog.initialState(clockMs()).copy(
+        language = current.language,
+        soundEnabled = current.soundEnabled,
+      ),
+    )
   }
 
   class Factory(private val storage: GameStorage) : ViewModelProvider.Factory {

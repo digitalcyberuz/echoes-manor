@@ -32,6 +32,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.echoesmanor.game.AppLanguage
@@ -47,7 +48,6 @@ import com.example.echoesmanor.ui.theme.IvorySurface
 import com.example.echoesmanor.ui.theme.SandSurface
 import com.example.echoesmanor.ui.theme.TerracottaAccent
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun MergeGuideScreen(
   state: GameState,
@@ -58,10 +58,11 @@ fun MergeGuideScreen(
   var confirmReset by remember { mutableStateOf(false) }
 
   val chainSections = listOf(
-    ItemChain.BOTANY to LocalizedText("Bog' o'simliklari", "Garden Botany"),
-    ItemChain.WORKSHOP to LocalizedText("Ustaxona asboblari", "Artisan Workshop"),
-    ItemChain.KITCHEN to LocalizedText("Choy va pishiriqlar", "Tea & Pastries"),
-    ItemChain.REWARD to LocalizedText("Mukofot zanjirlari", "Reward Chains"),
+    ItemChain.COFFEE to LocalizedText("Qahva va Shirinliklar", "Coffee & Bakery"),
+    ItemChain.SEAFOOD to LocalizedText("Dengiz Taomlari", "Seafood & Grill"),
+    ItemChain.DECOR to LocalizedText("Sohil Bezaklari", "Coastal Decor"),
+    ItemChain.GENERATOR to LocalizedText("Generatorlar (Lv1 → Lv2)", "Generators (Lv1 → Lv2)"),
+    ItemChain.REWARD to LocalizedText("Mukofotlar", "Reward Chains"),
   )
 
   LazyColumn(
@@ -110,7 +111,7 @@ fun MergeGuideScreen(
             Text(
               text = LocalizedText(
                 "Barcha saqlangan jarayonni tozalaydi.",
-                "Clears saved board and story progress.",
+                "Clears saved board, backpack, and story progress.",
               ).get(lang),
               fontSize = 11.sp,
               color = InkMuted,
@@ -135,14 +136,12 @@ fun MergeGuideScreen(
   if (confirmReset) {
     AlertDialog(
       onDismissRequest = { confirmReset = false },
-      title = {
-        Text(LocalizedText("O'yinni qayta boshlaysizmi?", "Reset Echoes Manor?").get(lang))
-      },
+      title = { Text(LocalizedText("O'yinni qayta boshlaysizmi?", "Reset Echoes Harbor?").get(lang)) },
       text = {
         Text(
           LocalizedText(
-            "Doska va saroy tiklash jarayoni boshlang'ich holatga qaytadi.",
-            "Your board and manor restoration progress will restart from the beginning.",
+            "Doska, sumka va kafe tiklash jarayoni boshlang'ich holatga qaytadi.",
+            "Your board, backpack, and bistro renovation progress will restart.",
           ).get(lang),
         )
       },
@@ -193,10 +192,7 @@ private fun HowToPlayCard(
           fontSize = 15.sp,
           color = ForestPrimary,
         )
-        Surface(
-          color = SandSurface,
-          shape = RoundedCornerShape(8.dp),
-        ) {
+        Surface(color = SandSurface, shape = RoundedCornerShape(8.dp)) {
           Text(
             text = LocalizedText(
               "Kashfiyot: $discoveredCount/${GameCatalog.items.size}",
@@ -212,20 +208,20 @@ private fun HowToPlayCard(
 
       val tips = listOf(
         LocalizedText(
-          "1. 🪴 yoki 🧰 qutini 2 marta bosib yangi buyum chiqaring (1 ⚡).",
-          "1. Double-tap a 🪴 or 🧰 crate to spawn items (1 ⚡).",
+          "1. Generatorni 2 marta bosib taom tayyorlang (1 ⚡) va bir xil taomlarni birlashtiring.",
+          "1. Double-tap generators (1 ⚡) and merge identical dishes together.",
         ),
         LocalizedText(
-          "2. Bir xil 2 ta buyumni ustma-ust sudrab keyingi darajaga ko'taring.",
-          "2. Drag two identical items together to merge up a tier.",
+          "2. Muhrlangan qutilar yonida birlashtirish qilsangiz, quti ochilib ichidagi sovg'a chiqadi!",
+          "2. Merge next to Sealed Crates to crack them open and reveal hidden items!",
         ),
         LocalizedText(
-          "3. O'rgimchak to'ridagi buyumlarni ochish uchun ustiga mos buyumni sudrang.",
-          "3. Drag a matching item onto a cobwebbed tile to unlock it.",
+          "3. Pufakchalarni (🫧) 💎 bilan oching yoki tangaga aylantiring; ortiqcha narsalarni 🎒 Sumkaga soling.",
+          "3. Pop Bonus Bubbles (🫧) with 💎 or convert to coins; stash extras in your 🎒 Backpack.",
         ),
         LocalizedText(
-          "4. Yuqoridagi buyurtmalarni topshirib ⭐ yulduz yig'ing va Saroyni tiklang!",
-          "4. Deliver orders above to earn ⭐ Stars and restore Echoes Manor!",
+          "4. Mijoz buyurtmalarini berib ⭐ yulduz yig'ing, kafeni bezang va dizayn uslubini tanlang!",
+          "4. Serve customer orders for ⭐ Stars, uncover the mystery, and pick your Bistro styles!",
         ),
       )
       tips.forEach { tip ->
@@ -254,12 +250,7 @@ private fun ChainCard(
       modifier = Modifier.padding(12.dp),
       verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-      Text(
-        text = title,
-        fontWeight = FontWeight.Bold,
-        fontSize = 14.sp,
-        color = InkDark,
-      )
+      Text(text = title, fontWeight = FontWeight.Bold, fontSize = 14.sp, color = InkDark)
       FlowRow(
         horizontalArrangement = Arrangement.spacedBy(6.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
@@ -275,11 +266,7 @@ private fun ChainCard(
               modifier = Modifier.width(64.dp),
             ) {
               if (known) {
-                ItemToken(
-                  item = item,
-                  modifier = Modifier.size(46.dp),
-                  emojiSizeSp = 22,
-                )
+                ItemToken(item = item, modifier = Modifier.size(46.dp))
               } else {
                 Box(
                   modifier = Modifier
@@ -297,6 +284,7 @@ private fun ChainCard(
                 fontSize = 10.sp,
                 color = if (known) InkDark else InkMuted,
                 maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
               )
             }
             if (idx < items.lastIndex && item.nextItemId != null) {

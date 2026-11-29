@@ -1,17 +1,15 @@
 package com.example.echoesmanor.ui.game
 
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -20,7 +18,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -31,12 +28,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -60,11 +52,11 @@ fun StoryManorScreen(
   state: GameState,
   onCompleteTask: (String) -> Unit,
   onDismissDialogue: () -> Unit,
+  onSelectDecorStyle: (String, Int) -> Unit,
+  onOpenStylePicker: (String) -> Unit,
   modifier: Modifier = Modifier,
 ) {
   val lang = state.language
-  val totalTasks = GameCatalog.restorationTasks.size
-  val doneCount = state.completedTaskIds.size
 
   LazyColumn(
     modifier = modifier
@@ -74,12 +66,7 @@ fun StoryManorScreen(
     verticalArrangement = Arrangement.spacedBy(12.dp),
   ) {
     item {
-      ManorSceneBanner(
-        completedTaskIds = state.completedTaskIds,
-        doneCount = doneCount,
-        totalCount = totalTasks,
-        lang = lang,
-      )
+      HarborSceneBanner(state = state)
     }
 
     items(GameCatalog.chapters, key = { it.index }) { chapter ->
@@ -89,205 +76,28 @@ fun StoryManorScreen(
         tasks = chapterTasks,
         state = state,
         onCompleteTask = onCompleteTask,
+        onOpenStylePicker = onOpenStylePicker,
       )
     }
   }
 
   val activeTask = state.activeDialogueTaskId?.let(GameCatalog::task)
   if (activeTask != null) {
-    StoryDialogueDialog(
+    StoryCutsceneDialog(
       task = activeTask,
       lang = lang,
       onDismiss = onDismissDialogue,
     )
   }
-}
 
-@Composable
-private fun ManorSceneBanner(
-  completedTaskIds: Set<String>,
-  doneCount: Int,
-  totalCount: Int,
-  lang: AppLanguage,
-) {
-  val progress = (doneCount.toFloat() / totalCount.coerceAtLeast(1)).coerceIn(0f, 1f)
-  val gateCleared = "task_1_1" in completedTaskIds
-  val lanternsLit = "task_1_2" in completedTaskIds
-  val rosesPlanted = "task_1_3" in completedTaskIds
-  val domeFixed = "task_2_1" in completedTaskIds
-  val clockWound = "task_3_3" in completedTaskIds
-  val goldenTree = "task_4_3" in completedTaskIds
-
-  Surface(
-    shape = RoundedCornerShape(18.dp),
-    tonalElevation = 3.dp,
-    shadowElevation = 3.dp,
-    modifier = Modifier
-      .fillMaxWidth()
-      .border(1.5.dp, Color(0xFFD5C3A5), RoundedCornerShape(18.dp)),
-  ) {
-    Column {
-      Box(
-        modifier = Modifier
-          .fillMaxWidth()
-          .height(146.dp),
-      ) {
-        Canvas(modifier = Modifier.fillMaxSize()) {
-          val w = size.width
-          val h = size.height
-
-          // Sky transitions from twilight blue-slate to warm golden-hour as progress grows
-          val topSky = if (progress >= 0.5f) Color(0xFF284866) else Color(0xFF394B59)
-          val bottomSky = if (goldenTree) Color(0xFFFFCF7D) else Color(0xFFE7BA8C)
-          drawRect(
-            brush = Brush.verticalGradient(listOf(topSky, bottomSky)),
-            size = size,
-          )
-
-          // Stars or sun glow
-          drawCircle(
-            color = if (goldenTree) Color(0xFFFFF3B0) else Color(0xFFFFE7A3).copy(alpha = 0.7f),
-            radius = 22.dp.toPx(),
-            center = Offset(w * 0.82f, h * 0.24f),
-          )
-
-          // Rolling garden hill
-          drawRect(
-            color = if (gateCleared) Color(0xFF4F8755) else Color(0xFF5A6D53),
-            topLeft = Offset(0f, h * 0.68f),
-            size = Size(w, h * 0.32f),
-          )
-
-          // Manor main body
-          val manorLeft = w * 0.24f
-          val manorWidth = w * 0.52f
-          val manorTop = h * 0.35f
-          val manorHeight = h * 0.38f
-          drawRoundRect(
-            color = Color(0xFFF3E4CA),
-            topLeft = Offset(manorLeft, manorTop),
-            size = Size(manorWidth, manorHeight),
-            cornerRadius = CornerRadius(6.dp.toPx()),
-          )
-
-          // Roof
-          val roof = Path().apply {
-            moveTo(manorLeft - 10.dp.toPx(), manorTop + 2.dp.toPx())
-            lineTo(w * 0.5f, h * 0.14f)
-            lineTo(manorLeft + manorWidth + 10.dp.toPx(), manorTop + 2.dp.toPx())
-            close()
-          }
-          drawPath(roof, color = Color(0xFF7D4337))
-
-          // Conservatory dome on right wing
-          drawArc(
-            color = if (domeFixed) Color(0xFFB3E5FC) else Color(0xFF7E9199),
-            startAngle = 180f,
-            sweepAngle = 180f,
-            useCenter = true,
-            topLeft = Offset(manorLeft + manorWidth - 6.dp.toPx(), h * 0.42f),
-            size = Size(w * 0.16f, h * 0.56f),
-          )
-
-          // Windows (light up as tasks complete)
-          val windowColor = if (domeFixed || lanternsLit) Color(0xFFFFD56B) else Color(0xFF474E56)
-          val winW = 14.dp.toPx()
-          val winH = 18.dp.toPx()
-          listOf(0.32f, 0.62f).forEach { xRatio ->
-            drawRoundRect(
-              color = windowColor,
-              topLeft = Offset(w * xRatio, manorTop + 14.dp.toPx()),
-              size = Size(winW, winH),
-              cornerRadius = CornerRadius(3.dp.toPx()),
-            )
-          }
-
-          // Grand Clock medallion
-          drawCircle(
-            color = if (clockWound) Color(0xFFFFE082) else Color(0xFF9E9488),
-            radius = 9.dp.toPx(),
-            center = Offset(w * 0.5f, h * 0.28f),
-          )
-
-          // Door & Gate
-          drawRoundRect(
-            color = Color(0xFF6B4226),
-            topLeft = Offset(w * 0.47f, manorTop + manorHeight - 24.dp.toPx()),
-            size = Size(w * 0.06f, 24.dp.toPx()),
-            cornerRadius = CornerRadius(6.dp.toPx(), 6.dp.toPx()),
-          )
-
-          // Lanterns beside gate
-          if (lanternsLit) {
-            listOf(w * 0.42f, w * 0.58f).forEach { lx ->
-              drawCircle(
-                color = Color(0x66FFD54F),
-                radius = 12.dp.toPx(),
-                center = Offset(lx, h * 0.72f),
-              )
-              drawCircle(
-                color = Color(0xFFFFCA28),
-                radius = 4.dp.toPx(),
-                center = Offset(lx, h * 0.72f),
-              )
-            }
-          }
-
-          // Welcome Roses
-          if (rosesPlanted) {
-            listOf(0.18f, 0.24f, 0.76f, 0.82f).forEach { rx ->
-              drawCircle(
-                color = Color(0xFFD8436B),
-                radius = 4.5.dp.toPx(),
-                center = Offset(w * rx, h * 0.80f),
-              )
-            }
-          }
-
-          // Legendary Golden Tree
-          if (goldenTree) {
-            drawRect(
-              color = Color(0xFF6D4C41),
-              topLeft = Offset(w * 0.12f - 4.dp.toPx(), h * 0.52f),
-              size = Size(8.dp.toPx(), h * 0.22f),
-            )
-            drawCircle(
-              color = Color(0xFFFFD54F),
-              radius = 18.dp.toPx(),
-              center = Offset(w * 0.12f, h * 0.47f),
-            )
-          }
-        }
-
-        Surface(
-          color = Color(0xCC231F1B),
-          shape = RoundedCornerShape(10.dp),
-          modifier = Modifier
-            .align(Alignment.TopStart)
-            .padding(10.dp),
-        ) {
-          Text(
-            text = LocalizedText(
-              "Echoes Saroyi • $doneCount/$totalCount",
-              "Echoes Manor • $doneCount/$totalCount",
-            ).get(lang),
-            color = IvorySurface,
-            fontSize = 12.sp,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
-          )
-        }
-      }
-
-      LinearProgressIndicator(
-        progress = { progress },
-        color = ForestPrimary,
-        trackColor = SandSurface,
-        modifier = Modifier
-          .fillMaxWidth()
-          .height(6.dp),
-      )
-    }
+  val styleTask = state.pendingStyleTaskId?.let(GameCatalog::task)
+  if (styleTask != null && styleTask.styleOptions.isNotEmpty()) {
+    DecorStylePickerDialog(
+      task = styleTask,
+      selectedStyle = state.decorChoices[styleTask.id] ?: 0,
+      lang = lang,
+      onPickStyle = { styleIdx -> onSelectDecorStyle(styleTask.id, styleIdx) },
+    )
   }
 }
 
@@ -297,6 +107,7 @@ private fun ChapterCard(
   tasks: List<RestorationTask>,
   state: GameState,
   onCompleteTask: (String) -> Unit,
+  onOpenStylePicker: (String) -> Unit,
 ) {
   val lang = state.language
   val doneInChapter = tasks.count { it.id in state.completedTaskIds }
@@ -319,12 +130,17 @@ private fun ChapterCard(
       ) {
         Box(
           modifier = Modifier
-            .size(38.dp)
+            .size(34.dp)
             .clip(CircleShape)
-            .background(Color(chapter.accentColorHex).copy(alpha = 0.16f)),
+            .background(Color(chapter.accentColorHex).copy(alpha = 0.20f)),
           contentAlignment = Alignment.Center,
         ) {
-          Text(text = chapter.iconEmoji, fontSize = 20.sp)
+          Text(
+            text = "${chapter.index + 1}",
+            fontWeight = FontWeight.ExtraBold,
+            fontSize = 15.sp,
+            color = Color(chapter.accentColorHex),
+          )
         }
         Column(modifier = Modifier.weight(1f)) {
           Text(
@@ -339,10 +155,7 @@ private fun ChapterCard(
             color = InkMuted,
           )
         }
-        Surface(
-          color = SandSurface,
-          shape = RoundedCornerShape(8.dp),
-        ) {
+        Surface(color = SandSurface, shape = RoundedCornerShape(8.dp)) {
           Text(
             text = "$doneInChapter/${tasks.size}",
             fontSize = 11.sp,
@@ -396,8 +209,8 @@ private fun ChapterCard(
               )
               if (!isDone) {
                 Text(
-                  text = "+${task.rewardCoins} 🪙  +${task.rewardEnergy} ⚡",
-                  fontSize = 11.sp,
+                  text = "+${task.rewardCoins}🪙  +${task.rewardEnergy}⚡  +${task.rewardGems}💎",
+                  fontSize = 10.5.sp,
                   fontWeight = FontWeight.Medium,
                   color = AmberGold,
                 )
@@ -406,10 +219,25 @@ private fun ChapterCard(
 
             when {
               isDone -> {
-                Text(
-                  text = "✅",
-                  fontSize = 18.sp,
-                )
+                if (task.styleOptions.isNotEmpty()) {
+                  Surface(
+                    shape = RoundedCornerShape(8.dp),
+                    color = Color.White,
+                    modifier = Modifier
+                      .border(1.dp, Color(0xFFA7D9B4), RoundedCornerShape(8.dp))
+                      .clickable { onOpenStylePicker(task.id) },
+                  ) {
+                    Text(
+                      text = LocalizedText("🎨 Uslub", "🎨 Style").get(lang),
+                      fontSize = 11.sp,
+                      fontWeight = FontWeight.Bold,
+                      color = ForestPrimary,
+                      modifier = Modifier.padding(horizontal = 8.dp, vertical = 5.dp),
+                    )
+                  }
+                } else {
+                  Text(text = "✅", fontSize = 18.sp)
+                }
               }
               isUnlocked -> {
                 Button(
@@ -424,8 +252,8 @@ private fun ChapterCard(
                 ) {
                   Text(
                     text = LocalizedText(
-                      "Tiklash ⭐${task.starCost}",
-                      "Restore ⭐${task.starCost}",
+                      "Ta'mir ⭐${task.starCost}",
+                      "Build ⭐${task.starCost}",
                     ).get(lang),
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Bold,
@@ -433,11 +261,7 @@ private fun ChapterCard(
                 }
               }
               else -> {
-                Text(
-                  text = "🔒 ⭐${task.starCost}",
-                  fontSize = 11.sp,
-                  color = InkMuted,
-                )
+                Text(text = "🔒 ⭐${task.starCost}", fontSize = 11.sp, color = InkMuted)
               }
             }
           }
@@ -448,7 +272,7 @@ private fun ChapterCard(
 }
 
 @Composable
-private fun StoryDialogueDialog(
+private fun StoryCutsceneDialog(
   task: RestorationTask,
   lang: AppLanguage,
   onDismiss: () -> Unit,
@@ -473,18 +297,10 @@ private fun StoryDialogueDialog(
           verticalAlignment = Alignment.CenterVertically,
           horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-          Box(
-            modifier = Modifier
-              .size(46.dp)
-              .clip(CircleShape)
-              .background(SandSurface),
-            contentAlignment = Alignment.Center,
-          ) {
-            Text(text = task.dialogueEmoji, fontSize = 26.sp)
-          }
+          CharacterAvatar(characterId = currentLine.speakerId, size = 48.dp)
           Column {
             Text(
-              text = task.dialogueSpeaker.get(lang),
+              text = currentLine.speakerName.get(lang),
               fontWeight = FontWeight.Bold,
               fontSize = 16.sp,
               color = InkDark,
@@ -504,7 +320,7 @@ private fun StoryDialogueDialog(
           modifier = Modifier.fillMaxWidth(),
         ) {
           Text(
-            text = currentLine.get(lang),
+            text = currentLine.text.get(lang),
             fontSize = 14.sp,
             color = InkDark,
             lineHeight = 20.sp,
@@ -518,8 +334,8 @@ private fun StoryDialogueDialog(
           verticalAlignment = Alignment.CenterVertically,
         ) {
           Text(
-            text = "+${task.rewardCoins} 🪙  +${task.rewardEnergy} ⚡",
-            fontSize = 12.sp,
+            text = "+${task.rewardCoins}🪙  +${task.rewardEnergy}⚡  +${task.rewardGems}💎",
+            fontSize = 11.5.sp,
             fontWeight = FontWeight.Bold,
             color = AmberGold,
           )
@@ -533,12 +349,94 @@ private fun StoryDialogueDialog(
           ) {
             Text(
               text = if (isLastLine) {
-                LocalizedText("Ajoyib!", "Awesome!").get(lang)
+                if (task.styleOptions.isNotEmpty()) {
+                  LocalizedText("Uslub tanlash →", "Pick Style →").get(lang)
+                } else {
+                  LocalizedText("Ajoyib!", "Awesome!").get(lang)
+                }
               } else {
                 LocalizedText("Keyingi →", "Next →").get(lang)
               },
               fontWeight = FontWeight.Bold,
             )
+          }
+        }
+      }
+    }
+  }
+}
+
+@Composable
+private fun DecorStylePickerDialog(
+  task: RestorationTask,
+  selectedStyle: Int,
+  lang: AppLanguage,
+  onPickStyle: (Int) -> Unit,
+) {
+  Dialog(onDismissRequest = { onPickStyle(selectedStyle) }) {
+    Surface(
+      shape = RoundedCornerShape(20.dp),
+      color = IvorySurface,
+      modifier = Modifier.border(2.dp, ForestPrimary, RoundedCornerShape(20.dp)),
+    ) {
+      Column(
+        modifier = Modifier.padding(18.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+      ) {
+        Text(
+          text = LocalizedText(
+            "🎨 Dizayn uslubini tanlang",
+            "🎨 Choose Your Bistro Style",
+          ).get(lang),
+          fontWeight = FontWeight.Bold,
+          fontSize = 16.sp,
+          color = InkDark,
+        )
+        Text(
+          text = task.title.get(lang),
+          fontSize = 12.sp,
+          color = InkMuted,
+        )
+
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+          task.styleOptions.forEach { option ->
+            val active = option.index == selectedStyle
+            Surface(
+              shape = RoundedCornerShape(12.dp),
+              color = if (active) Color(0xFFE7F7EC) else SandSurface,
+              modifier = Modifier
+                .fillMaxWidth()
+                .border(
+                  width = if (active) 2.dp else 1.dp,
+                  color = if (active) ForestPrimary else Color(0xFFCCB899),
+                  shape = RoundedCornerShape(12.dp),
+                )
+                .clickable { onPickStyle(option.index) },
+            ) {
+              Row(
+                modifier = Modifier.padding(12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+              ) {
+                Box(
+                  modifier = Modifier
+                    .size(28.dp)
+                    .clip(CircleShape)
+                    .background(Color(option.primaryHex))
+                    .border(2.dp, Color(option.accentHex), CircleShape),
+                )
+                Text(
+                  text = option.label.get(lang),
+                  fontWeight = FontWeight.Bold,
+                  fontSize = 13.5.sp,
+                  color = InkDark,
+                  modifier = Modifier.weight(1f),
+                )
+                if (active) {
+                  Text(text = "✓", color = ForestPrimary, fontWeight = FontWeight.ExtraBold)
+                }
+              }
+            }
           }
         }
       }
