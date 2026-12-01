@@ -193,4 +193,33 @@ class ManorViewModelTest {
     assertFalse(reset.liveOps.royalPassPremium)
     assertEquals(25, persistence.loadState()?.economy?.gems)
   }
+
+  @Test
+  fun gemChestPurchase_deductsGemsPlacesChestAndRejectsWhenInsufficient() {
+    val (vm, _) = createViewModel()
+    vm.onPurchaseSku("sku_gem_handful") // +100 gems so we can test both chests
+    val startGems = vm.uiState.value.gameState.economy.gems
+    assertTrue(startGems >= 40)
+
+    vm.onPurchaseSku("gem_chest_1")
+    val afterChest1 = vm.uiState.value.gameState
+    assertEquals(startGems - 40, afterChest1.economy.gems)
+    val hasChest1 = afterChest1.board.any { it.itemId == "chest_1" } ||
+      afterChest1.emergencyGraceBufferItemIds.any { it == "chest_1" }
+    assertTrue(hasChest1)
+
+    // Drain gems below 40 and verify rejection without negative balance
+    var currentGems = afterChest1.economy.gems
+    while (currentGems >= 95) {
+      vm.onPurchaseSku("gem_chest_2")
+      currentGems = vm.uiState.value.gameState.economy.gems
+    }
+    while (currentGems >= 40) {
+      vm.onPurchaseSku("gem_chest_1")
+      currentGems = vm.uiState.value.gameState.economy.gems
+    }
+    assertTrue(currentGems < 40)
+    vm.onPurchaseSku("gem_chest_1")
+    assertEquals(currentGems, vm.uiState.value.gameState.economy.gems)
+  }
 }

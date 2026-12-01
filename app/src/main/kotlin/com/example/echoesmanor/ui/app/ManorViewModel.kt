@@ -478,8 +478,31 @@ class ManorViewModel(
     val current = _uiState.value.gameState
     var next = current
     val label: LocalizedText
+    var isGemChestPurchase = false
 
     when (skuId) {
+      "gem_chest_1", "gem_chest_2" -> {
+        val (cost, chestId, chestLabel) = if (skuId == "gem_chest_1") {
+          Triple(40, "chest_1", LocalizedText("Yogʻoch Taʼminot Sandigʻi doskaga qoʻshildi!", "Wooden Supply Chest delivered to board!"))
+        } else {
+          Triple(95, "chest_2", LocalizedText("Temir Qulf Sandigʻi doskaga qoʻshildi!", "Ironbound Supply Chest delivered to board!"))
+        }
+        if (current.economy.gems < cost) {
+          _uiState.update {
+            it.copy(
+              statusBannerText = LocalizedText(
+                uz = "Olmos yetarli emas ($cost 💎 kerak)",
+                en = "Not enough gems ($cost 💎 required)",
+              ),
+            )
+          }
+          emitEffects(listOf(ManorEffect.PlaySfx(DomainSfx.UI_DENIED), ManorEffect.TriggerHaptic(DomainHaptic.DENIED)))
+          return
+        }
+        next = grantBundleResources(next, gems = -cost, itemIds = listOf(chestId), nowElapsedMs = nowElapsed)
+        label = chestLabel
+        isGemChestPurchase = true
+      }
       "sku_pass_steward" -> {
         dispatch(ManorIntent.ActivateRoyalPassPremium(jumpTiers = 0))
         _uiState.update {
@@ -553,10 +576,14 @@ class ManorViewModel(
     _uiState.update {
       it.copy(
         gameState = next,
-        statusBannerText = LocalizedText(
-          uz = "Demo xarid: ${label.uz}",
-          en = "Demo Play Store Purchase: ${label.en}",
-        ),
+        statusBannerText = if (isGemChestPurchase) {
+          label
+        } else {
+          LocalizedText(
+            uz = "Demo xarid: ${label.uz}",
+            en = "Demo Play Store Purchase: ${label.en}",
+          )
+        },
       )
     }
     persistState(next)

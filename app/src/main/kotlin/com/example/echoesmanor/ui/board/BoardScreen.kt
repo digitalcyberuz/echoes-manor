@@ -983,14 +983,6 @@ private fun MergeBoardGrid(
               !tile.isBubble &&
               canIngredientLoadIntoAppliance(activeSourceItem.id, tile.appliance, catalog)
 
-            val canTapMoveToEmpty = activeSourceIdx != null &&
-              activeSourceIdx != index &&
-              activeSourceItem != null &&
-              !activeSourceItem.isGenerator &&
-              !activeSourceItem.isPassiveSpawner &&
-              !activeSourceItem.isAppliance &&
-              tile.isEmpty
-
             val isLocatedHighlight = highlightedFamilyId != null &&
               genDef?.familyId == highlightedFamilyId
 
@@ -1042,9 +1034,7 @@ private fun MergeBoardGrid(
                   },
                 )
                 .clickable {
-                  if (selectedTileIndex != null && selectedTileIndex != index &&
-                    (canMergeTarget || canLoadApplianceTarget || canTapMoveToEmpty)
-                  ) {
+                  if (selectedTileIndex != null && selectedTileIndex != index && (canMergeTarget || canLoadApplianceTarget)) {
                     onTileDragDrop(selectedTileIndex, index)
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                   } else {
@@ -2070,8 +2060,8 @@ private fun WorkshopDrawerModal(
         Text(
           text = locText(
             strings,
-            "1–2 darajali generator qismlarini bepul saqlang va birlashtiring.",
-            "Store unmerged Lv1–2 generator & appliance parts for free and merge pairs directly.",
+            "1–2 darajali generator qismlarini bepul saqlang va birlashtiring.\nQismlar har 5 ta buyurtma sandigʻi, Daraja oshishi (Lv2, Lv4, Lv5...), Qasr vazifalari va Festivaldan tushadi.",
+            "Store unmerged Lv1–2 generator & appliance parts for free and merge pairs directly.\nEarn new parts from every 5th Order Chest, Level-Up Rewards, Castle Tasks & Festivals.",
           ),
           style = MaterialTheme.typography.bodySmall,
           color = colors.umberMuted,

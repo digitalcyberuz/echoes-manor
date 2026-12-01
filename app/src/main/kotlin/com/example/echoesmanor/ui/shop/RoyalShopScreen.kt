@@ -510,6 +510,92 @@ private fun BundlesAndGemsTab(
       }
     }
 
+    // 1b. Gem Supply Chests (Generator Parts)
+    item(key = "gem_supply_chests") {
+      Surface(
+        shape = RoundedCornerShape(16.dp),
+        color = colors.elevatedVellum,
+        modifier = Modifier
+          .fillMaxWidth()
+          .border(1.dp, colors.parchmentBorder, RoundedCornerShape(16.dp)),
+      ) {
+        Column(
+          modifier = Modifier.padding(12.dp),
+          verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+          Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(
+              text = LocalizedText(
+                "🧰 Generator Sandiqlari (Olmos evaziga)",
+                "🧰 Generator Supply Chests",
+              ).get(strings.language),
+              style = MaterialTheme.typography.titleSmall,
+              color = colors.espressoInk,
+            )
+            Text(
+              text = LocalizedText(
+                "Sandiqni doskadan oching — ochilgan generator qismlari, energiya va tangalar beradi.",
+                "Open on board for generator upgrade parts, energy bolts, and gold.",
+              ).get(strings.language),
+              style = MaterialTheme.typography.bodySmall,
+              color = colors.umberMuted,
+            )
+          }
+
+          listOf(
+            Triple("gem_chest_1", "chest_1", 40 to LocalizedText("Yogʻoch Taʼminot Sandigʻi", "Wooden Supply Chest")),
+            Triple("gem_chest_2", "chest_2", 95 to LocalizedText("Temir Qulf Sandigʻi", "Ironbound Supply Chest")),
+          ).forEach { (skuId, itemId, costAndTitle) ->
+            val (cost, title) = costAndTitle
+            val subtitle = if (itemId == "chest_1") {
+              LocalizedText("1 ta generator qismi + energiya", "1 generator part + energy")
+            } else {
+              LocalizedText("2 ta generator qismi + koʻproq resurs", "2 generator parts + bonus loot")
+            }
+            Row(
+              modifier = Modifier.fillMaxWidth(),
+              verticalAlignment = Alignment.CenterVertically,
+              horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+              Image(
+                painter = painterResource(AssetRegistry.itemDrawable(itemId)),
+                contentDescription = null,
+                modifier = Modifier.size(38.dp),
+              )
+              Column(modifier = Modifier.weight(1f)) {
+                Text(
+                  text = title.get(strings.language),
+                  style = MaterialTheme.typography.bodyMedium,
+                  color = colors.espressoInk,
+                )
+                Text(
+                  text = subtitle.get(strings.language),
+                  style = MaterialTheme.typography.labelSmall,
+                  color = colors.umberMuted,
+                )
+              }
+              Button(
+                onClick = { onPurchaseSku(skuId) },
+                enabled = state.economy.gems >= cost,
+                colors = ButtonDefaults.buttonColors(
+                  containerColor = colors.royalSapphire,
+                  disabledContainerColor = colors.disabledCta,
+                ),
+                shape = RoundedCornerShape(10.dp),
+                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+              ) {
+                Text(
+                  text = "$cost 💎",
+                  style = MaterialTheme.typography.labelMedium,
+                  color = colors.elevatedVellum,
+                )
+              }
+            }
+          }
+        }
+      }
+    }
+
     // 2. Royal Pantry Expansion Shortcut
     item(key = "pantry_shortcut") {
       Surface(
