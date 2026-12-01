@@ -356,6 +356,7 @@ fun EchoesManorRoot(
                 },
                 onRetrieveGraceItem = viewModel::onRetrieveGraceItem,
                 onSellTile = { viewModel.dispatch(ManorIntent.SellTile(it)) },
+                onOpenChest = viewModel::onOpenChest,
                 lastMergeTileIndex = uiState.lastMergeTileIndex,
                 mergeCounter = uiState.mergeCounter,
                 bannerEvent = uiState.bannerEvent,

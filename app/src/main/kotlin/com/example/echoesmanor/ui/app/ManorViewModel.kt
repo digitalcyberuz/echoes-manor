@@ -361,6 +361,10 @@ class ManorViewModel(
     _uiState.update { it.copy(selectedTileIndex = index) }
   }
 
+  fun onOpenChest(index: Int) {
+    dispatch(ManorIntent.ClaimRewardTile(index))
+  }
+
   fun onTileTap(index: Int) {
     val tile = _uiState.value.gameState.board.getOrNull(index)
     if (tile == null || tile.isEmpty || tile.isLocked || tile.isBubble) {

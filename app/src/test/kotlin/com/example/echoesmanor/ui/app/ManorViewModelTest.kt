@@ -222,4 +222,25 @@ class ManorViewModelTest {
     vm.onPurchaseSku("gem_chest_1")
     assertEquals(currentGems, vm.uiState.value.gameState.economy.gems)
   }
+
+  @Test
+  fun openChest_opensChestTileAndSpawnsGeneratorPart() {
+    val (vm, _) = createViewModel()
+    vm.onPurchaseSku("sku_gem_handful")
+    vm.onPurchaseSku("gem_chest_1")
+
+    val chestIdx = vm.uiState.value.gameState.board.indexOfFirst { it.itemId == "chest_1" }
+    assertTrue(chestIdx >= 0)
+
+    vm.selectTile(chestIdx)
+    vm.onOpenChest(chestIdx)
+
+    val after = vm.uiState.value.gameState
+    assertEquals(null, vm.uiState.value.selectedTileIndex)
+    assertFalse(after.board.any { it.itemId == "chest_1" })
+    val hasDroppedGenPart = after.board.any { tile ->
+      tile.itemId?.startsWith("gen_") == true && !tile.isLocked
+    }
+    assertTrue(hasDroppedGenPart)
+  }
 }

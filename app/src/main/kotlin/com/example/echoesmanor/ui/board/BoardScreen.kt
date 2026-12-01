@@ -83,6 +83,7 @@ import com.example.echoesmanor.core.model.ItemDef
 import com.example.echoesmanor.core.model.ManorGameState
 import com.example.echoesmanor.core.model.OrderType
 import com.example.echoesmanor.core.model.PortraitEmotion
+import com.example.echoesmanor.core.model.RewardKind
 import com.example.echoesmanor.data.CatalogBundle
 import com.example.echoesmanor.data.LocalStrings
 import com.example.echoesmanor.data.StringTable
@@ -139,6 +140,7 @@ fun BoardScreen(
   onRetrieveGraceItem: (Int) -> Unit,
   onSellTile: (Int) -> Unit,
   modifier: Modifier = Modifier,
+  onOpenChest: (Int) -> Unit = {},
   lastMergeTileIndex: Int? = null,
   mergeCounter: Int = 0,
   bannerEvent: BannerEvent? = null,
@@ -232,6 +234,10 @@ fun BoardScreen(
           highlightedFamilyId = null
           onTileTap(idx)
         },
+        onOpenChest = { idx ->
+          highlightedFamilyId = null
+          onOpenChest(idx)
+        },
         onTileDragDrop = { from, to ->
           highlightedFamilyId = null
           onTileDragDrop(from, to)
@@ -303,6 +309,7 @@ fun BoardScreen(
         onStashToPantry = onStashToPantry,
         onStashToWorkshop = onStashToWorkshop,
         onSellTile = onSellTile,
+        onOpenChest = onOpenChest,
         modifier = Modifier
           .weight(1f)
           .fillMaxHeight(),
@@ -905,6 +912,7 @@ private fun MergeBoardGrid(
   mergeCounter: Int,
   onSelectTile: (Int?) -> Unit,
   onTileTap: (Int) -> Unit,
+  onOpenChest: (Int) -> Unit,
   onTileDragDrop: (Int, Int) -> Unit,
 ) {
   val colors = MaterialTheme.manorColors
@@ -1036,6 +1044,9 @@ private fun MergeBoardGrid(
                 .clickable {
                   if (selectedTileIndex != null && selectedTileIndex != index && (canMergeTarget || canLoadApplianceTarget)) {
                     onTileDragDrop(selectedTileIndex, index)
+                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                  } else if (selectedTileIndex == index && !tile.isLocked && !tile.isBubble && item?.rewardKind == RewardKind.CHEST) {
+                    onOpenChest(index)
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                   } else {
                     onSelectTile(index)
@@ -1276,6 +1287,7 @@ private fun SelectedTileInspector(
   onStashToPantry: (Int) -> Unit,
   onStashToWorkshop: (Int) -> Unit,
   onSellTile: (Int) -> Unit,
+  onOpenChest: (Int) -> Unit = {},
   modifier: Modifier = Modifier,
 ) {
   val colors = MaterialTheme.manorColors
@@ -1594,34 +1606,44 @@ private fun SelectedTileInspector(
                 onClick = { onTileTap(selectedTileIndex) },
               )
             } else {
-              if (!item.isPassiveSpawner && state.pantry.freeSlots > 0) {
+              if (item.rewardKind == RewardKind.CHEST) {
                 InspectorActionPill(
-                  label = strings["board.stash"],
-                  bgColor = colors.agedParchment,
-                  textColor = colors.espressoInk,
-                  onClick = { onStashToPantry(selectedTileIndex) },
+                  label = locText(strings, "Ochish", "Open"),
+                  bgColor = colors.emeraldServe,
+                  textColor = Color.White,
+                  onClick = { onOpenChest(selectedTileIndex) },
                 )
               }
-              if (item.isSellable) {
-                val needsConfirm = item.level >= 5
-                val isConfirming = pendingConfirmSellIndex == selectedTileIndex
-                InspectorActionPill(
-                  label = if (isConfirming) {
-                    strings.format("board.confirm_sell", "coins" to item.sellValue)
-                  } else {
-                    "+${item.sellValue}🪙"
-                  },
-                  bgColor = if (isConfirming) colors.crimsonAlert else colors.burnishedCopper,
-                  textColor = Color.White,
-                  onClick = {
-                    if (needsConfirm && !isConfirming) {
-                      pendingConfirmSellIndex = selectedTileIndex
+              Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                if (!item.isPassiveSpawner && state.pantry.freeSlots > 0) {
+                  InspectorActionPill(
+                    label = strings["board.stash"],
+                    bgColor = colors.agedParchment,
+                    textColor = colors.espressoInk,
+                    onClick = { onStashToPantry(selectedTileIndex) },
+                  )
+                }
+                if (item.isSellable) {
+                  val needsConfirm = item.level >= 5
+                  val isConfirming = pendingConfirmSellIndex == selectedTileIndex
+                  InspectorActionPill(
+                    label = if (isConfirming) {
+                      strings.format("board.confirm_sell", "coins" to item.sellValue)
                     } else {
-                      pendingConfirmSellIndex = null
-                      onSellTile(selectedTileIndex)
-                    }
-                  },
-                )
+                      "+${item.sellValue}🪙"
+                    },
+                    bgColor = if (isConfirming) colors.crimsonAlert else colors.burnishedCopper,
+                    textColor = Color.White,
+                    onClick = {
+                      if (needsConfirm && !isConfirming) {
+                        pendingConfirmSellIndex = selectedTileIndex
+                      } else {
+                        pendingConfirmSellIndex = null
+                        onSellTile(selectedTileIndex)
+                      }
+                    },
+                  )
+                }
               }
             }
           }
