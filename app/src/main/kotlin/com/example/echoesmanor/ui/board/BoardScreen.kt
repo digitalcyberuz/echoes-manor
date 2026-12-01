@@ -983,6 +983,14 @@ private fun MergeBoardGrid(
               !tile.isBubble &&
               canIngredientLoadIntoAppliance(activeSourceItem.id, tile.appliance, catalog)
 
+            val canTapMoveToEmpty = activeSourceIdx != null &&
+              activeSourceIdx != index &&
+              activeSourceItem != null &&
+              !activeSourceItem.isGenerator &&
+              !activeSourceItem.isPassiveSpawner &&
+              !activeSourceItem.isAppliance &&
+              tile.isEmpty
+
             val isLocatedHighlight = highlightedFamilyId != null &&
               genDef?.familyId == highlightedFamilyId
 
@@ -1034,7 +1042,9 @@ private fun MergeBoardGrid(
                   },
                 )
                 .clickable {
-                  if (selectedTileIndex != null && selectedTileIndex != index && (canMergeTarget || canLoadApplianceTarget)) {
+                  if (selectedTileIndex != null && selectedTileIndex != index &&
+                    (canMergeTarget || canLoadApplianceTarget || canTapMoveToEmpty)
+                  ) {
                     onTileDragDrop(selectedTileIndex, index)
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                   } else {

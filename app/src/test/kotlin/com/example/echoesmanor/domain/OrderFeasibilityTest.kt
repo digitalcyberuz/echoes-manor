@@ -189,4 +189,46 @@ class OrderFeasibilityTest {
     assertEquals("app_kazan", trace!!.info.appliance?.id)
     assertTrue(trace.info.sourceGenerators.any { it.familyId == "gen_hearth" })
   }
+
+  @Test
+  fun starDeficitAtDayGate_guaranteesEvidenceOrderRecoveryEvenAfterDailyCap() {
+    // Reproduces exact stuck state: Day 3, T01..T17 completed, 16 Stars (< T18's 18 Stars), 0 Evidence Orders
+    val completedT01ToT17 = (1..17).map { "T${it.toString().padStart(2, '0')}" }.toSet()
+    val normalOnly = listOf(
+      ActiveOrder(
+        id = "ord_norm_1",
+        slotIndex = 0,
+        orderType = OrderType.NORMAL,
+        characterId = "farhod",
+        quoteKey = "orders.quote.guild_1",
+        requiredItemIds = listOf("bak_2"),
+        rewardCoins = 20,
+      ),
+      ActiveOrder(
+        id = "ord_norm_2",
+        slotIndex = 1,
+        orderType = OrderType.NORMAL,
+        characterId = "yasmin",
+        quoteKey = "orders.quote.guild_1",
+        requiredItemIds = listOf("tea_2"),
+        rewardCoins = 22,
+      ),
+    )
+    val stuckState = ManorGameState(
+      board = BoardEngine.createStarterBoard(catalog, 0L),
+      currentDay = 3,
+      currentWingIndex = 1,
+      completedTaskIds = completedT01ToT17,
+      claimedDayChestDays = setOf(1, 2),
+      economy = EconomyState(
+        stars = 16,
+        completedEvidenceOrdersToday = 2,
+      ),
+      activeOrders = normalOnly,
+    )
+
+    assertEquals(2, OrderEngine.starDeficitForCurrentDay(stuckState, catalog))
+    val recovered = OrderEngine.ensureEvidenceOrderIfStarLocked(stuckState, catalog, 5_000L, Random(1L))
+    assertTrue(recovered.activeOrders.any { it.orderType == OrderType.EVIDENCE && it.rewardStars == 2 })
+  }
 }

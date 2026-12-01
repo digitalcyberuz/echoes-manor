@@ -207,6 +207,7 @@ object OrderEngine {
     val remainingOrders = nextState.activeOrders.filterNot { it.id == orderId }
     val replacement = buildReplacementOrder(
       state = nextState,
+      remainingOrders = remainingOrders,
       slotIndex = order.slotIndex,
       previousOrder = order,
       catalog = catalog,
@@ -234,30 +235,67 @@ object OrderEngine {
     )
   }
 
+  fun starDeficitForCurrentDay(
+    state: ManorGameState,
+    catalog: CatalogBundle,
+  ): Int {
+    val incompleteDayTasks = catalog.wingsCatalog.tasks.filter {
+      it.day == state.currentDay && it.id !in state.completedTaskIds
+    }
+    if (incompleteDayTasks.isEmpty()) return 0
+    val neededStars = incompleteDayTasks.sumOf { it.starCost }
+    val rewardStarsFromRemainingTasks = incompleteDayTasks.sumOf { it.rewardStars }
+    return (neededStars - (state.economy.stars + rewardStarsFromRemainingTasks)).coerceAtLeast(0)
+  }
+
+  fun ensureEvidenceOrderIfStarLocked(
+    state: ManorGameState,
+    catalog: CatalogBundle,
+    nowElapsedMs: Long,
+    random: Random = Random.Default,
+  ): ManorGameState {
+    if (state.activeOrders.isEmpty()) return state
+    if (state.activeOrders.any { it.orderType == OrderType.EVIDENCE }) return state
+    if (starDeficitForCurrentDay(state, catalog) <= 0) return state
+
+    return if (state.activeOrders.size < 4) {
+      val nextSlot = (0..3).firstOrNull { slot -> state.activeOrders.none { it.slotIndex == slot } }
+        ?: state.activeOrders.size
+      val evOrder = generateEvidenceOrder(state, nextSlot, catalog, state.currentDay, nowElapsedMs, random)
+      state.copy(activeOrders = (state.activeOrders + evOrder).sortedBy { it.slotIndex })
+    } else {
+      val replaceTarget = state.activeOrders.lastOrNull {
+        it.orderType == OrderType.NORMAL && !canFulfillOrder(state, it)
+      } ?: state.activeOrders.lastOrNull { it.orderType == OrderType.NORMAL } ?: return state
+      val evOrder = generateEvidenceOrder(state, replaceTarget.slotIndex, catalog, state.currentDay, nowElapsedMs, random)
+      state.copy(
+        activeOrders = state.activeOrders.map { if (it.id == replaceTarget.id) evOrder else it },
+      )
+    }
+  }
+
   private fun buildReplacementOrder(
     state: ManorGameState,
+    remainingOrders: List<ActiveOrder>,
     slotIndex: Int,
     previousOrder: ActiveOrder,
     catalog: CatalogBundle,
     nowElapsedMs: Long,
     random: Random,
   ): ActiveOrder? {
-    val exclude = (state.activeOrders.flatMap { it.requiredItemIds } + previousOrder.requiredItemIds).toSet()
+    val exclude = (remainingOrders.flatMap { it.requiredItemIds } + previousOrder.requiredItemIds).toSet()
     val dayDef = catalog.wingsCatalog.days.firstOrNull { it.day == state.currentDay }
     val evidenceCap = dayDef?.evidenceOrderCount ?: 2
-    if (previousOrder.orderType == OrderType.EVIDENCE) {
-      return if (state.economy.completedEvidenceOrdersToday < evidenceCap &&
-        state.activeOrders.none { it.orderType == OrderType.EVIDENCE }
-      ) {
-        generateEvidenceOrder(state, slotIndex, catalog, state.currentDay, nowElapsedMs, random)
-      } else {
-        generateOrder(state, slotIndex, OrderType.NORMAL, catalog, nowElapsedMs, random, exclude)
-      }
+    val noActiveEvidence = remainingOrders.none { it.orderType == OrderType.EVIDENCE }
+    val needsStarsForDayGate = starDeficitForCurrentDay(state, catalog) > 0
+
+    if (noActiveEvidence && (state.economy.completedEvidenceOrdersToday < evidenceCap || needsStarsForDayGate)) {
+      return generateEvidenceOrder(state, slotIndex, catalog, state.currentDay, nowElapsedMs, random)
     }
 
     val nextType = if (state.currentDay >= 3 &&
       state.economy.completedOrderCount % 4 == 0 &&
-      state.activeOrders.none { it.orderType == OrderType.RUSH }
+      remainingOrders.none { it.orderType == OrderType.RUSH }
     ) {
       OrderType.RUSH
     } else {

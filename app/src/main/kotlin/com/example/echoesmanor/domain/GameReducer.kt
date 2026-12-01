@@ -145,6 +145,7 @@ object GameReducer {
     next = ProducerEngine.tickProducers(next, catalog, nowElapsedMs, random)
     next = ApplianceEngine.tickAppliances(next, nowElapsedMs)
     next = OrderEngine.tickOrders(next, nowElapsedMs)
+    next = OrderEngine.ensureEvidenceOrderIfStarLocked(next, catalog, nowElapsedMs, random)
     next = LiveOpsEngine.tickBanquetStreak(next, catalog, nowElapsedMs)
     next = AntiDeadlockGuard.flushGraceBufferToBoard(next, catalog, nowElapsedMs)
 
